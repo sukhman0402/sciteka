@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sciteka laptop page (styled, data-driven)</title>
+<script src="js/site.js"></script>
+<script src="js/photos.js"></script><script src="js/photobox.js"></script>
+<script src="js/posters.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="js/three.min.js"></script>
+<style>/* TILE-RULES: tiles keep their picture on hover (no drawing swap); the white panel rises only as far as its text needs */
+.hc .hc-alt{display:none!important}.hc:hover .hc-main,.hc .hc-main{opacity:1!important;visibility:visible!important}
+@media (min-width:992px){.pc:hover .pc-info{top:calc(100% - 138px)!important}}
+:root{color-scheme:light}button{color:#111111}</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+<script src="js/loader.js"></script>
+<x-dc><template data-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+/* photo panel arrows: outline only, neutral grey that reads on light and dark photos; fill on hover */
+.pbtn{width:45px;height:45px;border:1px solid #8C8C8C;background:transparent;color:#8C8C8C;font:inherit;font-size:16px;cursor:pointer;transition:background-color 120ms ease-in,border-color 120ms ease-in,color 120ms ease-in}
+.pbtn:hover,.pbtn:focus-visible{background:#2D6BFF;border-color:#2D6BFF;color:#FFFFFF;transition:background-color 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out}
+
+body{margin:0}
+a{color:#111111}a:hover{color:#1F55E0}
+.sp{font-family:'Inter Tight',system-ui,sans-serif;font-size:14px;line-height:18px;font-weight:400;letter-spacing:0;text-transform:none;color:#111111}
+.rs{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:14px;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:#111111}
+.mono{font-family:'IBM Plex Mono',monospace}
+.lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.k{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5C5C5C}
+.v{font-family:'IBM Plex Mono',monospace;font-size:12px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid #2D6BFF;outline-offset:2px}
+.b-solid{transition:background-color .15s,border-color .15s}.b-solid:hover{background:#2D6BFF!important;border-color:#2D6BFF!important;color:#FFFFFF!important}
+.b-out{transition:background-color .15s,color .15s}.b-out:hover{background:#0D0D0D!important;border-color:#0D0D0D!important;color:#FFFFFF!important}
+.b-out:hover svg{stroke:#FFFFFF}
+.chip{transition:border-color .15s}.chip:hover{border-color:#111111!important}
+.nav a{border-bottom:1px solid transparent}.nav a:hover{color:#111111;border-bottom-color:#111111}
+.row-link:hover span{color:#1F55E0}
+.hc .hc-main{transition:opacity .5s,visibility .5s}
+.hc .hc-alt{position:absolute;inset:0;background:#F5F5F5;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+@media (min-width:769px){.hc:hover .hc-alt{opacity:1;visibility:inherit;transition:opacity .5s,visibility .5s}.hc:hover .hc-main{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}}
+.lg:hover{background:#F5F5F5}
+.ib{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #111111;background:#FFFFFF;color:#111111;cursor:pointer;transition:background-color .15s,color .15s}
+.ib:hover{background:#0D0D0D;color:#FFFFFF}
+.one{overflow:hidden;text-overflow:clip;white-space:nowrap;min-width:0}
+.dd{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;max-width:100%;min-width:0;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.dd:hover{color:#1F55E0}
+.ddm{position:absolute;left:-8px;right:-8px;top:calc(100% + 2px);z-index:8;background:#FFFFFF;border:1px solid #111111;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ddo{display:flex;justify-content:space-between;gap:16px;padding:6px 8px;margin:0;border:0;background:transparent;color:#111111;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;white-space:nowrap}
+.ddo:hover{background:#F5F5F5}
+.ddo[aria-selected="true"]{background:#0D0D0D;color:#FFFFFF}
+.ddo.info{cursor:default;white-space:normal}.ddo.info:hover{background:transparent}
+.ddo .cf{color:#5C5C5C}.ddo[aria-selected="true"] .cf{color:#A3A3A3}
+.pc{position:relative;overflow:hidden;display:block;background:#EBEBEB;aspect-ratio:411 / 554;color:#111111}
+.pc .pc-img{position:absolute;left:0;right:0;top:0;height:81.23%}
+.pc .pc-info{position:absolute;left:0;right:0;top:81.23%;bottom:0;padding:16px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,0);transition:top .6s cubic-bezier(.23,.8,.76,.93),background-color .6s cubic-bezier(.23,.8,.76,.93)}
+.pc .pc-specs{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pc .pc-act{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pc .pc-act[data-on="true"],.pc .pc-act:focus-visible{opacity:1;visibility:visible}
+@media (min-width:992px){.pc:hover .pc-info{top:56%;background:#FFFFFF}.pc:hover .hc-alt{bottom:31%}.pc:hover .pc-specs{opacity:1;visibility:visible;transition:opacity .4s .15s,visibility .4s .15s}.pc:hover .pc-act{opacity:1;visibility:visible}}
+@media (max-width:991.98px){.pc .pc-act{opacity:1;visibility:visible}}
+.pc .pc-link{position:absolute;inset:0;z-index:1}
+.pc .pc-top{position:absolute;left:16px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.pc .pc-top button{pointer-events:auto}
+@media (min-width:769px){.hc{transition:background-color .5s}.hc:hover{background:#F5F5F5 !important}}
+</style>
+</helmet>
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; line-height: 1.3; color: #111111; background: #FFFFFF">
+
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; height: 44px; border-bottom: 1px solid #D4D4D4">
+<div style="height: 44px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 24px; flex: 1 1 0">
+<a href="index.html" style="font-size: 22px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; text-decoration: none">sciteka</a>
+</div>
+<nav aria-label="Main" class="hnav"><a href="laptops.html" class="hl cur" aria-current="page">LAPTOPS</a><a href="brands.html" class="hl">BRANDS</a><a href="about.html" class="hl">ABOUT</a></nav>
+<div class="hright" data-live="all"><form class="hs" role="search" data-hs-form hidden><input data-hs-input type="search" placeholder="SEARCH LAPTOPS" aria-label="Search laptops" autocomplete="off" spellcheck="false"><span class="hs-k" aria-hidden="true">ESC</span></form><button type="button" class="hi" data-hs-btn aria-label="Search" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l4 4"></path></svg></button><a href="liked.html" class="hi" data-hliked aria-label="Liked laptops"><svg width="15" height="14" viewBox="0 0 16 15" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg><span class="hb" data-hbadge hidden></span></a></div>
+</div>
+</header>
+
+<!-- 01 EXPLODED VIEW: scroll-driven. Tall section + sticky stage; scrolling 0→72% explodes, the rest holds, then section 02 arrives -->
+<section id="explode" ref="{{setExplode}}" style="position: relative; height: {{explodeH}}px; border-bottom: 1px solid #D4D4D4">
+<div ref="{{setStage}}" style="position: sticky; top: 44px; background: #EBEBEB; height: calc(100vh - 44px); min-height: 560px; max-height: 1000px; overflow: hidden; user-select: none; -webkit-user-select: none">
+<div style="position: absolute; left: 16px; top: 16px; display: flex; align-items: center; gap: 16px; z-index: 2">
+<a href="laptops.html" aria-label="Back to laptops" class="ib" style="text-decoration: none"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13 6H1.5M6.5 1 1.5 6l5 5"></path></svg></a>
+</div>
+
+<div ref="{{setDrawing}}" onMouseLeave="{{unhover}}" style="position: absolute; left: 0; top: 44px; right: 0; bottom: 64px; cursor: {{stageCursor}}; touch-action: pan-y">
+<canvas ref="{{setGL}}" aria-label="{{glAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" aria-hidden="true">
+<sc-for list="{{markers}}" as="mk" hint-placeholder-count="1"><path d="{{mk.lead}}" fill="none" stroke="#2D6BFF" stroke-width="1" vector-effect="non-scaling-stroke" style="opacity: {{mk.op}}; transition: opacity 350ms ease"></path></sc-for>
+</svg>
+<sc-for list="{{tags}}" as="tg" hint-placeholder-count="19">
+<span class="mono" style="position: absolute; left: {{tg.px}}%; top: {{tg.py}}%; transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%; border: 1px solid {{tg.bd}}; background: {{tg.bg}}; color: {{tg.fg}}; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; line-height: 1; opacity: {{tg.op}}; pointer-events: none; box-sizing: border-box">{{tg.n}}</span>
+</sc-for>
+<sc-for list="{{markers}}" as="mk" hint-placeholder-count="1">
+<span class="mono" style="position: absolute; left: calc({{mk.px}}% + {{mk.lx}}); top: {{mk.py}}%; transform: {{mk.tx}}; display: flex; flex-direction: {{mk.dir}}; align-items: center; gap: 8px; pointer-events: none; opacity: {{mk.op}}; transition: opacity 350ms ease"><span style="width: 20px; height: 20px; border-radius: 50%; background: #2D6BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; line-height: 1">{{mk.n}}</span><span style="font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #1F55E0; font-weight: 500; white-space: nowrap">{{mk.label}}</span></span>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 16px; right: {{barRight}}; bottom: 16px; height: 45px; display: flex; align-items: center; justify-content: center; gap: 14px; transition: right 450ms cubic-bezier(.6,0,.2,1); font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span>ROTATE</span>
+<div ref="{{setRuler}}" role="slider" tabindex="0" aria-label="Rotate the exploded view" aria-valuemin="0" aria-valuemax="359" aria-valuenow="{{rot}}" onKeyDown="{{rulerKey}}" style="position: relative; width: 360px; height: 34px; overflow: hidden; cursor: ew-resize; touch-action: none; outline-offset: 2px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent)">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; transform: translateX({{rulerX}}px)">
+<sc-for list="{{ticks}}" as="tk" hint-placeholder-count="60">
+<span style="position: absolute; left: {{tk.x}}px; bottom: 0; width: 1px; height: {{tk.h}}px; background: {{tk.c}}"><span class="mono" style="position: absolute; left: 0; bottom: {{tk.lb}}px; transform: translateX(-50%); font-size: 10px; line-height: 1; color: #5C5C5C; white-space: nowrap">{{tk.l}}</span></span>
+</sc-for>
+</div>
+<span style="position: absolute; left: 50%; top: 18px; bottom: 0; width: 2px; margin-left: -1px; background: #2D6BFF"></span><span style="position: absolute; left: 50%; top: 13px; width: 0; height: 0; margin-left: -4px; border: 4px solid transparent; border-top-color: #2D6BFF"></span>
+</div>
+<span class="mono" style="width: 34px">{{rot}}°</span>
+<button onClick="{{resetRot}}" aria-label="Reset rotation to 0°" title="Reset rotation" class="ib"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.2 5.2A5 5 0 1 1 2 8.6"></path><path d="M1.6 1.8v3.6h3.6"></path></svg></button>
+<button onClick="{{toggleKnoll}}" class="b-out" style="height: 26px; padding: 0 8px; border: 1px solid {{knollBorder}}; background: {{knollBg}}; color: {{knollFg}}; font: inherit; white-space: nowrap; cursor: pointer">{{knollLabel}}</button>
+</div>
+
+<aside aria-label="Part details" style="position: absolute; top: 0; right: 0; bottom: 0; width: 42%; background: #FFFFFF; border-left: 1px solid #D4D4D4; transform: translateX({{drawerX}}); transition: transform 450ms cubic-bezier(.6,0,.2,1); display: flex; flex-direction: column; padding: 16px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">PART {{selN}} / {{groupCount}}</span>
+<button onClick="{{closeDrawer}}" aria-label="Close part details" class="b-out" style="width: 26px; height: 26px; border: 1px solid #111111; background: #FFFFFF; cursor: pointer; font: inherit">×</button>
+</div>
+<h3 style="margin: 16px 0 0; font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.015em">{{selName}} <span class="mono" style="font-size: 16px; font-weight: 400; color: #5C5C5C">{{selCount}}</span></h3>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 18.2px">{{selDesc}}</p>
+<div ref="{{setLensBox}}" onMouseMove="{{lensMove}}" onMouseLeave="{{lensOff}}" style="position: relative; margin-top: 16px; height: 340px; flex: 0 0 auto; background: #EBEBEB; cursor: zoom-in; overflow: hidden">
+<canvas ref="{{setThumb}}" aria-label="Selected part" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: absolute; left: {{lensX}}px; top: {{lensY}}px; width: 160px; height: 160px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #2D6BFF; background: #FFFFFF; overflow: hidden; pointer-events: none; opacity: {{lensOp}}"><canvas ref="{{setLens}}" aria-hidden="true" style="width: 100%; height: 100%; display: block"></canvas></div>
+<span class="mono" style="position: absolute; right: 8px; bottom: 8px; font-size: 11px; letter-spacing: 0.05em; color: #5C5C5C; pointer-events: none"><span class="t-mouse">HOVER</span><span class="t-touch">PRESS AND DRAG</span> TO ZOOM 3×</span>
+</div>
+<div style="margin-top: 16px; border-top: 1px solid #D4D4D4">
+<sc-for list="{{selRows}}" as="sr" hint-placeholder-count="9">
+<div style="display: grid; grid-template-columns: 156px 1fr; gap: 16px; min-height: 22px; align-items: center; border-bottom: 1px solid #D4D4D4"><span class="k">{{sr.l}}</span><span class="v">{{sr.v}}</span></div>
+</sc-for>
+</div>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<button onClick="{{prevPart}}" class="b-out" style="flex: 1; height: 45px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer">← {{prevName}}</button>
+<button onClick="{{nextPart}}" class="b-solid" style="flex: 1; height: 45px; border: 1px solid #0D0D0D; background: #0D0D0D; color: #FFFFFF; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer">{{nextName}} →</button>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- 02 AT A GLANCE (Halcyon product page: 58% image panel / 42% info) -->
+<section style="display: flex; min-height: 856px; border-bottom: 1px solid #D4D4D4">
+<div style="flex: 0 0 58%; position: relative; background: #FFFFFF; border-right: 1px solid #D4D4D4; min-height: 856px">
+<span class="mono" style="position: absolute; left: 16px; top: 22px; z-index: 2; color: #8C8C8C; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">02 — PHOTOS</span>
+
+
+<div ref="{{setPhotoBox}}" class="photo-box" style="{{photoFrame}}">
+<div style="{{photoWrap}}"><img src="{{photoSrc}}" alt="{{photoLabel}}" style="{{photoImg}}" onLoad="{{photoLoaded}}"></div>
+</div>
+
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 45px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 2">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.05em; color: #8C8C8C">{{photoCaption}}</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<span class="mono" style="font-size: 12px; margin-right: 8px; color: #8C8C8C">{{photoNum}} / {{photoTotal}}</span>
+<button onClick="{{prevPhoto}}" aria-label="Previous image" class="pbtn">←</button>
+<button onClick="{{nextPhoto}}" aria-label="Next image" class="pbtn">→</button>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 0; min-width: 0; padding: 16px; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.025em">{{lapName}}</h1>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 24px">{{lapSub}}</p>
+<div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.015em">Key specs</span>
+<a href="#specs" onClick="{{jump}}" data-to="specs" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">ALL {{specGroupCount}} GROUPS ↓</a>
+</div>
+<div style="margin-top: 12px; border-top: 1px solid #D4D4D4">
+<sc-for list="{{keySpecs}}" as="ks" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 16px; min-height: 22px; align-items: center; border-bottom: 1px solid #D4D4D4"><span class="one sp">{{ks.k}}</span>
+<span style="position: relative; min-width: 0; display: flex">
+<sc-if value="{{ks.dd}}" hint-placeholder-val="{{ false }}"><button data-dd="1" onClick="{{ks.toggle}}" aria-haspopup="listbox" aria-expanded="{{ks.openAria}}" aria-label="{{ks.aria}}" class="dd sp"><span class="one">{{ks.v}}</span><svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="flex: 0 0 auto"><path d="M.5.5 4 4 7.5.5"></path></svg></button>
+<sc-if value="{{ks.open}}" hint-placeholder-val="{{ false }}"><span role="listbox" data-dd="1" class="ddm sp"><sc-for list="{{ks.opts}}" as="o" hint-placeholder-count="3"><button role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" class="{{o.cls}}"><span>{{o.t}}</span><span class="cf">{{o.cf}}</span></button></sc-for></span></sc-if></sc-if>
+<sc-if value="{{ks.plain}}" hint-placeholder-val="{{ true }}"><span class="one sp" title="{{ks.title}}" style="color: {{ks.c}}">{{ks.v}}</span></sc-if>
+</span></div>
+</sc-for>
+</div>
+
+<div style="margin-top: 22px; display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 16px; min-height: 26px; align-items: center">
+<span class="sp">Finish</span>
+<div style="display: flex; align-items: center; gap: 10px">
+<span class="sp">{{finishName}}</span>
+<span style="display: flex; gap: 8px; margin-left: auto">
+<sc-for list="{{finishes}}" as="fn" hint-placeholder-count="3">
+<button onClick="{{fn.pick}}" aria-label="{{fn.name}}" style="width: 22px; height: 22px; padding: 3px; border: 1px solid {{fn.ring}}; background: transparent; cursor: pointer"><span style="display: block; width: 100%; height: 100%; background: {{fn.c}}"></span></button>
+</sc-for>
+</span>
+</div>
+</div>
+
+<div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.015em">Inside</span><a href="#explode" onClick="{{jump}}" data-to="explode" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">SEE EVERY PART ↑</a></div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #111111; border-bottom: 1px solid #D4D4D4">
+<sc-for list="{{insideStats}}" as="st" hint-placeholder-count="4">
+<div style="padding: 12px 12px 14px; border-left: {{st.bl}}; display: flex; flex-direction: column; gap: 18px; min-width: 0"><span class="mono" style="font-size: 11px; line-height: 13px; letter-spacing: 0.05em; color: #5C5C5C">{{st.l}}</span><span class="one" title="{{st.v}} {{st.u}}" style="font-size: {{st.fs}}px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">{{st.v}}<span style="font-size: 13px; font-weight: 400; letter-spacing: 0; color: #5C5C5C; margin-left: 4px">{{st.u}}</span></span></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #D4D4D4; align-items: start">
+<span class="sp">User-replaceable</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px 18px">
+<sc-for list="{{replace}}" as="rp" hint-placeholder-count="4"><span class="sp" style="display: inline-flex; align-items: center; gap: 6px; color: {{rp.c}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.5" fill="{{rp.f}}"></circle><path d="M4 7.2l2 2 4-4.4" fill="none" stroke="#FFFFFF" stroke-width="1.4"></path></svg>{{rp.t}}</span></sc-for>
+</span>
+</div>
+
+<div style="margin-top: auto; padding-top: 32px">
+<div style="display: flex; gap: 8px">
+<a href="{{offUrl}}" target="_blank" rel="noopener" class="b-solid" style="flex: 1 1 auto; height: 45px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #0D0D0D; color: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">VIEW ON OFFICIAL SITE ↗</a>
+<button onClick="{{toggleLike}}" aria-pressed="{{likedAria}}" class="b-out" style="width: 128px; height: 45px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer">
+<svg width="15" height="14" viewBox="0 0 16 15" fill="{{heartFill}}" stroke="{{heartStroke}}" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg>{{likeLabel}}</button>
+</div>
+<p style="margin: 14px 0 0; font-size: 12px; line-height: 16px; color: #5C5C5C">We don't sell laptops, so there's nothing to push. {{srcNote}} <a href="#sources" onClick="{{jump}}" data-to="sources">See sources</a>.</p>
+</div>
+</div>
+</section>
+
+<!-- 03 FULL SPECIFICATIONS: header row, then groups flow in 3 balanced columns (no empty left half) -->
+<section id="specs" style="padding: 16px 16px 96px; border-bottom: 1px solid #D4D4D4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">03 — SPECIFICATIONS</span>
+<h2 style="margin: 16px 0 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.025em">Everything it has</h2>
+</div>
+<p style="margin: 0; width: 380px; max-width: 100%; font-size: 14px; line-height: 18.2px">From the processor to the smallest screw, every group names its source; anything unconfirmed stays blank, never guessed.</p>
+</div>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start">
+<sc-for list="{{specGroups}}" as="sg" hint-placeholder-count="14">
+<div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid #111111"><span style="font-weight: 600">{{sg.name}}</span><span class="mono" style="font-size: 11px; letter-spacing: 0.05em; color: #5C5C5C">{{sg.src}}</span></div>
+<sc-for list="{{sg.rows}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; min-height: 22px; align-items: center; border-bottom: 1px solid #D4D4D4"><span class="one rs">{{r.k}}</span>
+<span style="position: relative; min-width: 0; display: flex">
+<sc-if value="{{r.dd}}" hint-placeholder-val="{{ false }}"><button data-dd="1" onClick="{{r.toggle}}" aria-haspopup="listbox" aria-expanded="{{r.openAria}}" aria-label="{{r.aria}}" class="dd rs"><span class="one">{{r.v}}</span><svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="flex: 0 0 auto"><path d="M.5.5 4 4 7.5.5"></path></svg></button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><span role="listbox" data-dd="1" class="ddm rs"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" class="{{o.cls}}"><span>{{o.t}}</span><span class="cf">{{o.cf}}</span></button></sc-for></span></sc-if></sc-if>
+<sc-if value="{{r.plain}}" hint-placeholder-val="{{ true }}"><span class="one rs" title="{{r.title}}" style="color: {{r.c}}">{{r.v}}</span></sc-if>
+</span></div>
+</sc-for>
+</div>
+</sc-for>
+<div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid #111111"><span style="font-weight: 600">Materials and finishes</span><span class="mono" style="font-size: 11px; letter-spacing: 0.05em; color: #5C5C5C">TEARDOWN</span></div>
+<sc-for list="{{materials}}" as="mt" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; min-height: 22px; align-items: center; border-bottom: 1px solid #D4D4D4"><span class="one rs">{{mt.k}}</span>
+<span style="position: relative; min-width: 0; display: flex">
+<sc-if value="{{mt.dd}}" hint-placeholder-val="{{ false }}"><button data-dd="1" onClick="{{mt.toggle}}" aria-haspopup="listbox" aria-expanded="{{mt.openAria}}" aria-label="{{mt.aria}}" class="dd rs"><span class="one">{{mt.v}}</span><svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="flex: 0 0 auto"><path d="M.5.5 4 4 7.5.5"></path></svg></button>
+<sc-if value="{{mt.open}}" hint-placeholder-val="{{ false }}"><span role="listbox" data-dd="1" class="ddm rs"><sc-for list="{{mt.opts}}" as="o" hint-placeholder-count="3"><button role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" class="{{o.cls}}"><span>{{o.t}}</span><span class="cf">{{o.cf}}</span></button></sc-for></span></sc-if></sc-if>
+<sc-if value="{{mt.plain}}" hint-placeholder-val="{{ true }}"><span class="one rs" title="{{mt.title}}" style="color: {{mt.c}}">{{mt.v}}</span></sc-if>
+</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 05 SOURCES (Halcyon "Resources") -->
+<section id="sources" style="padding: 16px 16px 96px; border-bottom: 1px solid #D4D4D4">
+<h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.025em">Sources</h2>
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 60%; min-width: 420px">
+<div style="display: flex; gap: 4px; font-size: 11px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<sc-for list="{{srcTabs}}" as="tb" hint-placeholder-count="4">
+<button onClick="{{tb.pick}}" class="chip" style="height: 26px; padding: 0 8px; border: 1px solid {{tb.bd}}; background: {{tb.bg}}; color: {{tb.fg}}; font: inherit; cursor: pointer">{{tb.name}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 24px">
+<sc-for list="{{sources}}" as="so" hint-placeholder-count="6">
+<div class="rs" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 180px 120px; gap: 12px; align-items: center; min-height: 36px; border-bottom: 1px solid #D4D4D4">
+<span>{{so.n}}</span><span class="one" title="{{so.tf}}">{{so.t}}</span><span class="one" style="color: #5C5C5C">{{so.pub}}</span><span style="text-align: right">{{so.k}}</span>
+</div>
+</sc-for>
+<div style="display: {{srcEmptyDisplay}}; min-height: 220px; align-items: center; justify-content: center; border-top: 1px solid #D4D4D4; border-bottom: 1px solid #D4D4D4; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #8C8C8C; text-align: center">{{srcEmptyText}}</div>
+</div>
+</div>
+<div style="flex: 1 1 28%; min-width: 280px; background: #EBEBEB; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 220px; box-sizing: border-box">
+<span style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C">DATA CHECK</span>
+<span style="font-size: 18px; font-weight: 500; line-height: 21.6px">{{checkedLine}}</span>
+<span style="font-size: 14px; line-height: 18.2px">These drawings help you understand, not build: proportions and part order follow the sources, but they aren't engineering drawings.</span>
+<a href="about.html#report" class="b-out" style="margin-top: auto; height: 45px; display: flex; align-items: center; justify-content: center; border: 1px solid #111111; background: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">REPORT AN ERROR</a>
+</div>
+</div>
+</section>
+
+<!-- 06 RELATED: tile rule = Browse-by-use tile (grey 411:554 tile, picture 411:450, text inside the tile; hover swaps to the exploded line drawing) -->
+<section style="padding: 16px 16px 96px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.025em">More laptops</h2>
+<a href="laptops.html" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">VIEW ALL</a>
+</div>
+<div style="margin-top: 66px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{related}}" as="rl" hint-placeholder-count="4">
+<div class="pc hc">
+<span class="pc-img">
+<span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{rl.img}}" alt="{{rl.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></span>
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{rl.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain">
+</span>
+</span>
+<span class="pc-top mono" style="font-size: 12px; letter-spacing: 0.04em; font-weight: 500">
+<button onClick="{{rl.like}}" class="pc-act" data-on="{{rl.likedAria}}" aria-pressed="{{rl.likedAria}}" aria-label="{{rl.likeLabel}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{rl.heart}}" stroke="{{rl.heartStroke}}" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button></span>
+<span class="pc-info">
+<span style="font-size: 14px; line-height: 18.2px; font-weight: 600">{{rl.name}}</span>
+<span class="mono" style="font-size: 11px; line-height: 14px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; color: #5C5C5C"><span class="t-desk">{{rl.sub}}</span><span class="t-phone">{{rl.brand}}</span></span>
+<span class="pc-specs rs"><sc-for list="{{rl.specs}}" as="sx" hint-placeholder-count="4"><span class="one"><span style="color: #5C5C5C">{{sx.k}}</span> {{sx.v}}</span></sc-for></span>
+</span>
+<a href="{{rl.href}}" class="pc-link" aria-label="Open {{rl.name}}"></a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer style="position: relative; height: 866px; overflow: hidden; background: #FFFFFF">
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair"></canvas>
+<div style="position: relative; margin: 16px; background: #FFFFFF; color: #111111; min-height: 174px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<form style="width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; background: #EBEBEB"><label for="em" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label><input id="em" type="email" placeholder="ENTER EMAIL" style="flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 12px"><button type="button" aria-label="Subscribe" style="width: 36px; height: 32px; border: 0; background: transparent; cursor: pointer">→</button></div>
+<p style="margin: 0; font-size: 14px; line-height: 18.2px; width: 342px; max-width: 100%">A monthly digest from Sciteka: new teardowns, part explainers and industry highlights.</p>
+<label style="display: flex; gap: 10px; font-size: 14px; align-items: center"><input type="checkbox"> I consent to being contacted by Sciteka</label>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 50%; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">EXPLORE</span><a href="laptops.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LAPTOPS</a><a href="brands.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">BRANDS</a><a href="liked.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LIKED</a><a href="index.html#explore" style="padding: 3px 0; text-decoration: none">EXPLORE</a></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">LEARN</span><a href="about.html#how" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">GUIDES</a><a href="about.html#sources" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">SOURCES</a><a href="about.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">ABOUT</a><a href="about.html#report" style="padding: 3px 0; text-decoration: none">CONTACT</a></div>
+</div>
+</div>
+<p style="position: absolute; right: 16px; bottom: 34px; margin: 0; font-size: clamp(64px, 7.6vw, 150px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.8; padding: 4px 10px 8px; pointer-events: none">sciteka</p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30px; padding: 0 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span>© 2026, SCITEKA. ALL RIGHTS RESERVED.</span>
+<span style="display: flex; gap: 20px"><a href="about.html#what" style="text-decoration: none">PRIVACY POLICY</a><a href="about.html#sources" style="text-decoration: none">SOURCES</a></span>
+</div>
+</footer>
+
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"laptop":{"editor":"enum","options":["framework-laptop-13-amd-ai300","asus-rog-zephyrus-g14-2026-gu405","asus-zenbook-14-oled-um3406ga","acer-nitro-v-15-anv15-52","apple-macbook-air-13-m5","apple-macbook-pro-14-m5","dell-xps-14-da14260-2026","hp-omnibook-ultra-flip-14-fh0000","lenovo-ideapad-slim-5-14iph11","lenovo-legion-pro-5-16iax10","lenovo-thinkpad-x1-carbon-gen-13","microsoft-surface-laptop-13-8-8th-edition","samsung-galaxy-book6-pro-14"],"default":"framework-laptop-13-amd-ai300","section":"Laptop"},"keySize":{"editor":"range","min":8,"max":24,"step":1,"default":12,"unit":"px","section":"Footer"},"$preview":{"width":1440,"height":6000}}'>
+const C30 = 0.866;
+/* Data: laptops.json (specs, parts, sources: sciteka-laptop-data.xlsx) + one mesh file per laptop.
+   Framework Laptop 13: Framework's CAD (CC BY 4.0) for the shells, display, hinges, battery, mainboard; heatsink/fan, memory, SSD, Wi-Fi from
+   Framework's mainboard drawing (sheet 4); expansion cards from Framework's ExpansionCards CAD. Other laptops: built from each maker's
+   service-manual part list and published dimensions with one part library, so every laptop has the same level of detail. */
+const LAPURL = 'data/laptops.json';
+const GLCAM = { el: 30, gap: 40 };                                               // default tilt (deg), layer gap (mm)
+const GLKNOLL = { x0: -330, z0: -190, w: 132, d: 95, y: -40, s: 0.36, rows: 4 }; // every-part floor: 5 columns × rows, true relative size × s
+const LIDKINDS = ['lid', 'bezel', 'display', 'webcam', 'displayasm'];              // swing open in the at-a-glance drawing
+let GLINSET = 0, PARTS = [], GLDATA = [], GLLVL = [], GLHOLES = [], GLCARDS = [];               // filled per laptop by loadLaptop()
+const NOLAP = { id: '', name: '', brand: '', key: [], groups: [], materials: [], stats: [], replace: [], parts: [], sources: [], configs: [], finishes: [], url: '#', subtitle: '', drawing_basis: '' };
+const STATUS = { verified: 'Verified (2+ sources)', single: 'One source', assumed: 'Assumed (estimated)', not_published: 'Not published', inferred: 'Inferred' };
+
+
+/* Logo positions: a subtle dotted outline in a plain shape (bar for a wordmark, ring for a round mark) at the logo's
+   real size and place, measured on the official photos named in src. The brand marks themselves are not drawn. */
+const LOGOS = {"acer-aspire-3-a325-42":[{"s":"bezel","k":"bar","x":0,"z":11.9,"w":43.2,"h":9.4,"src":"img/gallery/acer-aspire-3-a325-42_00.webp"},{"s":"lid","k":"bar","x":0.0,"z":126.7,"w":26.0,"h":7.0,"est":1,"src":"earlier lid trace"}],"acer-nitro-v-15-anv15-52":[{"s":"lid","k":"box","x":0.0,"z":120.0,"w":18.0,"h":18.0,"est":1,"src":"earlier lid trace"}],"acer-swift-neo-sfn14-56":[{"s":"lid","k":"bar","x":0.0,"z":108.4,"w":26.0,"h":7.0,"est":1,"src":"earlier lid trace"}],"apple-macbook-air-13-m5":[{"s":"lid","k":"ring","x":0.0,"z":107.6,"w":25.9,"h":25.9,"est":1,"src":"earlier lid trace"}],"apple-macbook-air-15-m5":[{"s":"lid","k":"ring","x":0.0,"z":118.8,"w":28.0,"h":28.0,"est":1,"src":"earlier lid trace"}],"apple-macbook-neo-13-a18-pro":[{"s":"lid","k":"ring","x":0.0,"z":103.3,"w":25.9,"h":25.9,"est":1,"src":"earlier lid trace"}],"apple-macbook-pro-14-m5":[{"s":"lid","k":"ring","x":0.0,"z":110.6,"w":28.0,"h":28.0,"est":1,"src":"earlier lid trace"}],"apple-macbook-pro-16-m5-pro":[{"s":"lid","k":"ring","x":-0.0,"z":124.1,"w":29.9,"h":29.9,"est":1,"src":"earlier lid trace"}],"asus-vivobook-s14-s3407va":[{"s":"lid","k":"bar","x":88.3,"z":111.7,"w":60.0,"h":4.0,"est":1,"src":"earlier lid trace"}],"asus-zenbook-a14-ux3407qa":[{"s":"lid","k":"bar","x":-24.9,"z":107.0,"w":40.0,"h":4.0,"est":1,"src":"earlier lid trace"}],"asus-zenbook-s14-ux5406sa":[{"s":"lid","k":"bar","x":-118.0,"z":193.2,"w":14.0,"h":4.0,"est":1,"src":"earlier lid trace"}],"dell-14s-ds14270":[{"s":"lid","k":"bar","x":0.0,"z":108.5,"w":36.0,"h":11.0,"est":1,"src":"earlier lid trace"}],"dell-xps-13-dx13260":[{"s":"lid","k":"bar","x":-0.1,"z":100.3,"w":34.0,"h":9.0,"est":1,"src":"earlier lid trace"}],"dell-xps-14-da14260-2026":[{"s":"lid","k":"bar","x":0.0,"z":104.9,"w":34.0,"h":9.0,"est":1,"src":"earlier lid trace"}],"hp-15-fd0000":[{"s":"lid","k":"ring","x":0.0,"z":118.1,"w":21.9,"h":21.9,"est":1,"src":"earlier lid trace"}],"hp-omnibook-5-14-mh0000":[{"s":"lid","k":"box","x":-0.1,"z":109.5,"w":16.0,"h":22.0,"est":1,"src":"earlier lid trace"}],"hp-omnibook-5-flip-14-fp0000":[{"s":"lid","k":"ring","x":0.0,"z":110.0,"w":23.8,"h":24.0,"est":1,"src":"earlier lid trace"}],"hp-omnibook-ultra-flip-14-fh0000":[{"s":"lid","k":"box","x":-0.1,"z":108.1,"w":16.0,"h":22.0,"est":1,"src":"earlier lid trace"}],"hp-victus-15-fa2000":[{"s":"lid","k":"box","x":-0.0,"z":127.5,"w":26.0,"h":22.0,"est":1,"src":"earlier lid trace"}],"lenovo-ideapad-slim-5-14iph11":[{"s":"lid","k":"bar","x":78.3,"z":111.0,"w":30.0,"h":7.0,"est":1,"src":"earlier lid trace"}],"lenovo-legion-pro-5-16iax10":[{"s":"lid","k":"bar","x":36.4,"z":154.0,"w":70.0,"h":12.0,"est":1,"src":"earlier lid trace"}],"lenovo-yoga-7a-2-in-1-14agp11":[{"s":"lid","k":"bar","x":0.0,"z":114.0,"w":36.0,"h":8.0,"est":1,"src":"earlier lid trace"}],"lenovo-yoga-slim-7i-ultra-14iph11":[{"s":"lid","k":"bar","x":0,"z":112.7,"w":55.6,"h":11.8,"src":"img/gallery/lenovo-yoga-slim-7i-ultra-14iph11_03.webp"}],"samsung-galaxy-book6-pro-14":[{"s":"lid","k":"bar","x":0,"z":195.2,"w":31.4,"h":5.1,"src":"img/gallery/samsung-galaxy-book6-pro-14_00.webp"}]};
+function logoGeom(T, list, side, yTop, yBez) {
+  const a = [], DASH = 0.55, GAP = 0.85;
+  list.filter((L) => L.s === side).forEach((L) => {
+    const pts = [], n = 72, y = side === 'lid' ? yTop + 0.06 : yBez - 0.06;
+    if (L.k === 'ring') { for (let i = 0; i <= n; i++) { const t = i / n * Math.PI * 2; pts.push([L.x + Math.cos(t) * L.w / 2, L.z + Math.sin(t) * L.w / 2]); } }
+    else if (L.k === 'box') { const r = Math.min(2, L.w / 4, L.h / 4), hx = L.w / 2 - r, hz = L.h / 2 - r, m = 8;   /* rounded square for a symbol mark */
+      [[hx, -hz, -Math.PI / 2], [hx, hz, 0], [-hx, hz, Math.PI / 2], [-hx, -hz, Math.PI]].forEach(([ox, oz, a0]) => { for (let i = 0; i <= m; i++) { const t = a0 + i / m * Math.PI / 2; pts.push([L.x + ox + Math.cos(t) * r, L.z + oz + Math.sin(t) * r]); } }); pts.push(pts[0]); }
+    else { const r = Math.min(L.h, L.w) / 2, hx = L.w / 2 - r, m = 18;
+      const arc = (cx, a0) => { for (let i = 0; i <= m; i++) { const t = a0 + i / m * Math.PI; pts.push([cx + Math.cos(t) * r, L.z + Math.sin(t) * r]); } };
+      arc(L.x + hx, -Math.PI / 2); arc(L.x - hx, Math.PI / 2); pts.push(pts[0]); }
+    let carry = 0, on = true;   /* walk the outline, emitting short dashes */
+    for (let i = 1; i < pts.length; i++) { let [x0, z0] = pts[i - 1]; const [x1, z1] = pts[i]; let seg = Math.hypot(x1 - x0, z1 - z0);
+      while (seg > 1e-6) { const left = (on ? DASH : GAP) - carry, step = Math.min(left, seg), t = step / seg, xm = x0 + (x1 - x0) * t, zm = z0 + (z1 - z0) * t;
+        if (on) a.push(x0, y, z0, xm, y, zm); x0 = xm; z0 = zm; seg -= step; carry += step; if (carry >= (on ? DASH : GAP) - 1e-6) { carry = 0; on = !on; } } }
+  });
+  if (!a.length) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(a, 3)); return g;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lap: SC.hash().replace(/^parts-/, '') || props.laptop || 'framework-laptop-13-amd-ai300', loading: true, dd: null, ro: {}, likes: Object.fromEntries(SC.liked().map((x) => [x, true])), footPixels: true, sel: null, hover: null, tp: 1, tk: 0, tick: 0, liked: false, cfg: 0, fin: 0, view: 'drawing', src: 0, rot: 0, rotating: false, photo: 0, scrollable: false, lens: null };
+    this.anim = { p: 1, k: 0 };
+    this.fields = {};
+    this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement); };
+    this.setExplode = (el) => { this.explodeEl = el; };
+    /* labels hide while the view turns and fade back 900 ms after it stops */
+    this.setRot = (v) => { this.setState({ rot: ((Math.round(v) % 360) + 360) % 360, rotating: true }); clearTimeout(this.rotT); this.rotT = setTimeout(() => this.setState({ rotating: false }), 900); };
+    this.setRuler = (el) => {
+      if (!el || el === this.rulerEl) return; this.rulerEl = el;
+      el.addEventListener('pointerdown', (e) => { this.rdrag = { x: e.clientX, r: this.state.rot }; el.setPointerCapture && el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', (e) => { if (this.rdrag) this.setRot(this.rdrag.r - (e.clientX - this.rdrag.x) / 2); });
+      el.addEventListener('pointerup', () => { this.rdrag = null; });
+    };
+    this.setStage = (el) => { this.stageEl = el; };
+    this.v3 = { yaw: 0, el: GLCAM.el, elT: GLCAM.el, shift: 0 };
+    const glRef = (key) => (el) => { const V = this.v3; if (!el || el === V[key]) return; V[key] = el;
+      if (key === 'canvas' && V.R) { V.R.dispose(); V.R = null; V.ready = false; V.thumbR = null; V.lensR = null; }
+      if ((key === 'thumbCanvas' || key === 'lensCanvas') && V.ready) { V.thumbR = null; V.lensR = null; this.thumbInit(); this.glResize(); }
+      this.glInit(); };
+    this.setGL = glRef('canvas'); this.setThumb = glRef('thumbCanvas'); this.setLens = glRef('lensCanvas');
+    this.setGlance = (el) => { const V = this.v3; if (!el || el === V.glCanvas) return; V.glCanvas = el; V.glDirty = true; };
+    window.__scSetGlance = (el) => { this.setGlance(el); this.v3.glDirty = true; this.glanceFrame(); };   /* used by the drawing export script only */
+    /* phones: press and drag on the part picture to zoom; swipe the photo to change it */
+    this.setLensBox = (el) => { if (!el || el === this.lensBox) return; this.lensBox = el;
+      const at = (e) => { const r = el.getBoundingClientRect(); this.setState({ lens: { x: e.clientX - r.left, y: e.clientY - r.top } }); };
+      el.addEventListener('pointerdown', (e) => { if (!(window.SC_TOUCH && SC_TOUCH())) return; this.lensDown = true; el.setPointerCapture && el.setPointerCapture(e.pointerId); at(e); });
+      el.addEventListener('pointermove', (e) => { if (this.lensDown) at(e); });
+      const off = () => { if (!this.lensDown) return; this.lensDown = false; this.setState({ lens: null }); }; el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); };
+    this.setPhotoBox = (el) => { if (!el || el === this.photoBox) return; this.photoBox = el;
+      el.addEventListener('pointerdown', (e) => { if (!(window.SC_TOUCH && SC_TOUCH())) return; this.pswipe = { x: e.clientX, y: e.clientY }; el.setPointerCapture && el.setPointerCapture(e.pointerId); });
+      const end = (e) => { const s0 = this.pswipe; this.pswipe = null; if (!s0) return; const dx = e.clientX - s0.x; if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - s0.y)) return;
+        const b = el.parentElement.querySelector(dx < 0 ? '[aria-label="Next image"]' : '[aria-label="Previous image"]'); if (b) b.click(); };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', () => { this.pswipe = null; }); };
+    this.pickLap = (e) => this.switchLap(e.target.value);
+    this.setDrawing = (el) => {
+      if (!el || el === this.drawEl) return; this.drawEl = el;
+      el.addEventListener('pointerdown', (e) => { this.drag = { x: e.clientX, r: this.state.rot }; this.dragMoved = false; });
+      el.addEventListener('pointermove', (e) => {
+        if (this.drag) return;
+        if ((window.SC_TOUCH && SC_TOUCH())) return;   /* phones: no hover highlight or tilt; tap picks a part, drag rotates */
+        const r = el.getBoundingClientRect(), t = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        this.v3.elT = t < 0.5 ? 58 + (GLCAM.el - 58) * t * 2 : GLCAM.el + (-32 - GLCAM.el) * (t - 0.5) * 2;   // cursor up: look from above · cursor down: look from below
+        const h = this.glPick(e); if (h !== this.state.hover) this.setState({ hover: h });
+      });
+      el.addEventListener('pointerleave', () => { this.v3.elT = GLCAM.el; });
+      window.addEventListener('pointermove', (e) => { if (!this.drag) return; const dx = e.clientX - this.drag.x; if (Math.abs(dx) > 4) this.dragMoved = true; if (this.dragMoved) this.setRot(this.drag.r + dx * 0.5); });
+      window.addEventListener('pointerup', (e) => { const wasDrag = this.dragMoved, d = this.drag; this.drag = null; setTimeout(() => { this.dragMoved = false; }, 0);
+        if (d && !wasDrag && el.contains(e.target)) { const h = this.glPick(e); if (h !== null) this.setState({ sel: h }); } });
+    };
+  }
+  componentDidMount() {
+    this.onResize = () => { Object.values(this.fields).forEach((f) => this.buildField(f)); this.checkScroll(); };
+    this.onScroll = () => this.readScroll();
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onDown = (e) => { if (this.state.dd !== null && !(e.target.closest && e.target.closest('[data-dd]'))) this.setState({ dd: null }); };
+    document.addEventListener('pointerdown', this.onDown);
+    setTimeout(() => this.checkScroll(), 50);
+    SC.data().then((all) => { this.lapAll = all; if (SC.hash().startsWith('parts-')) this.setState({ tk: 1 });
+      window.addEventListener('hashchange', () => { const id = SC.hash().replace(/^parts-/, ''); if (id && this.lapAll.some((x) => x.id === id) && id !== this.state.lap) { this.switchLap(id); window.scrollTo(0, 0); } }); this.loadLaptop(this.state.lap); });
+    window.addEventListener('sc-liked', () => this.setState({ likes: Object.fromEntries(SC.liked().map((x) => [x, true])) }));
+    this.glWait = setInterval(() => { if (window.THREE) { clearInterval(this.glWait); this.glInit(); } }, 100);
+    const loop = (ts) => {
+      const V = this.v3, py = V.yaw, pe = V.el, ps = V.shift; this.glFrame();
+      if ((this.state.sel !== null || this.state.tk > 0.5) && (Math.abs(V.yaw - py) + Math.abs(V.el - pe) + Math.abs(V.shift - ps) > 0.01)) this.setState({ tick: (this.state.tick + 1) % 1e6 });
+      Object.values(this.fields).forEach((f) => this.drawField(f, ts));
+      const a = this.anim, s = this.state; const dp = s.tp - a.p, dk = s.tk - a.k;
+      if (Math.abs(dp) > 0.002 || Math.abs(dk) > 0.002) { a.p += dp * 0.12; a.k += dk * 0.1; this.setState({ tick: (s.tick + 1) % 1e6 }); }
+      else if (dp !== 0 || dk !== 0) { a.p = s.tp; a.k = s.tk; this.setState({ tick: (s.tick + 1) % 1e6 }); }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentDidUpdate(pp) { if (pp.laptop !== this.props.laptop && this.props.laptop) this.switchLap(this.props.laptop); }
+  switchLap(id) { if (!id || id === this.state.lap) return; try { history.replaceState(null, '', '#' + id); } catch (e) {} this.setState({ photo: 0, lap: id, sel: null, hover: null, rot: 0, tk: 0, cfg: 0, fin: 0, dd: null, ro: {} }); this.loadLaptop(id); }
+  loadLaptop(id) {
+    const all = this.lapAll || []; const L = all.find((x) => x.id === id) || all[0]; if (!L) return;
+    const tok = (this.lapTok = (this.lapTok || 0) + 1); this.setState({ loading: true });
+    fetch(L.mesh).then((r) => r.json()).then((d) => {
+      if (tok !== this.lapTok) return;
+      this.glTeardown();
+      const order = [], data = [];
+      d.parts.forEach((m, j) => { let i = order.indexOf(m.n); if (i < 0) { order.push(m.n); data.push([]); i = order.length - 1; } data[i].push(j); });
+      PARTS = order.map((n, i) => Object.assign({ n, name: d.parts[data[i][0]].name, count: 1, desc: '', src: [] }, L.parts.find((x) => x.n === n) || {}, { kind: d.parts[data[i][0]].kind, onlid: !!d.parts[data[i][0]].onlid }));
+      GLINSET = (d.body && d.body.hinge_inset) || 0;
+      GLDATA = data; GLLVL = data.map((js) => d.parts[js[0]].lvl); GLHOLES = L.holes || []; GLCARDS = L.cards || [];
+      GLKNOLL.rows = Math.ceil(PARTS.length / 5); GLKNOLL.z0 = -GLKNOLL.rows * GLKNOLL.d / 2; const bw = (d.body && d.body.w) || 300, bd = (d.body && d.body.d) || 220; GLKNOLL.s = Math.min(0.36, 0.84 * GLKNOLL.w / bw, 0.84 * GLKNOLL.d / bd);   // every part keeps a margin inside its cell
+      this.lap = L; this.v3.data = d; this.v3.glDirty = true;
+      this.glInit(); this.setState({ loading: false, sel: null, hover: null, tick: (this.state.tick + 1) % 1e6 });
+      if (SC.hashTail && SC.hashTail() === 'sources') setTimeout(() => { const el = document.getElementById('sources'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 64);   /* clear the sticky header */ }, 300);   /* homepage teardown cards link here */
+    });
+  }
+  glTeardown() {
+    const V = this.v3; if (!V.ready) return;
+    V.geoms.forEach((G) => { G.g.dispose(); G.e.dispose(); }); if (V.boardG) V.boardG.dispose();
+    V.scene.clear(); if (V.thumbScene) V.thumbScene.clear(); if (V.glScene) V.glScene.clear();
+    V.ready = false; V.thumbFor = null; V.boardG = null;
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('pointerdown', this.onDown); }
+  /* scroll drives the explode only when the page itself scrolls (play / live site); on the static board it rests exploded */
+  checkScroll() {
+    const scrollable = document.documentElement.scrollHeight > window.innerHeight + 40 && window.innerHeight < 2000;
+    if (scrollable !== this.state.scrollable) this.setState({ scrollable });
+    if (scrollable) this.readScroll(); else if (this.state.tk === 0) this.setState({ tp: 1 });
+  }
+  readScroll() {
+    if (!this.state.scrollable || !this.explodeEl || !this.stageEl || this.state.tk > 0.5) return;
+    const r = this.explodeEl.getBoundingClientRect(), total = r.height - this.stageEl.offsetHeight;
+    const prog = Math.max(0, Math.min(1, (44 - r.top) / Math.max(1, total)));
+    const tp = Math.min(1, prog / 0.5);   // explode over the first half, hold fully exploded for the second half
+    if (Math.abs(tp - this.state.tp) > 0.002) this.setState({ tp });
+  }
+
+  /* ---------- 3D engine (three.js r149): the laptop's meshes, drawn as white solids with ink edges ---------- */
+  glInit() {
+    const V = this.v3; if (V.ready || !V.canvas || !V.data || !window.THREE) return;
+    const T = window.THREE, D = V.data, q = D.q;
+    const R = V.R || new T.WebGLRenderer({ canvas: V.canvas, antialias: true, alpha: true });
+    R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.setClearColor(0x000000, 0);
+    const scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -5000, 5000);
+    const dec = (b, Ty) => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Ty(u.buffer); };
+    const hullMat = (color) => new T.ShaderMaterial({ side: T.BackSide, uniforms: { w: { value: 0.5 }, c: { value: new T.Color(color) } },
+      vertexShader: 'uniform float w; void main(){ vec3 p = position + normal * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }',
+      fragmentShader: 'uniform vec3 c; void main(){ gl_FragColor = vec4(c,1.0); }' });
+    V.geoms = D.parts.map((P) => {
+      const pi = dec(P.p, Int16Array), pos = new Float32Array(pi.length); for (let i = 0; i < pi.length; i++) pos[i] = pi[i] * q;
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(dec(P.i, P.i32 ? Uint32Array : Uint16Array), 1)); g.computeVertexNormals();
+      let ln = null; if (P.ln) { const li = dec(P.ln, Int16Array), lp = new Float32Array(li.length); for (let i = 0; i < li.length; i++) lp[i] = li[i] * q; ln = new T.BufferGeometry(); ln.setAttribute('position', new T.BufferAttribute(lp, 3)); }
+      return { g, e: new T.EdgesGeometry(g, 28), bb: P.bb, ln };
+    });
+    let boardG = null;
+    if (D.board) { const bi = dec(D.board, Int16Array), bp = new Float32Array(bi.length); for (let i = 0; i < bi.length; i++) bp[i] = bi[i] * q; boardG = new T.BufferGeometry(); boardG.setAttribute('position', new T.BufferAttribute(bp, 3)); }
+    V.boardG = boardG;
+    const PACK = ['screws', 'feet', 'cards', 'speakers', 'hinges'];
+    const clusters = (G) => {                                     // connected pieces of one mesh, merged where their boxes touch
+      const pos = G.g.attributes.position.array, ix = G.g.index.array, nV = pos.length / 3, par = new Int32Array(nV).map((_, i) => i);
+      const f = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+      for (let t = 0; t < ix.length; t += 3) { const a = f(ix[t]), b = f(ix[t + 1]), c = f(ix[t + 2]); par[b] = a; par[c] = a; }
+      const comp = new Map();
+      for (let t = 0; t < ix.length; t += 3) { const r = f(ix[t]); let C = comp.get(r); if (!C) comp.set(r, C = { tri: [], bb: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9] }); C.tri.push(ix[t], ix[t + 1], ix[t + 2]); for (let k = 0; k < 3; k++) { const v = ix[t + k] * 3; for (let j = 0; j < 3; j++) { C.bb[j] = Math.min(C.bb[j], pos[v + j]); C.bb[j + 3] = Math.max(C.bb[j + 3], pos[v + j]); } } }
+      let L = [...comp.values()], merged = true; const hit = (a, b) => a[0] <= b[3] + 0.4 && b[0] <= a[3] + 0.4 && a[1] <= b[4] + 0.4 && b[1] <= a[4] + 0.4 && a[2] <= b[5] + 0.4 && b[2] <= a[5] + 0.4;
+      while (merged) { merged = false; for (let a = 0; a < L.length && !merged; a++) for (let b = a + 1; b < L.length; b++) if (hit(L[a].bb, L[b].bb)) { L[a].tri = L[a].tri.concat(L[b].tri); for (let j = 0; j < 3; j++) { L[a].bb[j] = Math.min(L[a].bb[j], L[b].bb[j]); L[a].bb[j + 3] = Math.max(L[a].bb[j + 3], L[b].bb[j + 3]); } L.splice(b, 1); merged = true; break; } }
+      return L.map((C) => { const g = new T.BufferGeometry(); g.setAttribute('position', G.g.attributes.position); g.setAttribute('normal', G.g.attributes.normal); g.setIndex(C.tri); return { g, e: new T.EdgesGeometry(g, 28), bb: C.bb, c: [(C.bb[0] + C.bb[3]) / 2, (C.bb[1] + C.bb[4]) / 2, (C.bb[2] + C.bb[5]) / 2] }; });
+    };
+    { const LL = LOGOS[this.lap && this.lap.id] || [], lidP = D.parts.filter((P) => P.onlid), bz = lidP.filter((P) => P.kind === 'bezel'), bzSet = bz.length ? bz : lidP.filter((P) => P.kind === 'display' || P.kind === 'displayasm');
+      const yTop = Math.max(...lidP.map((P) => P.bb[4]), 0), yBez = bzSet.length ? Math.min(...bzSet.map((P) => P.bb[1])) : 0;
+      V.logo = { lid: logoGeom(T, LL, 'lid', yTop, yBez), bezel: logoGeom(T, LL, 'bezel', yTop, yBez), bezKind: bz.length ? 'bezel' : null, mat: new T.LineBasicMaterial({ color: 0xa9a9a9 }) }; }
+    V.parts = PARTS.map((pt, i) => {
+      const grp = new T.Group(), inner = new T.Group(); grp.add(inner); scene.add(grp);
+      const face = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });   /* both sides white: a face wound the wrong way no longer lets the outline shell show through as a black band */
+      const edge = new T.LineBasicMaterial({ color: 0x111111 }), hull = hullMat(0x111111);
+      let bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; const meshes = [];
+      const pieces = [];
+      GLDATA[i].forEach((d) => { const G = V.geoms[d]; for (let j = 0; j < 3; j++) { bb[j] = Math.min(bb[j], G.bb[j]); bb[j + 3] = Math.max(bb[j + 3], G.bb[j + 3]); }
+        const subs = PACK.includes(pt.kind) ? clusters(G) : [{ g: G.g, e: G.e, bb: G.bb, c: null }];
+        subs.forEach((S) => { const cg = new T.Group(); const m = new T.Mesh(S.g, face); m.userData.part = i; cg.add(m); meshes.push(m); cg.add(new T.LineSegments(S.e, edge)); const h = new T.Mesh(S.g, hull); h.renderOrder = -1; cg.add(h); inner.add(cg); if (S.c) pieces.push({ cg, bb: S.bb, c: S.c, side: S.c[0] < 0 ? -1 : 1 }); }); });
+      if (pt.kind === 'mainboard' && boardG) inner.add(new T.LineSegments(boardG, edge));
+      GLDATA[i].forEach((d) => { const G = V.geoms[d]; if (G.ln) inner.add(new T.LineSegments(G.ln, edge)); });   // fine line detail: key legends, grille dots
+      if (V.logo.lid && (pt.kind === 'lid' || pt.kind === 'displayasm')) inner.add(new T.LineSegments(V.logo.lid, V.logo.mat));
+      if (V.logo.bezel && (V.logo.bezKind ? pt.kind === 'bezel' : (pt.kind === 'display' || pt.kind === 'displayasm'))) inner.add(new T.LineSegments(V.logo.bezel, V.logo.mat));
+      const c = [(bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2, (bb[2] + bb[5]) / 2];
+      inner.position.set(-c[0], -c[1], -c[2]);                     // pivot at the part's centre (for the every-part scale)
+      let kbb = null;
+      if (pieces.length > 1) {                                     // every-part view: pack the pieces in a tight grid around the part's centre
+        const pw = Math.max(...pieces.map((q) => q.bb[3] - q.bb[0])), pd = Math.max(...pieces.map((q) => q.bb[5] - q.bb[2]));
+        const gap = pt.kind === 'cards' ? 6 : Math.max(2.5, 0.8 * Math.max(pw, pd)), cols = Math.ceil(Math.sqrt(pieces.length * (pd + gap) / (pw + gap))), rows = Math.ceil(pieces.length / cols);
+        const sw = pw + gap, sd = pd + gap; pieces.sort((a, b) => (a.c[2] - b.c[2]) || (a.c[0] - b.c[0]));
+        pieces.forEach((q, n) => { const cx = n % cols, rz = Math.floor(n / cols), inRow = Math.min(cols, pieces.length - rz * cols);
+          q.t = [c[0] + (cx - (inRow - 1) / 2) * sw, c[1], c[2] + (rz - (rows - 1) / 2) * sd]; });
+        kbb = [c[0] - (cols * sw - gap) / 2, bb[1], c[2] - (rows * sd - gap) / 2, c[0] + (cols * sw - gap) / 2, bb[4], c[2] + (rows * sd - gap) / 2];
+      }
+      return { grp, meshes, face, edge, hull, bb, c, pieces, kbb };
+    });
+    // every-part floor: 5 × 4 cells, with an invisible pick plane per cell
+    const KC = GLKNOLL; const fl = []; PARTS.forEach((_, i) => { const x0 = KC.x0 + (i % 5) * KC.w, z0 = KC.z0 + Math.floor(i / 5) * KC.d, x1 = x0 + KC.w, z1 = z0 + KC.d; fl.push(x0, KC.y, z0, x1, KC.y, z0, x1, KC.y, z0, x1, KC.y, z1, x1, KC.y, z1, x0, KC.y, z1, x0, KC.y, z1, x0, KC.y, z0); });
+    const flG = new T.BufferGeometry(); flG.setAttribute('position', new T.Float32BufferAttribute(fl, 3));
+    V.floorMat = new T.LineBasicMaterial({ color: 0xc4c4c4, transparent: true, opacity: 0 }); scene.add(new T.LineSegments(flG, V.floorMat));
+    V.cells = PARTS.map((pt, i) => { const m = new T.Mesh(new T.PlaneGeometry(KC.w, KC.d), new T.MeshBasicMaterial({ color: 0x2d6bff, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(KC.x0 + (i % 5 + 0.5) * KC.w, KC.y - 0.2, KC.z0 + (Math.floor(i / 5) + 0.5) * KC.d); m.userData.part = i; scene.add(m); return m; });
+    V.axMat = new T.LineDashedMaterial({ color: 0x5c5c5c, dashSize: 3, gapSize: 2.5, transparent: true, opacity: 0 }); V.axG = new T.BufferGeometry(); V.axes = new T.LineSegments(V.axG, V.axMat); scene.add(V.axes);
+    Object.assign(V, { T, R, scene, cam, ray: new T.Raycaster(), ready: true, glDirty: true });
+    // drawer thumbnail + 3x lens: their own renderers on the same geometry
+    this.thumbInit();
+    this.glResize();
+  }
+  thumbInit() {
+    const V = this.v3, T = V.T; if (!T || !V.thumbCanvas || V.thumbR) return;
+    V.thumbR = new T.WebGLRenderer({ canvas: V.thumbCanvas, antialias: true, alpha: true }); V.thumbR.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    V.thumbScene = new T.Scene(); V.thumbCam = new T.OrthographicCamera(-1, 1, 1, -1, -5000, 5000);
+    V.tFace = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); V.tEdge = new T.LineBasicMaterial({ color: 0x2d6bff });
+    if (V.lensCanvas) { V.lensR = new T.WebGLRenderer({ canvas: V.lensCanvas, antialias: true, alpha: true }); V.lensR.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); V.lensCam = new T.OrthographicCamera(-1, 1, 1, -1, -5000, 5000); }
+  }
+  glResize() {
+    const V = this.v3; if (!V.ready) return;
+    const r = V.canvas.getBoundingClientRect(); V.W = Math.max(1, r.width); V.H = Math.max(1, r.height); V.R.setSize(V.W, V.H, false);
+    if (V.thumbR) { const t = V.thumbCanvas.getBoundingClientRect(); V.tW = Math.max(1, t.width); V.tH = Math.max(1, t.height); V.thumbR.setSize(V.tW, V.tH, false); }
+    if (V.lensR) { const t = V.lensCanvas.getBoundingClientRect(); V.lW = Math.max(1, t.width); V.lH = Math.max(1, t.height); V.lensR.setSize(V.lW, V.lH, false); }
+  }
+  camBasis(yawDeg, elDeg) {
+    const yw = (45 + yawDeg) * Math.PI / 180, el = elDeg * Math.PI / 180;
+    const d = [Math.sin(yw) * Math.cos(el), Math.sin(el), Math.cos(yw) * Math.cos(el)], x = [Math.cos(yw), 0, -Math.sin(yw)];
+    const y = [d[1] * x[2] - d[2] * x[1], d[2] * x[0] - d[0] * x[2], d[0] * x[1] - d[1] * x[0]];
+    return { d, x, y };
+  }
+  glFrame() {
+    const GLSHELL = { lid: 1, displayasm: 1, hingecover: 1, deck: 1, keys: 1, touchpad: 1, bottom: 1 };
+    const V = this.v3; if (!V.ready) return;
+    const T = V.T, s = this.state, { p, k } = this.anim, lerp = (a, b, t) => a + (b - a) * t;
+    const pr = V.R.getPixelRatio();
+    if (V.canvas.getBoundingClientRect().width !== V.W || V.canvas.width !== Math.floor(V.W * pr) || (V.thumbR && V.thumbCanvas.width !== Math.floor(V.tW * pr)) || (V.lensR && V.lensCanvas.width !== Math.floor(V.lW * pr))) this.glResize();   // also if a re-render reset the canvas size
+    // eased camera: yaw follows the dial (drag only), elevation follows the cursor's height
+    let dy = ((s.rot - V.yaw) % 360 + 540) % 360 - 180; V.yaw += dy * 0.22;
+    V.el += ((V.elT ?? GLCAM.el) - V.el) * 0.07;
+    const selOn = s.sel !== null ? 1 : 0; V.shift += (selOn - V.shift) * 0.12;
+    // part transforms
+    const KC = GLKNOLL, GAP = GLCAM.gap;
+    V.parts.forEach((P, i) => {
+      const pt = PARTS[i], lift = 0;   // hover only turns the part blue, no lift
+      const ex = [P.c[0], P.c[1] + GLLVL[i] * GAP * p + lift, P.c[2]];
+      const cx = KC.x0 + (i % 5 + 0.5) * KC.w, cz = KC.z0 + (Math.floor(i / 5) + 0.5) * KC.d, kb = P.kbb || P.bb, ks = Math.min(KC.s * (pt.kind === 'screws' || pt.kind === 'feet' ? 2.5 : 1) * (pt.kind === 'cards' ? 1.4 : 1), 0.8 * KC.w / Math.max(1, kb[3] - kb[0]), 0.8 * KC.d / Math.max(1, kb[5] - kb[2]));
+      const kn = [cx, KC.y + (P.bb[4] - P.bb[1]) / 2 * ks, cz];
+      P.grp.position.set(lerp(ex[0], kn[0], k), lerp(ex[1], kn[1], k), lerp(ex[2], kn[2], k)); P.grp.scale.setScalar(lerp(1, ks, k));
+      const closed = p <= 0.03 && k <= 0.01;
+      P.grp.visible = !closed || GLSHELL[pt.kind] === 1;   /* closed: only the outer shells, so it reads as the finished product */
+      P.hull.visible = !closed || (pt.kind !== 'deck' && !pt.onlid);   /* closed: the thin top-case lip and lid edge get crisp 1 px edges only; their outline shells merged into a dark band */
+      const hot = s.sel === i || s.hover === i, dim = s.sel !== null && s.sel !== i;
+      P.edge.color.set(hot ? 0x2d6bff : (dim ? 0xc9c9c9 : 0x111111)); P.hull.uniforms.c.value.set(hot ? 0x2d6bff : (dim ? 0xc9c9c9 : 0x111111)); P.face.color.set(hot ? 0xe1e9fb : 0xffffff);
+      V.cells[i].material.opacity = k > 0.5 && hot ? 0.06 : 0;
+    });
+    // card halves: keep edges/hulls moving with their faces
+    V.parts.forEach((P, i) => { const cards = PARTS[i].kind === 'cards'; P.pieces.forEach((q) => { const ex = cards ? q.side * 70 * p * (1 - k) : 0, t = q.t || q.c; q.cg.position.set(ex + (t[0] - q.c[0]) * k, 0, (t[2] - q.c[2]) * k); }); });
+    V.floorMat.opacity = k;
+    // dashed axes: 5 bottom screws up into the Input Cover, 4 cards along their slide-in axis
+    if (p > 0.02 && k < 0.98) {
+      const bI = PARTS.findIndex((x) => x.kind === 'bottom'), dI = PARTS.findIndex((x) => x.kind === 'deck');
+      const a = [], yS = (bI >= 0 ? GLLVL[bI] * GAP * p + V.parts[bI].bb[1] + 2.8 : 0), yI = (dI >= 0 ? GLLVL[dI] * GAP * p + V.parts[dI].bb[1] + 0.8 : 0);
+      if (bI >= 0 && dI >= 0) GLHOLES.forEach(([x, z]) => a.push(x, yS, z, x, yI, z));
+      GLCARDS.forEach(([x, z, sd]) => a.push(x, -7, z, x + sd * 70 * p, -7, z));
+      V.axG.setAttribute('position', new T.Float32BufferAttribute(a, 3)); V.axes.computeLineDistances(); V.axMat.opacity = Math.min(1, p * 3) * (1 - k);
+    } else V.axMat.opacity = 0;
+    // camera: ortho, framed on the layout at a fixed reference angle (so rotating never pumps the zoom)
+    const B = this.camBasis(V.yaw, V.el), B0 = this.camBasis(0, GLCAM.el);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const C = [0, 0, 0]; let n = 0;
+    V.parts.forEach((P) => { const g = P.grp, sc = g.scale.x, B_ = P.kbb ? P.bb.map((v, j) => lerp(v, P.kbb[j], k)) : P.bb; for (let c = 0; c < 8; c++) { const w = [(c & 1 ? B_[3] : B_[0]) - P.c[0], (c & 2 ? B_[4] : B_[1]) - P.c[1], (c & 4 ? B_[5] : B_[2]) - P.c[2]].map((v, j) => v * sc + [g.position.x, g.position.y, g.position.z][j]); const px = w[0] * B0.x[0] + w[2] * B0.x[2], py = w[0] * B0.y[0] + w[1] * B0.y[1] + w[2] * B0.y[2]; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); C[0] += w[0]; C[1] += w[1]; C[2] += w[2]; n++; } });
+    if (k > 0.01) { const KC2 = GLKNOLL, fx = KC2.x0 + 2.5 * KC2.w, fz = KC2.z0 + KC2.rows * KC2.d / 2;   // every-part view: frame the whole floor
+      [[KC2.x0, KC2.z0], [KC2.x0 + 5 * KC2.w, KC2.z0], [KC2.x0, KC2.z0 + KC2.rows * KC2.d], [KC2.x0 + 5 * KC2.w, KC2.z0 + KC2.rows * KC2.d]].forEach(([x, z]) => { const w = [fx + (x - fx) * k, KC2.y, fz + (z - fz) * k]; const px = w[0] * B0.x[0] + w[2] * B0.x[2], py = w[0] * B0.y[0] + w[1] * B0.y[1] + w[2] * B0.y[2]; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }); }
+    C[0] /= n; C[1] /= n; C[2] /= n;
+    { const cpx = C[0] * B0.x[0] + C[2] * B0.x[2], cpy = C[0] * B0.y[0] + C[1] * B0.y[1] + C[2] * B0.y[2], ox = (x0 + x1) / 2 - cpx, oy = (y0 + y1) / 2 - cpy;   // aim at the centre of the drawing's box, not the mean of its corners
+      for (let j = 0; j < 3; j++) C[j] += B0.x[j] * ox + B0.y[j] * oy; }
+    const mob = window.SC_TOUCH && SC_TOUCH();                     // phones: the part sheet rises from the bottom, so the drawing moves up instead of left
+    const availW = mob ? V.W : V.W * (1 - 0.42 * V.shift), availH = mob ? V.H * (1 - 0.63 * V.shift) : V.H, aspect = availW / availH;
+    let hw = (x1 - x0) / 2 * 1.12, hh = (y1 - y0) / 2 * 1.12; if (hw / hh > aspect) hh = hw / aspect; else hw = hh * aspect;
+    V.wpp = hh * 2 / availH;                                        // world units per screen px
+    const off = mob ? 0 : 0.42 * V.shift * V.W / 2 * V.wpp;        // drawer open: centre the drawing in the space left of it
+    const cam = V.cam; cam.left = -V.W / 2 * V.wpp + off; cam.right = V.W / 2 * V.wpp + off; cam.top = availH / 2 * V.wpp; cam.bottom = (availH / 2 - V.H) * V.wpp; cam.updateProjectionMatrix();
+    cam.position.set(C[0] + B.d[0] * 1500, C[1] + B.d[1] * 1500, C[2] + B.d[2] * 1500); cam.up.set(B.y[0], B.y[1], B.y[2]); cam.lookAt(C[0], C[1], C[2]);
+    V.parts.forEach((P) => { P.hull.uniforms.w.value = V.wpp * 0.9 / P.grp.scale.x; });
+    V.R.render(V.scene, cam);
+    // selected part's label: anchor at its right-most point on screen (viewBox 1300 × 980 overlay)
+    V.proj = (w) => { const v = new T.Vector3(...w).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2]; };
+    this.thumbFrame(); this.glanceFrame();
+  }
+  thumbFrame() {
+    const V = this.v3, s = this.state; if (!V.thumbR || s.sel === null) return;
+    if (V.thumbFor !== s.sel) {
+      V.thumbScene.clear(); const P = V.parts[s.sel];
+      GLDATA[s.sel].forEach((d) => { const G = V.geoms[d]; V.thumbScene.add(new V.T.Mesh(G.g, V.tFace)); V.thumbScene.add(new V.T.LineSegments(G.e, V.tEdge)); if (G.ln) V.thumbScene.add(new V.T.LineSegments(G.ln, V.tEdge)); });
+      if (PARTS[s.sel].kind === 'mainboard' && V.boardG) V.thumbScene.add(new V.T.LineSegments(V.boardG, V.tEdge));
+      V.thumbFor = s.sel; V.tbb = P.bb;
+    }
+    const t = V.thumbCanvas.getBoundingClientRect(); if (t.width !== V.tW) this.glResize();
+    const B = this.camBasis(0, GLCAM.el), bb = V.tbb,   // side-panel view is fixed: it never follows the dial or the cursor tilt
+    c = [(bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2, (bb[2] + bb[5]) / 2];
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const w = [i & 1 ? bb[3] : bb[0], i & 2 ? bb[4] : bb[1], i & 4 ? bb[5] : bb[2]].map((v, j) => v - c[j]); const px = w[0] * B.x[0] + w[2] * B.x[2], py = w[0] * B.y[0] + w[1] * B.y[1] + w[2] * B.y[2]; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+    const asp = V.tW / V.tH; let hw = Math.max(Math.abs(x0), Math.abs(x1)) * 1.15, hh = Math.max(Math.abs(y0), Math.abs(y1)) * 1.15; if (hw / hh > asp) hh = hw / asp; else hw = hh * asp;
+    const cam = V.thumbCam; cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
+    cam.position.set(c[0] + B.d[0] * 1500, c[1] + B.d[1] * 1500, c[2] + B.d[2] * 1500); cam.up.set(...B.y); cam.lookAt(...c);
+    V.thumbR.render(V.thumbScene, cam);
+    const L = s.lens;
+    if (V.lensR && L) {                                              // 3x lens: same scene, a third of the field, centred under the cursor
+      if (V.lensCanvas.getBoundingClientRect().width !== V.lW) this.glResize();
+      const fx = (L.x / V.tW) * 2 - 1, fy = 1 - (L.y / V.tH) * 2, cxw = fx * hw, cyw = fy * hh, lw = hw / 3 * (V.lW / V.tW) * (V.tW / V.lW), lh = lw * V.lH / V.lW;
+      const lc = V.lensCam, half = (hh * 2 / V.tH) * V.lW / 2 / 3; lc.left = cxw - half; lc.right = cxw + half; lc.top = cyw + half * V.lH / V.lW; lc.bottom = cyw - half * V.lH / V.lW; lc.updateProjectionMatrix();
+      lc.position.copy(cam.position); lc.up.copy(cam.up); lc.lookAt(...c); V.lensR.render(V.thumbScene, lc);
+    }
+  }
+  /* at a glance: the same meshes assembled, lid swung open 110° about the hinge line; a still drawing (no rotation, no tilt) */
+  glanceFrame() {
+    const V = this.v3, T = V.T; if (!V.ready || !V.glCanvas) return;
+    const r = V.glCanvas.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+    const pr = Math.min(2, window.devicePixelRatio || 1);
+    if (!V.glDirty && r.width === V.gW && r.height === V.gH && V.glCanvas.width === Math.round(r.width * pr)) return;
+    V.gW = r.width; V.gH = r.height; V.glDirty = false;
+    const sc = V.glScene || (V.glScene = new T.Scene()); sc.clear();
+    const face = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), edge = new T.LineBasicMaterial({ color: 0x111111 });
+    const hull = new T.ShaderMaterial({ side: T.BackSide, uniforms: { w: { value: 0.5 }, c: { value: new T.Color(0x111111) } }, vertexShader: 'uniform float w; void main(){ vec3 p = position + normal * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }', fragmentShader: 'uniform vec3 c; void main(){ gl_FragColor = vec4(c,1.0); }' });
+    const lid = new T.Group(); lid.position.set(0, 0, GLINSET - 1); lid.rotation.x = -110 * Math.PI / 180; sc.add(lid); const lidIn = new T.Group(); lidIn.position.set(0, 0, 1 - GLINSET); lid.add(lidIn);
+    PARTS.forEach((pt, i) => { if (pt.kind === 'screws' || pt.kind === 'feet' || pt.kind === 'hinges') return; const host = (pt.onlid || LIDKINDS.includes(pt.kind)) ? lidIn : sc;
+      GLDATA[i].forEach((d) => { const G = V.geoms[d]; host.add(new T.Mesh(G.g, face)); host.add(new T.LineSegments(G.e, edge)); if (G.ln) host.add(new T.LineSegments(G.ln, edge)); const h = new T.Mesh(G.g, hull); h.renderOrder = -1; host.add(h); });
+      if (V.logo && V.logo.lid && (pt.kind === 'lid' || pt.kind === 'displayasm')) host.add(new T.LineSegments(V.logo.lid, V.logo.mat));
+      if (V.logo && V.logo.bezel && (V.logo.bezKind ? pt.kind === 'bezel' : (pt.kind === 'display' || pt.kind === 'displayasm'))) host.add(new T.LineSegments(V.logo.bezel, V.logo.mat)); });
+    sc.updateMatrixWorld(true); const box = new T.Box3().setFromObject(sc), c = box.getCenter(new T.Vector3());
+    const B = this.camBasis(window.SC_GLANCE_AZ ?? -12, window.SC_GLANCE_EL ?? 22); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let k = 0; k < 8; k++) { const w = [k & 1 ? box.max.x : box.min.x, k & 2 ? box.max.y : box.min.y, k & 4 ? box.max.z : box.min.z].map((v, j) => v - [c.x, c.y, c.z][j]); const px = w[0] * B.x[0] + w[1] * B.x[1] + w[2] * B.x[2], py = w[0] * B.y[0] + w[1] * B.y[1] + w[2] * B.y[2]; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+    const asp = r.width / r.height; let hw = Math.max(-x0, x1) * 1.12, hh = Math.max(-y0, y1) * 1.12; if (hw / hh > asp) hh = hw / asp; else hw = hh * asp;
+    const FOV = 30; let cam;   /* perspective, so the lid recedes like a photo (approved review round, Dec 2026) */
+    if (FOV) { const dist = hh / Math.tan(FOV * Math.PI / 360) * 1.04; cam = new T.PerspectiveCamera(FOV, asp, 10, 20000); cam.position.set(c.x + B.d[0] * dist, c.y + B.d[1] * dist, c.z + B.d[2] * dist); cam.up.set(...B.y); cam.lookAt(c.x, c.y, c.z); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      /* fit: project every vertex, then zoom + offset so the drawing fills the frame with a 6% margin */
+      let a = 1e9, bx = -1e9, ay = 1e9, by = -1e9; const v = new T.Vector3();
+      sc.traverse((o) => { if (!o.isMesh || !o.geometry || o.renderOrder === -1) return; const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i += 3) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld).project(cam); a = Math.min(a, v.x); bx = Math.max(bx, v.x); ay = Math.min(ay, v.y); by = Math.max(by, v.y); } });
+      const s2 = Math.max((bx - a) / 2, (by - ay) / 2) * 1.06; cam.zoom = 1 / s2; cam.updateProjectionMatrix();
+      const W = r.width, H = r.height; cam.setViewOffset(W, H, ((a + bx) / 2) / s2 * W / 2, -((ay + by) / 2) / s2 * H / 2, W, H); }
+    else { cam = V.glCam || (V.glCam = new T.OrthographicCamera(-1, 1, 1, -1, -5000, 5000)); cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
+    cam.position.set(c.x + B.d[0] * 1500, c.y + B.d[1] * 1500, c.z + B.d[2] * 1500); } cam.up.set(...B.y); cam.lookAt(c.x, c.y, c.z);
+    hull.uniforms.w.value = hh * 2 / r.height * 0.8;
+    V.R.setSize(r.width, r.height, false); V.R.render(sc, cam);
+    const cv = V.glCanvas; cv.width = Math.round(r.width * pr); cv.height = Math.round(r.height * pr); const cx = cv.getContext('2d'); cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(V.R.domElement, 0, 0, cv.width, cv.height);
+    this.glResize(); V.R.render(V.scene, V.cam);
+  }
+  glPick(e, click) {
+    const V = this.v3; if (!V.ready) return null;
+    const r = V.canvas.getBoundingClientRect(), nd = new V.T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    V.ray.setFromCamera(nd, V.cam);
+    const objs = this.anim.k > 0.5 ? V.cells : V.parts.flatMap((P) => P.meshes);
+    const hit = V.ray.intersectObjects(objs, false)[0];
+    return hit ? hit.object.userData.part : null;
+  }
+
+  /* ---------- footer key field (same as home) ---------- */
+  makeField(el, host) {
+    const f = { el, host, tx: null, ty: null, mx: 0, my: 0, last: 0, cells: [], builtFor: 0 };
+    const fpt = (e) => { const r = el.getBoundingClientRect(); f.tx = e.clientX - r.left; f.ty = e.clientY - r.top; f.last = performance.now(); };
+    host.addEventListener('pointerdown', (e) => { f.down = true; fpt(e); });
+    const fup = () => { f.down = false; }; window.addEventListener('pointerup', fup); window.addEventListener('pointercancel', fup);
+    host.addEventListener('pointermove', (e) => { if ((window.SC_TOUCH && SC_TOUCH()) && !f.down) return; fpt(e); });   /* phones: the trail follows a pressed finger, not hover */
+    host.addEventListener('pointerleave', () => { f.tx = null; });
+    this.buildField(f); return f;
+  }
+  buildField(f) {
+    const U = this.props.keySize ?? 12; const r = f.el.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    f.W = r.width; f.H = r.height || 800; f.el.width = f.W * d; f.el.height = f.H * d;
+    f.ctx = f.el.getContext('2d'); f.ctx.setTransform(d, 0, 0, d, 0, 0);
+    const L = 'QWERTYUIOPASDFGHJKLZXCVBNM1234567890'.split('').concat(['F1','F2','F3','F4','F5','F6','F7','F8','F9','Fn','⌘','⌥','↑','↓','←','→','/',';','[',']','-','=']);
+    const gap = Math.max(1, Math.round(U * 0.14)), k = U - gap; f.cells = []; let i = 0;
+    for (let y = 1; y < f.H; y += U) for (let x = 1; x < f.W; x += U) { const hh = Math.imul(i + 7, 2654435761) >>> 0; f.cells.push({ x, y, s: k, l: L[hh % L.length], h: 0 }); i++; }
+    f.U = U; f.builtFor = U;
+  }
+  drawField(f, ts) {
+    if ((this.props.keySize ?? 12) !== f.builtFor) this.buildField(f);
+    const c = f.ctx; if (!c) return; if (f.down) f.last = ts; const U = f.U;
+    const active = f.tx !== null && ts - f.last < 120 && (f.keys === false || this.state.footPixels !== false);   // footer heat obeys the footer switch
+    if (f.tx !== null) { if (f.mx === 0 && f.my === 0) { f.mx = f.tx; f.my = f.ty; } f.mx += (f.tx - f.mx) * 0.35; f.my += (f.ty - f.my) * 0.35; }
+    const ST = [[235,235,235],[196,196,196],[122,143,191],[45,107,255]];
+    const ramp = (v) => { const tt = Math.min(1, Math.max(0, (v - 0.15) / 0.85)) * 3, j = Math.min(2, Math.floor(tt)), q = tt - j, a = ST[j], b = ST[j + 1]; const col = a.map((z, n) => Math.round(z + (b[n] - z) * q)); ramp.lum = 0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2]; return 'rgb(' + col.join(',') + ')'; };
+    c.clearRect(0, 0, f.W, f.H); c.font = Math.max(6, Math.round(U * 0.55)) + 'px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 0.6;
+    const rad = 55, showL = U >= 10;
+    for (const k of f.cells) {
+      const cx = k.x + k.s / 2, cy = k.y + k.s / 2, dd = Math.hypot(f.mx - cx, f.my - cy);
+      if (active && dd < rad) k.h = Math.min(1, k.h + (1 - dd / rad) * 0.35); k.h *= 0.9;
+      if (k.h > 0.15) { c.fillStyle = ramp(k.h); c.fillRect(k.x, k.y, k.s, k.s); if (showL && k.l.length <= 2) { c.fillStyle = ramp.lum < 150 ? '#FFFFFF' : '#2D6BFF'; c.fillText(k.l, cx, cy + 0.5); } }
+      else { c.strokeStyle = '#D4D4D4'; c.strokeRect(k.x + 0.5, k.y + 0.5, k.s - 1, k.s - 1); if (showL && k.l.length <= 2) { c.fillStyle = '#A3A3A3'; c.fillText(k.l, cx, cy + 0.5); } }
+    }
+  }
+
+  renderVals() {
+    const s = this.state, { p, k } = this.anim;
+    const lerp = (a, b, t) => a + (b - a) * t, clamp = (v) => Math.max(0, Math.min(1, v));
+    const V3 = this.v3, items = [], hits = [], markers = [], tags = []; let axes = '', floor = '';
+    if (V3.ready && V3.proj) {
+      const W = V3.W || 1;
+      if (s.sel !== null && k < 0.5) {                               // label only for the part that is open in the side panel
+        const P = V3.parts[s.sel], g = P.grp, sc = g.scale.x; let best = null, lo = null;
+        for (let c = 0; c < 8; c++) { const w = [(c & 1 ? P.bb[3] : P.bb[0]) - P.c[0], (c & 2 ? P.bb[4] : P.bb[1]) - P.c[1], (c & 4 ? P.bb[5] : P.bb[2]) - P.c[2]].map((v, j) => v * sc + [g.position.x, g.position.y, g.position.z][j]); const q = V3.proj(w); if (!best || q[0] > best[0]) best = q; if (!lo || q[0] < lo[0]) lo = q; }
+        const pt = PARTS[s.sel], label = pt.name.toUpperCase() + (pt.count > 1 ? ' ×' + pt.count : ''), room = (1 - 0.42) * W - best[0] * W;   // label on the right unless it would run under the side panel
+        const left = room < 40 + 28 + label.length * 7.4 + 16, A = left ? lo : best, ax = A[0], ay = A[1], d = (left ? -40 : 40) / W * 1000;
+        markers.push({ n: pt.n, label, px: (ax * 100).toFixed(2), py: (ay * 100).toFixed(2), lx: left ? '-40px' : '40px', tx: left ? 'translate(-100%, -50%)' : 'translateY(-50%)', dir: left ? 'row-reverse' : 'row', lead: 'M' + (ax * 1000).toFixed(1) + ' ' + (ay * 1000).toFixed(1) + 'L' + (ax * 1000 + d).toFixed(1) + ' ' + (ay * 1000).toFixed(1), op: s.rotating ? '0' : '1' });
+      }
+      if (k > 0.5) { const KC = GLKNOLL; PARTS.forEach((pt, i) => { const q = V3.proj([KC.x0 + (i % 5) * KC.w + 10, KC.y, KC.z0 + (Math.floor(i / 5) + 1) * KC.d - 10]); const hot = s.sel === i || s.hover === i; tags.push({ n: pt.n, px: (q[0] * 100).toFixed(2), py: (q[1] * 100).toFixed(2), op: clamp((k - 0.5) * 2).toFixed(2), bg: hot ? '#2D6BFF' : '#FFFFFF', fg: hot ? '#FFFFFF' : '#111111', bd: hot ? '#2D6BFF' : '#111111' }); }); }
+    }
+    const L = this.lap || NOLAP, all = this.lapAll || [];
+    const sel = s.sel !== null && s.sel < PARTS.length ? s.sel : null, sp = (sel !== null ? PARTS[sel] : PARTS[0]) || { n: '—', name: '', count: 1, desc: '', src: [] };
+    let thumb = { fill: '', det: '' }, tb = '0 0 100 100';
+    const NP = Math.max(1, PARTS.length), prevI = sel === null ? 0 : (sel + NP - 1) % NP, nextI = sel === null ? 0 : (sel + 1) % NP;
+    const between = sel === null ? '' : (sel === 0 ? 'Top of the stack' : (sel === PARTS.length - 1 ? 'Bottom of the stack' : PARTS[sel - 1].name + ' and ' + PARTS[sel + 1].name));
+
+    const dark = '#0D0D0D';
+    const cfgNames = (L.configs.length ? L.configs : ['Not published']).map((x) => x.toUpperCase());
+    const finNames = L.finishes.map((x) => x.name), finC = L.finishes.map((x) => x.c), fin = Math.min(s.fin, Math.max(0, finNames.length - 1)), cfg = Math.min(s.cfg, cfgNames.length - 1);
+    const tabNames = ['ALL', 'MANUFACTURER', 'TEARDOWNS', 'SPEC SHEETS'];
+    const srcs = L.sources.filter((x) => s.src === 0 || x.k === tabNames[s.src]).map((x, i) => ({ n: String(i + 1).padStart(3, '0'), t: x.t, tf: x.tf || x.t, k: x.k, pub: x.pub }));
+    const GROUPS = L.groups;
+    const srcName = (ids) => (ids || []).map((id) => { const so = L.sources.find((x) => x.id === id); return so ? so.pub + ' · ' + so.t : ''; }).filter(Boolean).join('; ');
+    const ROWS = (pt) => [
+      ['Material', pt.mat || '[—]'], ['Held by', pt.held || '[—]'], ['Reached after', pt.after || '[—]'], ['Sits between', between],
+      ['Data', STATUS[pt.status] || pt.status || '[—]'], ['Drawn from', pt.drawn || '[—]']
+    ];
+    const knollOn = s.tk > 0.5;
+    const CFG = L.configs || [];
+    const mkRow = (key, label, r, cls) => {
+      const o = r.o && r.o.length > 1 ? r.o : null, linked = !!o && o.length === CFG.length && CFG.length > 1;
+      const det = !o && r.d && r.d.length ? r.d : null;
+      const idx = o ? Math.min(o.length - 1, s.ro[key] ?? (linked ? cfg : 0)) : 0, open = s.dd === key, plainV = r.v || 'Not published';
+      const optOut = o ? o.map((t, j) => ({ t, cls: 'ddo', cf: linked ? CFG[j].toUpperCase() : '', sel: j === idx ? 'true' : 'false', pick: () => this.setState(linked ? { dd: null, cfg: j, ro: {} } : { dd: null, ro: Object.assign({}, s.ro, { [key]: j }) }) }))
+        : (det || []).map((t) => ({ t, cls: 'ddo info', cf: '', sel: 'false', pick: () => this.setState({ dd: null }) }));
+      return { k: label, dd: !!(o || det), plain: !(o || det), open, openAria: open ? 'true' : 'false', aria: label + ': ' + (o ? o[idx] : plainV) + (o ? ', ' + o.length + ' options' : det ? ', details' : ''),
+        v: o ? ((r.os && r.os[idx]) || o[idx]) : plainV, c: plainV === 'Not published' ? '#5C5C5C' : '#111111', title: (det ? det.join('; ') : plainV) + (r.n ? ' — ' + r.n : ''),
+        toggle: () => this.setState({ dd: open ? null : key }), opts: optOut };
+    };
+    const BR = (L.brand || '[BRAND]').toUpperCase(), PHOTOS = SC.photos(L.id).map((ph) => [ph.alt, '© ' + BR + ' · OFFICIAL IMAGE', ph.src, ph.scene ? 'cover' : 'contain']); if (!PHOTOS.length) PHOTOS.push(['', '', '', 'contain']);
+    return {
+      footAria: this.state.footPixels !== false ? 'true' : 'false', footLabel: this.state.footPixels !== false ? 'ON' : 'OFF',
+      footSwitchBg: this.state.footPixels !== false ? '#111111' : '#CFCFCB', footKnob: this.state.footPixels !== false ? 16 : 2,
+      toggleFootPixels: () => this.setState({ footPixels: this.state.footPixels === false }),
+      likedCount: Object.values(s.likes).filter(Boolean).length, heartFill: s.likes[L.id] ? '#2D6BFF' : 'none', heartStroke: s.likes[L.id] ? '#2D6BFF' : '#111111', likeLabel: s.likes[L.id] ? 'LIKED' : 'LIKE', likedAria: s.likes[L.id] ? 'true' : 'false',
+      toggleLike: () => SC.toggleLike(L.id),
+      lapId: s.lap, lapName: L.name, lapSub: L.brand + ' · ' + L.year + ' · ' + (CFG[cfg] || CFG[0] || ''), offUrl: L.url || '#', loadOp: s.loading ? 1 : 0,
+      lapOpts: all.map((x) => ({ id: x.id, name: x.name })),
+      glAria: 'Exploded ' + L.name + ', drawn as a mechanical drawing. Drag sideways to rotate; move the cursor up or down to tilt the view.',
+      glanceAria: L.name + ' with the lid open, mechanical line drawing', drawBasis: (L.drawing_basis || '').toUpperCase(),
+      srcNote: 'Everything here comes from ' + L.sources.length + ' sources (manufacturer pages, service manuals, teardowns) you can check yourself.',
+      checkedLine: 'Last checked ' + (L.sources.map((x) => x.acc).filter(Boolean).sort().pop() || '[date]') + ' against the manufacturer pages.',
+      drawOp: s.view === 'drawing' ? 1 : 0, photoOp: s.view === 'photo' ? 1 : 0,
+      drawBg: s.view === 'drawing' ? dark : '#FFFFFF', drawFg: s.view === 'drawing' ? '#FFFFFF' : dark, drawBd: s.view === 'drawing' ? dark : '#808080',
+      photoBg: s.view === 'photo' ? dark : '#FFFFFF', photoFg: s.view === 'photo' ? '#FFFFFF' : dark, photoBd: s.view === 'photo' ? dark : '#808080',
+      showDrawing: () => this.setState({ view: 'drawing' }), showPhoto: () => this.setState({ view: 'photo' }),
+      groupCount: PARTS.length, partCount: PARTS.reduce((a, x) => a + x.count, 0), specGroupCount: GROUPS.length,
+      keySpecs: L.key.map((r) => mkRow('k:' + r.k, r.k, r)),
+      configs: cfgNames.map((name, i) => ({ name, bg: cfg === i ? dark : '#FFFFFF', fg: cfg === i ? '#FFFFFF' : dark, border: cfg === i ? dark : '#808080', pick: () => this.setState({ cfg: i, ro: {}, dd: null }) })),
+      finishes: finNames.map((name, i) => ({ name, c: finC[i], ring: fin === i ? dark : 'transparent', pick: () => this.setState({ fin: i }) })),
+      finishName: finNames[fin] || 'Not published',
+      insideStats: L.stats.map(([v, l], i, A) => { const mx = Math.max(...A.map((x) => String(x[0]).length)), fs = mx > 9 ? 18 : mx > 7 ? 22 : 26; const u = l === 'MM THICK' ? 'mm' : ''; return { v, u, l: { 'PARTS DRAWN': 'PARTS', 'MM THICK': 'THICKNESS', 'SCREW HEADS': 'SCREW HEAD' }[l] || l, bl: i ? '1px solid #D4D4D4' : '0', fs }; }),
+      replace: L.replace.length ? L.replace.map((t) => ({ t: t === 'WI-FI' ? 'Wi-Fi' : t === 'SSD' ? 'SSD' : t[0] + t.slice(1).toLowerCase(), f: '#1F55E0', c: '#111111' })) : [{ t: 'None confirmed', f: '#A3A3A3', c: '#5C5C5C' }],
+      unhover: () => this.setState({ hover: null }),
+      barRight: s.sel !== null ? 'calc(42% + 16px)' : '16px',
+      parts: items, markers, tags, stageCursor: s.hover !== null ? 'pointer' : 'grab',
+      lensMove: (e) => { if ((window.SC_TOUCH && SC_TOUCH())) return; const r = e.currentTarget.getBoundingClientRect(); this.setState({ lens: { x: e.clientX - r.left, y: e.clientY - r.top } }); }, lensOff: () => this.setState({ lens: null }),
+      lensX: s.lens ? s.lens.x : 0, lensY: s.lens ? s.lens.y : 0, lensOp: s.lens ? 1 : 0,
+      setGL: this.setGL, setThumb: this.setThumb, setLens: this.setLens,
+      axesD: axes, axesOp: (clamp(p * 3) * (1 - k)).toFixed(2),
+      floorD: floor, floorOp: k.toFixed(2), tagsOp: clamp((k - 0.5) * 2).toFixed(2),
+      explodeH: s.scrollable ? 3400 : 1000,
+      hits, ticks: this.ticks || (this.ticks = Array.from({ length: 217 }, (_, j) => { const d = j * 5 - 360, n = ((d % 360) + 360) % 360, major = n % 90 === 0, mid = n % 15 === 0; return { x: (d + 360) * 2, h: major ? 14 : (mid ? 9 : 5), c: major ? '#111111' : '#808080', lb: major ? 22 : 0, l: major ? n + '°' : '' }; })),
+      rulerX: 180 - (s.rot + 360) * 2, setRuler: this.setRuler,
+      rulerKey: (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); this.setRot(s.rot - 5); } if (e.key === 'ArrowRight') { e.preventDefault(); this.setRot(s.rot + 5); } },
+      knollBorder: '#111111',
+      photoLabel: (PHOTOS[s.photo] || PHOTOS[0])[0], photoCaption: (PHOTOS[s.photo] || PHOTOS[0])[1], photoSrc: L.id ? (PHOTOS[s.photo] || PHOTOS[0])[2] : '', photoFit: (PHOTOS[s.photo] || PHOTOS[0])[3], ...SC.photoBox(PHOTOS[s.photo] || PHOTOS[0]), photoLoaded: (e) => { const src = e.target.getAttribute('src'); SC._photoCache[src] = SC.measurePhoto(e.target); this.setState({ pm: (this.state.pm || 0) + 1 }); }, photoNum: s.photo + 1, photoTotal: PHOTOS.length, photoPe: s.view === 'photo' ? 'auto' : 'none',
+      prevPhoto: () => this.setState({ photo: (s.photo + PHOTOS.length - 1) % PHOTOS.length }), nextPhoto: () => this.setState({ photo: (s.photo + 1) % PHOTOS.length }),
+      pct: Math.round(p * 100), hintOp: (s.scrollable ? clamp(1 - p * 2.5) * (1 - k) : 0).toFixed(2),
+      rot: s.rot, resetRot: () => this.setRot(0),
+      knollLabel: knollOn ? 'BACK TO EXPLODED' : 'SHOW EVERY PART', knollBg: knollOn ? dark : '#FFFFFF', knollFg: knollOn ? '#FFFFFF' : dark,
+      toggleKnoll: () => this.setState(knollOn ? { tk: 0, tp: 1 } : { tk: 1, tp: 1 }),
+      setExplode: this.setExplode, setStage: this.setStage, setDrawing: this.setDrawing,
+      drawerX: sel === null ? '101%' : '0%', closeDrawer: () => this.setState({ sel: null }),
+      selN: sp.n, selStep: 16 - Number(sp.n), selName: sp.name, selCount: sp.count > 1 ? '×' + sp.count : '', selDesc: sp.desc,
+      selRows: ROWS(sp).map(([l, v]) => ({ l, v: v === '[—]' ? 'Not published' : v })),
+      thumbFill: thumb.fill, thumbDet: thumb.det, thumbBox: tb, thumbSw: (1.4 * (this.thumbScale || 1)).toFixed(2), thumbDw: (0.9 * (this.thumbScale || 1)).toFixed(2),
+      prevPart: () => this.setState({ sel: prevI }), nextPart: () => this.setState({ sel: nextI }),
+      prevName: (PARTS[prevI] || sp).name.toUpperCase(), nextName: (PARTS[nextI] || sp).name.toUpperCase(),
+      materials: L.materials.map((r) => mkRow('m:' + r.k, r.k, r)),
+      specGroups: GROUPS.map((g) => ({ name: g.name, src: g.src, rows: g.rows.map((r) => mkRow('g:' + g.name + ':' + r.k, r.k, r)) })),
+      clips: [{ n: '01', tag: 'OPENING', t: '[Removing the bottom cover]' }, { n: '02', tag: 'BATTERY', t: '[Disconnecting the battery]' }, { n: '03', tag: 'COOLING', t: '[Cleaning the fans]' }],
+      srcTabs: tabNames.map((name, i) => ({ name, bg: s.src === i ? dark : '#FFFFFF', fg: s.src === i ? '#FFFFFF' : dark, bd: s.src === i ? dark : '#808080', pick: () => this.setState({ src: i }) })),
+      sources: srcs,
+      srcEmptyDisplay: srcs.length ? 'none' : 'flex', srcEmptyText: ['NO SOURCES FOUND FOR THIS LAPTOP', 'NO MANUFACTURER SOURCES FOUND FOR THIS LAPTOP', 'NO TEARDOWNS FOUND FOR THIS LAPTOP', 'NO SPEC SHEETS FOUND FOR THIS LAPTOP'][s.src],
+      related: all.filter((x) => x.id !== L.id).sort((a, b) => (b.brand === L.brand) - (a.brand === L.brand)).slice(0, 4).map((x, i) => { const on = !!s.likes[x.id], ks = (n) => (x.key.find((r) => r.k === n) || {}); const kv = (n) => { const r = ks(n); return r.o ? r.o[0] : (r.v || '—'); };
+        return { n: String(i + 1).padStart(2, '0'), name: x.name, sub: x.year + ' · ' + ((x.use || [])[0] || x.brand), brand: x.brand, pick: () => this.switchLap(x.id),
+          heart: on ? '#2D6BFF' : 'none', heartStroke: on ? '#2D6BFF' : '#111111', likedAria: on ? 'true' : 'false', likeLabel: on ? 'Remove ' + x.name + ' from liked' : 'Like ' + x.name,
+          like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(x.id); }, img: SC.tile(x.id, 0), draw: SC.draw(x.id, 'explode'), href: SC.link(x.id),
+          specs: [['CPU', kv('Processor')], ['SCREEN', (kv('Display').split(' · ')[0])], ['BATTERY', kv('Battery')], ['WEIGHT', kv('Weight')]].map(([k, v]) => ({ k, v })) }; }),
+      jump: (e) => { e.preventDefault(); const t = document.getElementById(e.currentTarget.getAttribute('data-to')); if (t) t.scrollIntoView({ behavior: 'smooth' }); },
+      setCanvas: this.setCanvas
+    };
+  }
+}
+</script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sciteka liked</title>
+<script src="js/site.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/posters.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/* TILE-RULES: tiles keep their picture on hover (no drawing swap); the white panel rises only as far as its text needs */
+.hc .hc-alt{display:none!important}.hc:hover .hc-main,.hc .hc-main{opacity:1!important;visibility:visible!important}
+@media (min-width:992px){.pc:hover .pc-info{top:calc(100% - 138px)!important}}
+:root{color-scheme:light}button{color:#111111}</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+<script src="js/loader.js"></script>
+<x-dc><template data-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111111}a:hover{color:#1F55E0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2D6BFF;outline-offset:2px}
+/* Sciteka states (design system): solid -> select blue, outline -> ink, chips -> ink border */
+button[style*="background: #0D0D0D"],a[style*="background: #0D0D0D"],button[style*="background: #111111"],a[style*="background: #111111"]{transition:background-color .15s,border-color .15s}
+button[style*="background: #0D0D0D"]:hover,a[style*="background: #0D0D0D"]:hover,button[style*="background: #111111"]:hover,a[style*="background: #111111"]:hover{background:#2D6BFF!important;border-color:#2D6BFF!important;color:#FFFFFF!important}
+button[style*="border: 1px solid #111111"][style*="background: #FFFFFF"]:hover,a[style*="border: 1px solid #111111"]:hover{background:#0D0D0D!important;border-color:#0D0D0D!important;color:#FFFFFF!important}
+button[style*="border: 1px solid #808080"]:hover{border-color:#111111!important}
+@media (min-width:769px){.hc{transition:background-color .5s}.hc:hover{background:#F5F5F5!important}}
+.mono{font-family:'IBM Plex Mono',monospace}
+.hc .hc-main{transition:opacity .5s,visibility .5s}
+.hc .hc-alt{position:absolute;inset:0;background:#F5F5F5;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+@media (min-width:769px){.hc:hover .hc-alt{opacity:1;visibility:inherit;transition:opacity .5s,visibility .5s}.hc:hover .hc-main{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}}
+.row:hover{background:#F5F5F5}
+.acc:hover{background:#0D0D0D}
+input[type=range]{accent-color:#111111}
+.one{overflow:hidden;text-overflow:clip;white-space:nowrap;min-width:0}
+.pc{position:relative;overflow:hidden;display:block;background:#EBEBEB;aspect-ratio:411 / 554;color:#111111}
+.pc .pc-img{position:absolute;left:0;right:0;top:0;height:81.23%}
+.pc .pc-info{position:absolute;left:0;right:0;top:81.23%;bottom:0;padding:16px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,0);transition:top .6s cubic-bezier(.23,.8,.76,.93),background-color .6s cubic-bezier(.23,.8,.76,.93)}
+.pc .pc-specs{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pc .pc-act{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pc .pc-act[data-on="true"],.pc .pc-act:focus-visible{opacity:1;visibility:visible}
+@media (min-width:992px){.pc:hover .pc-info{top:56%;background:#FFFFFF}.pc:hover .hc-alt{bottom:31%}.pc:hover .pc-specs{opacity:1;visibility:visible;transition:opacity .4s .15s,visibility .4s .15s}.pc:hover .pc-act{opacity:1;visibility:visible}}
+@media (max-width:991.98px){.pc .pc-act{opacity:1;visibility:visible}}
+.pc .pc-link{position:absolute;inset:0;z-index:1}
+.pc .pc-top{position:absolute;left:16px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.pc .pc-top button{pointer-events:auto}
+.rs{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:14px;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:#111111}
+</style>
+</helmet>
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; line-height: 1.3; color: #111111; background: #FFFFFF">
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; height: 44px; border-bottom: 1px solid #D4D4D4">
+<div style="height: 44px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 24px; flex: 1 1 0">
+<a href="index.html" style="font-size: 22px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; text-decoration: none">sciteka</a>
+</div>
+<nav aria-label="Main" class="hnav"><a href="laptops.html" class="hl">LAPTOPS</a><a href="brands.html" class="hl">BRANDS</a><a href="about.html" class="hl">ABOUT</a></nav>
+<div class="hright" data-live="all"><form class="hs" role="search" data-hs-form hidden><input data-hs-input type="search" placeholder="SEARCH LAPTOPS" aria-label="Search laptops" autocomplete="off" spellcheck="false"><span class="hs-k" aria-hidden="true">ESC</span></form><button type="button" class="hi" data-hs-btn aria-label="Search" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l4 4"></path></svg></button><a href="liked.html" class="hi cur" data-hliked aria-label="Liked laptops"><svg width="15" height="14" viewBox="0 0 16 15" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg><span class="hb" data-hbadge hidden></span></a></div>
+</div>
+</header>
+
+<section style="padding: 12px 16px 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500"><a href="index.html" style="text-decoration: none">HOME</a> <span style="color: #5C5C5C">›</span> LIKED</p>
+<div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(64px, 8vw, 136.8px); line-height: 0.9; font-weight: 500; letter-spacing: -0.03em">Liked <span class="mono" style="font-size: 0.28em; font-weight: 400; letter-spacing: 0; vertical-align: top">({{likedCount}})</span></h1>
+<p style="margin: 0 0 8px; width: 360px; font-size: 14px; line-height: 18.2px">Your shortlist, kept just for you. It lives in this browser only: no account, and nothing sent anywhere.</p>
+</div>
+</section>
+
+<div style="position: sticky; top: 44px; z-index: 15; margin: 0 16px; height: 33px; background: #0D0D0D; color: #FFFFFF; display: {{barDisplay}}; align-items: center; gap: 16px; padding: 0 8px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span class="mono" style="margin-right: auto">{{likedCount}} LAPTOPS</span>
+<div style="display: flex; gap: 2px" role="group" aria-label="Sort">
+<sc-for list="{{sorts}}" as="so" hint-placeholder-count="2">
+<button onClick="{{so.pick}}" style="height: 23px; padding: 0 8px; border: 0; background: {{so.bg}}; color: #FFFFFF; font: inherit; cursor: pointer">{{so.label}}</button>
+</sc-for>
+</div>
+<button onClick="{{askClear}}" style="display: {{clearBtnDisplay}}; height: 23px; padding: 0 8px; border: 0; background: transparent; color: #FFFFFF; font: inherit; cursor: pointer">CLEAR ALL</button>
+<span style="display: {{confirmDisplay}}; align-items: center; gap: 6px"><span>REMOVE ALL {{likedCount}}?</span><button onClick="{{doClear}}" style="height: 23px; padding: 0 8px; border: 0; background: #FFFFFF; color: #111111; font: inherit; cursor: pointer">YES, CLEAR</button><button onClick="{{cancelClear}}" style="height: 23px; padding: 0 8px; border: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; font: inherit; cursor: pointer">KEEP</button></span>
+</div>
+
+<section style="padding: 24px 16px 96px; display: {{gridDisplay}}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div class="pc hc">
+<span class="pc-img">
+<span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{t.img}}" alt="{{t.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></span>
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{t.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain">
+</span>
+<span class="pc-top" style="position: absolute; left: 16px; right: 12px; top: 12px; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span style="display: flex; gap: 4px; align-items: center"></span>
+<button onClick="{{t.like}}" class="pc-act" data-on="{{t.likedAria}}" aria-label="{{t.likeLabel}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{t.heart}}" stroke="{{t.heartStroke}}" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button>
+</span>
+</span>
+<span class="pc-info">
+<span style="font-size: 14px; line-height: 18.2px; font-weight: 600">{{t.name}}</span>
+<span style="margin-top: 4px; font-size: 11px; line-height: 14px; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C"><span class="t-desk">{{t.brand}} · {{t.year}} · {{t.use}}</span><span class="t-phone">{{t.brand}}</span></span>
+<span class="pc-specs rs"><span class="one"><span style="color: #5C5C5C">CPU</span> {{t.cpu}}</span><span class="one"><span style="color: #5C5C5C">SCREEN</span> {{t.inch}}</span><span class="one"><span style="color: #5C5C5C">BATTERY</span> {{t.wh}}</span><span class="one"><span style="color: #5C5C5C">WEIGHT</span> {{t.kgLabel}}</span></span>
+</span>
+<a href="{{t.href}}" class="pc-link" aria-label="Open {{t.name}}"></a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: {{emptyDisplay}}; flex-direction: column; padding: 24px 16px 96px; gap: 40px">
+<div style="height: 360px; background: #F5F5F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+<span style="font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.32px">Nothing liked yet</span>
+<span style="width: 360px; font-size: 14px; line-height: 18.2px">Tap the heart on any laptop and it'll wait here for you.</span>
+<a href="laptops.html" style="height: 45px; padding: 0 24px; display: flex; align-items: center; background: #0D0D0D; color: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">BROWSE LAPTOPS</a>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end"><span style="font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.32px">Start with these</span><span class="mono" style="font-size: 12px">FULLY EXPLODED · NEWEST</span></div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{suggest}}" as="t" hint-placeholder-count="4">
+<div class="pc hc">
+<span class="pc-img">
+<span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{t.img}}" alt="{{t.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></span>
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{t.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain">
+</span>
+<span class="pc-top" style="position: absolute; left: 16px; right: 12px; top: 12px; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span style="display: flex; gap: 4px; align-items: center"></span>
+<button onClick="{{t.like}}" class="pc-act" data-on="{{t.likedAria}}" aria-label="{{t.likeLabel}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{t.heart}}" stroke="{{t.heartStroke}}" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button>
+</span>
+</span>
+<span class="pc-info">
+<span style="font-size: 14px; line-height: 18.2px; font-weight: 600">{{t.name}}</span>
+<span style="margin-top: 4px; font-size: 11px; line-height: 14px; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C"><span class="t-desk">{{t.brand}} · {{t.year}} · {{t.use}}</span><span class="t-phone">{{t.brand}}</span></span>
+<span class="pc-specs rs"><span class="one"><span style="color: #5C5C5C">CPU</span> {{t.cpu}}</span><span class="one"><span style="color: #5C5C5C">SCREEN</span> {{t.inch}}</span><span class="one"><span style="color: #5C5C5C">BATTERY</span> {{t.wh}}</span><span class="one"><span style="color: #5C5C5C">WEIGHT</span> {{t.kgLabel}}</span></span>
+</span>
+<a href="{{t.href}}" class="pc-link" aria-label="Open {{t.name}}"></a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div role="status" aria-live="polite" style="position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translate(-50%, {{toastY}}); opacity: {{toastOp}}; transition: transform 300ms ease, opacity 300ms ease; display: flex; align-items: center; gap: 16px; height: 45px; padding: 0 8px 0 16px; background: #0D0D0D; color: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; pointer-events: {{toastPe}}">
+<span>{{toastText}}</span><button onClick="{{undo}}" style="height: 29px; padding: 0 10px; border: 0; background: #FFFFFF; color: #111111; font: inherit; cursor: pointer">UNDO</button>
+</div>
+
+<footer style="position: relative; height: 866px; overflow: hidden">
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair"></canvas>
+<div style="position: relative; margin: 16px; background: #FFFFFF; min-height: 174px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<form style="width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; background: #EBEBEB"><label for="em" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label><input id="em" type="email" placeholder="ENTER EMAIL" style="flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 12px"><button type="button" aria-label="Subscribe" style="width: 36px; height: 32px; border: 0; background: transparent; cursor: pointer">→</button></div>
+<p style="margin: 0; font-size: 14px; line-height: 18.2px; width: 342px; max-width: 100%">A monthly digest from Sciteka: new teardowns, part explainers and industry highlights.</p>
+<label style="display: flex; gap: 10px; font-size: 14px; align-items: center"><input type="checkbox"> I consent to being contacted by Sciteka</label>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 50%; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">EXPLORE</span><a href="laptops.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LAPTOPS</a><a href="brands.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">BRANDS</a><a href="liked.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LIKED</a><a href="index.html#explore" style="padding: 3px 0; text-decoration: none">EXPLORE</a></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">LEARN</span><a href="about.html#how" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">GUIDES</a><a href="about.html#sources" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">SOURCES</a><a href="about.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">ABOUT</a><a href="about.html#report" style="padding: 3px 0; text-decoration: none">CONTACT</a></div>
+</div>
+</div>
+<p style="position: absolute; right: 16px; bottom: 34px; margin: 0; font-size: clamp(64px, 7.6vw, 150px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.8; padding: 4px 10px 8px; pointer-events: none">sciteka</p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30px; padding: 0 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span>© 2026, SCITEKA. ALL RIGHTS RESERVED.</span>
+<span style="display: flex; gap: 20px"><a href="about.html#what" style="text-decoration: none">PRIVACY POLICY</a><a href="about.html#sources" style="text-decoration: none">SOURCES</a></span>
+</div>
+</footer>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keySize":{"editor":"range","min":8,"max":24,"step":1,"default":12,"unit":"px","section":"Footer"},"$preview":{"width":1440,"height":2200}}'>
+let ALL = [];   // SC.card() for every laptop, in catalogue order
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { footPixels: true, liked: [], sort: 'recent', confirm: false, toast: null };
+    this.setLikedArr = (o) => { SC.setLiked(o.liked.map((i) => ALL[i].id)); this.setState(o); };
+    this.fields = {};
+    this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement); };
+  }
+  componentDidMount() {
+    SC.data().then((L) => { ALL = L.map((l, i) => ({ ...SC.card(l), i, tierA: l.tier === 'A' })); this.setState({ liked: SC.liked().map((id) => ALL.findIndex((x) => x.id === id)).filter((i) => i >= 0) }); });
+    this.onResize = () => { Object.values(this.fields).forEach((f) => this.buildField(f)); };
+    window.addEventListener('resize', this.onResize);
+    const loop = (ts) => { Object.values(this.fields).forEach((f) => this.drawField(f, ts)); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.toastT); window.removeEventListener('resize', this.onResize); }
+  makeField(el, host) {
+    const f = { el, host, tx: null, ty: null, mx: 0, my: 0, last: 0, cells: [], builtFor: 0 };
+    const fpt = (e) => { const r = el.getBoundingClientRect(); f.tx = e.clientX - r.left; f.ty = e.clientY - r.top; f.last = performance.now(); };
+    host.addEventListener('pointerdown', (e) => { f.down = true; fpt(e); });
+    const fup = () => { f.down = false; }; window.addEventListener('pointerup', fup); window.addEventListener('pointercancel', fup);
+    host.addEventListener('pointermove', (e) => { if ((window.SC_TOUCH && SC_TOUCH()) && !f.down) return; fpt(e); });   /* phones: the trail follows a pressed finger, not hover */
+    host.addEventListener('pointerleave', () => { f.tx = null; });
+    this.buildField(f); return f;
+  }
+  buildField(f) {
+    const U = this.props.keySize ?? 12; const r = f.el.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    f.W = r.width; f.H = r.height || 800; f.el.width = f.W * d; f.el.height = f.H * d;
+    f.ctx = f.el.getContext('2d'); f.ctx.setTransform(d, 0, 0, d, 0, 0);
+    const L = 'QWERTYUIOPASDFGHJKLZXCVBNM1234567890'.split('').concat(['F1','F2','F3','F4','F5','F6','F7','F8','F9','Fn','⌘','⌥','↑','↓','←','→','/',';','[',']','-','=']);
+    const gap = Math.max(1, Math.round(U * 0.14)), k = U - gap; f.cells = []; let i = 0;
+    for (let y = 1; y < f.H; y += U) for (let x = 1; x < f.W; x += U) { const hh = Math.imul(i + 7, 2654435761) >>> 0; f.cells.push({ x, y, s: k, l: L[hh % L.length], h: 0 }); i++; }
+    f.U = U; f.builtFor = U;
+  }
+  drawField(f, ts) {
+    if ((this.props.keySize ?? 12) !== f.builtFor) this.buildField(f);
+    const c = f.ctx; if (!c) return; if (f.down) f.last = ts; const U = f.U;
+    const active = f.tx !== null && ts - f.last < 120 && (f.keys === false || this.state.footPixels !== false);   // footer heat obeys the footer switch
+    if (f.tx !== null) { if (f.mx === 0 && f.my === 0) { f.mx = f.tx; f.my = f.ty; } f.mx += (f.tx - f.mx) * 0.35; f.my += (f.ty - f.my) * 0.35; }
+    const ST = [[235,235,235],[196,196,196],[122,143,191],[45,107,255]];
+    const ramp = (v) => { const tt = Math.min(1, Math.max(0, (v - 0.15) / 0.85)) * 3, j = Math.min(2, Math.floor(tt)), q = tt - j, a = ST[j], b = ST[j + 1]; const col = a.map((z, n) => Math.round(z + (b[n] - z) * q)); ramp.lum = 0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2]; return 'rgb(' + col.join(',') + ')'; };
+    c.clearRect(0, 0, f.W, f.H); c.font = Math.max(6, Math.round(U * 0.55)) + 'px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 0.6;
+    const rad = 55, showL = U >= 10;
+    for (const k of f.cells) {
+      const cx = k.x + k.s / 2, cy = k.y + k.s / 2, dd = Math.hypot(f.mx - cx, f.my - cy);
+      if (active && dd < rad) k.h = Math.min(1, k.h + (1 - dd / rad) * 0.35); k.h *= 0.9;
+      if (k.h > 0.15) { c.fillStyle = ramp(k.h); c.fillRect(k.x, k.y, k.s, k.s); if (showL && k.l.length <= 2) { c.fillStyle = ramp.lum < 150 ? '#FFFFFF' : '#2D6BFF'; c.fillText(k.l, cx, cy + 0.5); } }
+      else { c.strokeStyle = '#D4D4D4'; c.strokeRect(k.x + 0.5, k.y + 0.5, k.s - 1, k.s - 1); if (showL && k.l.length <= 2) { c.fillStyle = '#A3A3A3'; c.fillText(k.l, cx, cy + 0.5); } }
+    }
+  }
+
+  renderVals() {
+    const s = this.state, dark = '#111111';
+    const unlike = (i) => { const pos = s.liked.indexOf(i); this.setLikedArr({ liked: s.liked.filter((x) => x !== i), toast: { i, pos, text: (ALL[i] ? ALL[i].name.toUpperCase() : '') + ' REMOVED' } }); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.setState({ toast: null }), 5000); };
+    const like = (i) => this.setLikedArr({ liked: s.liked.concat([i]) });
+    let ids = s.liked.slice().reverse(); if (s.sort === 'az') ids = ids.slice().sort((a, b) => ALL[a].name.localeCompare(ALL[b].name));
+    const mk = (l, on) => ({ ...l, tierDisplay: l.tierA ? 'inline-block' : 'none', heart: on ? '#2D6BFF' : 'none', heartStroke: on ? '#2D6BFF' : '#111111', likedAria: on ? 'true' : 'false', likeLabel: on ? 'Remove from liked' : 'Like', like: (e) => { e.preventDefault(); e.stopPropagation(); on ? unlike(l.i) : like(l.i); } });
+    const n = s.liked.length, t = s.toast;
+    return {
+      footAria: this.state.footPixels !== false ? 'true' : 'false', footLabel: this.state.footPixels !== false ? 'ON' : 'OFF',
+      footSwitchBg: this.state.footPixels !== false ? '#111111' : '#D4D4D4', footKnob: this.state.footPixels !== false ? 16 : 2,
+      toggleFootPixels: () => this.setState({ footPixels: this.state.footPixels === false }),
+      likedCount: n, heartFill: n ? '#2D6BFF' : 'none',
+      barDisplay: n ? 'flex' : 'none', gridDisplay: n ? 'block' : 'none', emptyDisplay: n ? 'none' : 'flex',
+      sorts: [['recent', 'RECENTLY LIKED'], ['az', 'A–Z']].map(([k, label]) => ({ label, bg: s.sort === k ? '#5C5C5C' : 'transparent', pick: () => this.setState({ sort: k }) })),
+      askClear: () => this.setState({ confirm: true }), cancelClear: () => this.setState({ confirm: false }),
+      doClear: () => { const prev = s.liked; this.setLikedArr({ liked: [], confirm: false, toast: { all: prev, text: 'ALL LIKES CLEARED' } }); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.setState({ toast: null }), 5000); },
+      clearBtnDisplay: s.confirm ? 'none' : 'inline-block', confirmDisplay: s.confirm ? 'flex' : 'none',
+      tiles: ids.filter((i) => ALL[i]).map((i) => mk(ALL[i], true)),
+      suggest: ALL.slice().sort((a, b) => (b.tierA - a.tierA) || (b.year - a.year)).filter((l) => !s.liked.includes(l.i)).slice(0, 4).map((l) => mk(l, false)),
+      toastText: t ? t.text : '', toastOp: t ? 1 : 0, toastY: t ? '0' : '16px', toastPe: t ? 'auto' : 'none',
+      undo: () => { if (!t) return; clearTimeout(this.toastT); if (t.all) this.setLikedArr({ liked: t.all, toast: null }); else { const l = s.liked.slice(); l.splice(Math.min(t.pos, l.length), 0, t.i); this.setLikedArr({ liked: l, toast: null }); } },
+      setCanvas: this.setCanvas
+    };
+  }
+}
+</script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

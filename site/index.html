@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sciteka : Desktop prototype</title>
+<script src="js/site.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/posters.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/* TILE-RULES: tiles keep their picture on hover (no drawing swap); the white panel rises only as far as its text needs */
+.hc .hc-alt{display:none!important}.hc:hover .hc-main,.hc .hc-main{opacity:1!important;visibility:visible!important}
+@media (min-width:992px){.pc:hover .pc-info{top:calc(100% - 138px)!important}}
+:root{color-scheme:light}button{color:#111111}.uc:hover,.uc:hover *,.uc:focus-visible,.uc:focus-visible *{color:#2D6BFF!important}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+<script src="js/loader.js"></script>
+<x-dc><template data-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Inside story: the stack, on isometric lines (density C, 13 px) */
+.ins-sec{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22.517' height='13'><path d='M0 0L22.517 13M0 13L22.517 0' stroke='%23E2E2DD' stroke-width='0.8'/></svg>") 0 0/22.517px 13px,#F2F2F0}
+.ins-svg{position:absolute;inset:0;width:100%;height:100%}
+.ins-panel{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:min(430px,calc(100% - 32px));background:#FFFFFF;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;z-index:2}
+.ins-foot,.how-foot{position:absolute;right:16px;bottom:14px;font-size:10px;letter-spacing:0.04em;font-family:'IBM Plex Mono',monospace;font-weight:500}
+/* Watch them come apart */
+.tear img{position:absolute;inset:0;margin:auto;object-fit:contain;filter:invert(1)}
+.tear .t-open{width:70%;height:78%;opacity:1;transform:scale(0.94)}
+.tear .t-exp{width:64%;height:86%;opacity:0;transform:scale(0.94)}
+.tt{font-size:18px;line-height:21.6px;font-weight:500;letter-spacing:-0.44px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* How it works */
+.how-left{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:min(470px,calc(52% - 32px));display:flex;flex-direction:column;gap:18px;z-index:2}
+.how-li{display:flex;gap:14px;align-items:baseline;width:100%;padding:11px 0;border:0;border-top:1px solid #333333;background:none;color:#808080;font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:color 160ms ease-out}
+.how-li:focus-visible{outline:1px solid #2D6BFF;outline-offset:2px}
+.how-d{font-size:13px;line-height:17px;color:#D4D4D4;margin-top:6px}
+.how-btn{display:flex;align-items:center;justify-content:space-between;height:45px;width:392px;max-width:100%;box-sizing:border-box;background:#FFFFFF;color:#111111;padding:0 14px;font-size:12px;letter-spacing:0.04em;font-family:'IBM Plex Mono',monospace;font-weight:500;text-decoration:none;transition:background-color 160ms ease-out,color 160ms ease-out}
+.how-btn:hover,.how-btn:focus-visible{background:#2D6BFF;color:#FFFFFF}
+.how-fig{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:min(666px,46vw);aspect-ratio:666/760}
+.how-img{position:absolute;left:7.958%;top:0;width:84.084%;height:100%;background:url(img/how/layers.webp) no-repeat;background-size:700% 100%}
+.how-fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.how-fig g{cursor:pointer}
+@media (max-width:900px){.how{height:auto!important;padding:48px 16px 64px}.how-left,.how-fig{position:relative;left:auto;right:auto;top:auto;transform:none;width:100%}.how-fig{margin:32px auto 0;max-width:520px}}
+
+body{margin:0}
+a{color:#111111}a:hover{color:#1F55E0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2D6BFF;outline-offset:2px}
+/* Sciteka states (design system): solid -> select blue, outline -> ink, chips -> ink border */
+button[style*="background: #0D0D0D"],a[style*="background: #0D0D0D"],button[style*="background: #111111"],a[style*="background: #111111"]{transition:background-color .15s,border-color .15s}
+button[style*="background: #0D0D0D"]:hover,a[style*="background: #0D0D0D"]:hover,button[style*="background: #111111"]:hover,a[style*="background: #111111"]:hover{background:#2D6BFF!important;border-color:#2D6BFF!important;color:#FFFFFF!important}
+button[style*="border: 1px solid #111111"][style*="background: #FFFFFF"]:hover,a[style*="border: 1px solid #111111"]:hover{background:#0D0D0D!important;border-color:#0D0D0D!important;color:#FFFFFF!important}
+button[style*="border: 1px solid #808080"]:hover{border-color:#111111!important}
+@media (min-width:769px){.hc{transition:background-color .5s}.hc:hover{background:#F5F5F5!important}}
+.hcard-in{filter:grayscale(1);transform:scale(1);transition:transform 300ms ease,filter 300ms ease}.hcard:hover .hcard-in,.hcard:focus-visible .hcard-in{filter:grayscale(0);transform:scale(1.15)}
+.hc .hc-main{transition:opacity .5s,visibility .5s}
+.hc .hc-alt{position:absolute;inset:0;background:#F5F5F5;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+@media (min-width:769px){.hc:hover .hc-alt{opacity:1;visibility:inherit;transition:opacity .5s,visibility .5s}.hc:hover .hc-main{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}}
+@keyframes float{0%{transform:translate3d(-24px,32px,0)}100%{transform:translate3d(24px,-32px,0)}}
+.one{overflow:hidden;text-overflow:clip;white-space:nowrap;min-width:0}
+.pc{position:relative;overflow:hidden;display:block;background:#EBEBEB;aspect-ratio:411 / 554;color:#111111}
+.pc .pc-img{position:absolute;left:0;right:0;top:0;height:81.23%}
+.pc .pc-info{position:absolute;left:0;right:0;top:81.23%;bottom:0;padding:16px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,0);transition:top .6s cubic-bezier(.23,.8,.76,.93),background-color .6s cubic-bezier(.23,.8,.76,.93)}
+.pc .pc-specs{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pc .pc-act{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pc .pc-act[data-on="true"],.pc .pc-act:focus-visible{opacity:1;visibility:visible}
+@media (min-width:992px){.pc:hover .pc-info{top:56%;background:#FFFFFF}.pc:hover .hc-alt{bottom:31%}.pc:hover .pc-specs{opacity:1;visibility:visible;transition:opacity .4s .15s,visibility .4s .15s}.pc:hover .pc-act{opacity:1;visibility:visible}}
+@media (max-width:991.98px){.pc .pc-act{opacity:1;visibility:visible}}
+.pc .pc-link{position:absolute;inset:0;z-index:1}
+.pc .pc-top{position:absolute;left:16px;right:12px;top:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.pc .pc-top button{pointer-events:auto}
+a.srow:hover{color:#111111}.srow .rs{color:#111111}
+.rs{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:14px;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:#111111}
+</style>
+</helmet>
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; line-height: 1.3; color: #111111; background: #FFFFFF">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; height: 44px; border-bottom: 1px solid #D4D4D4">
+<div style="height: 44px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 24px; flex: 1 1 0">
+<a href="index.html" style="font-size: 22px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; text-decoration: none">sciteka</a>
+<button role="switch" aria-checked="{{pixelsOn}}" onClick="{{togglePixels}}" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 2px; border: 0; background: transparent; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer">
+<span style="position: relative; width: 30px; height: 16px; background: {{switchBg}}; transition: background 200ms ease">
+<span style="position: absolute; top: 2px; left: {{knobLeft}}px; width: 12px; height: 12px; background: #FFFFFF; transition: left 200ms ease"></span>
+</span>
+<span>PIXELS {{pixelsLabel}}</span>
+</button>
+</div>
+<nav aria-label="Main" class="hnav"><a href="laptops.html" class="hl">LAPTOPS</a><a href="brands.html" class="hl">BRANDS</a><a href="about.html" class="hl">ABOUT</a></nav>
+<div class="hright" data-live="all"><form class="hs" role="search" data-hs-form hidden><input data-hs-input type="search" placeholder="SEARCH LAPTOPS" aria-label="Search laptops" autocomplete="off" spellcheck="false"><span class="hs-k" aria-hidden="true">ESC</span></form><button type="button" class="hi" data-hs-btn aria-label="Search" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l4 4"></path></svg></button><a href="liked.html" class="hi" data-hliked aria-label="Liked laptops"><svg width="15" height="14" viewBox="0 0 16 15" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg><span class="hb" data-hbadge hidden></span></a></div>
+</div>
+</header>
+
+<section id="explore" ref="{{setHero}}" style="position: relative; height: 903px; overflow: hidden; background: #FFFFFF">
+<canvas ref="{{setHeroCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: {{pixelOpacity}}; transition: opacity 400ms ease"></canvas>
+<div data-live="style" style="position: absolute; inset: 0; perspective: 1090px; perspective-origin: 50% 50%; pointer-events: none; transform-origin: 50% 50%">
+<div ref="{{setRotor}}" data-live="style" style="position: absolute; inset: 0; transform-style: preserve-3d">
+<sc-for list="{{cards}}" as="card" hint-placeholder-count="36">
+<button class="hcard" onClick="{{card.go}}" onMouseEnter="{{card.enter}}" onFocus="{{card.enter}}" onMouseLeave="{{leave}}" onBlur="{{leave}}" aria-label="{{card.name}}" style="pointer-events: auto; position: absolute; left: 50%; top: 50%; width: 216px; height: 280px; margin: -140px 0 0 -108px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-style: preserve-3d; transform: {{card.t}}; transition: transform 1200ms cubic-bezier(.6,0,.2,1)">
+<span style="display: block; width: 100%; height: 100%; animation: float {{card.fd}}s ease-in-out {{card.fdl}}s infinite alternate">
+<span class="hcard-in" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: transparent; overflow: visible">
+<img src="{{card.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none">
+</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+<p style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; height: 26px; display: flex; align-items: center; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 250ms ease" ref="{{setCap}}" data-live="all"></p>
+<form onSubmit="{{findLap}}" style="position: absolute; left: 16px; bottom: 16px; display: flex; gap: 4px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Name a laptop</label>
+<input id="q" type="text" list="lapnames" autocomplete="off" placeholder="NAME A LAPTOP" style="width: 260px; height: 26px; box-sizing: border-box; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; color: #111111">
+<button type="submit" style="height: 26px; padding: 0 10px; border: 0; background: #0D0D0D; color: #FFFFFF; font: inherit; cursor: pointer">EXPLORE</button>
+<datalist id="lapnames"><sc-for list="{{laps}}" as="dl" hint-placeholder-count="13"><option value="{{dl.name}}"></option></sc-for></datalist>
+</form>
+<div style="position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<button onClick="{{setRing}}" style="height: 26px; padding: 0 8px; border: 0; background: {{ringBg}}; color: {{ringText}}; font: inherit; cursor: pointer">RING</button>
+<button onClick="{{setSphere}}" style="height: 26px; padding: 0 8px; border: 0; background: {{sphereBg}}; color: {{sphereText}}; font: inherit; cursor: pointer">SPHERE</button>
+<button onClick="{{setCylinder}}" style="height: 26px; padding: 0 8px; border: 0; background: {{cylBg}}; color: {{cylText}}; font: inherit; cursor: pointer">CYLINDER</button>
+</div>
+</section>
+
+<section style="padding: 118px 16px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start">
+<div style="flex: 0 1 49%; min-width: min(100%, 560px); display: flex; flex-direction: column">
+<h2 style="margin: 0; font-size: clamp(48px, 6.11vw, 120px); line-height: 1; font-weight: 500; letter-spacing: -0.0168em">Built for gaming</h2>
+<p class="g-sub" style="margin: 24px 0 0; width: 360px; max-width: 100%; font-size: 14px; line-height: 18.2px">Made to be pushed hard, and still made to be opened: six gaming laptops with their own NVIDIA RTX graphics. Hover a row to see inside; on every one the SSD and battery can be swapped.</p>
+<div class="g-rows" style="margin-top: 63px">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="5">
+<a href="{{row.href}}" class="srow" onMouseEnter="{{row.enter}}" onFocus="{{row.enter}}" style="display: flex; gap: 64px; padding: 16px 0; border-bottom: 1px solid #D4D4D4; text-decoration: none; background: {{row.bg}}">
+<div style="width: 148px; height: 180px; flex: 0 0 148px; background: #EBEBEB; display: flex; align-items: center; justify-content: center"><img src="{{row.img}}" alt="" style="width: 94%; height: 94%; object-fit: contain"></div>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 24px; line-height: 28.8px; font-weight: 500">{{row.name}}</span>
+<span style="font-size: 14px; line-height: 18.2px">{{row.full}}</span>
+<span style="display: flex; gap: 6px" aria-hidden="true"><sc-for list="{{row.sw}}" as="sw" hint-placeholder-count="2"><span title="{{sw.name}}" style="width: 14px; height: 14px; border-radius: 50%; background: {{sw.c}}; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12)"></span></sc-for></span>
+</div>
+<div class="rs" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px">
+<span class="one"><span style="color: #5C5C5C">CPU</span> {{row.cpu}}</span><span class="one"><span style="color: #5C5C5C">GPU</span> {{row.gpu}}</span><span class="one"><span style="color: #5C5C5C">DISPLAY</span> {{row.disp}}</span><span class="one"><span style="color: #5C5C5C">WEIGHT</span> {{row.kg}}</span>
+</div>
+</div>
+</a>
+</sc-for>
+</div>
+<div class="m-only m-games">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="5">
+<div class="mg">
+<div class="mg-left"><div class="mg-pics m-pager"><sc-for list="{{row.imgs}}" as="im" hint-placeholder-count="3"><a href="{{row.href}}" class="mg-pic" tabindex="-1"><img src="{{im.src}}" alt="" loading="lazy"></a></sc-for></div><span class="mg-dots m-dots" aria-hidden="true"><sc-for list="{{row.imgs}}" as="im" hint-placeholder-count="3"><i></i></sc-for></span></div>
+<div class="mg-main">
+<a href="{{row.href}}" class="mg-name">{{row.name}}</a>
+<div class="mg-pages m-pager">
+<a href="{{row.href}}" class="mg-page" tabindex="-1"><span class="mg-full">{{row.model}}</span><span class="mg-cols"><sc-for list="{{row.sw}}" as="sw" hint-placeholder-count="2"><span class="mg-col" title="{{sw.name}}"><i style="background: {{sw.c}}"></i>{{sw.name}}</span></sc-for></span></a>
+<a href="{{row.href}}" class="mg-page mg-specs" tabindex="-1"><span><b>USE</b>{{row.uses}}</span><span><b>CPU</b>{{row.cpu}}</span><span><b>GPU</b>{{row.gpu}}</span><span><b>DISPLAY</b>{{row.disp}}</span><span><b>WEIGHT</b>{{row.kg}}</span></a>
+</div>
+<span class="mg-dots m-dots" aria-hidden="true"><i></i><i></i></span>
+</div>
+</div>
+</sc-for>
+</div>
+<a href="laptops.html#use-Gaming" style="display: flex; align-items: center; height: 43px; margin-top: 64px; background: #111111; color: #FFFFFF; padding: 0 14px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">VIEW ALL GAMING LAPTOPS</a>
+</div>
+<div style="flex: 0 1 40.3%; min-width: min(100%, 420px); height: 836px; background: #EBEBEB; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; box-sizing: border-box; position: sticky; top: 60px">
+<div style="position: relative; flex: 1 1 auto">
+<img src="{{seriesClosed}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{closedOp}}; transition: opacity 500ms ease">
+<img src="{{seriesDraw}}" alt="Exploded drawing of {{rowLabel}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{drawOp}}; transform: scale({{drawSc}}); transition: opacity 500ms ease, transform 600ms cubic-bezier(.6,0,.2,1)">
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 140px 16px 96px">
+<h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.015em">Browse by use</h2>
+<div style="margin-top: 66px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{uses}}" as="u" hint-placeholder-count="4">
+<a href="{{u.href}}" class="hc uc" style="background: #EBEBEB; text-decoration: none; display: flex; flex-direction: column; aspect-ratio: 411 / 554; box-sizing: border-box">
+<span style="position: relative; display: block; aspect-ratio: 411 / 450; flex: 0 0 auto">
+<span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{u.img}}" alt="" loading="lazy" style="width: 88%; height: 88%; object-fit: contain"></span>
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{u.draw}}" alt="" loading="lazy" style="width: 66%; height: 80%; object-fit: contain"></span>
+<span style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500"><span style="margin-left: auto">{{u.count}}<span class="t-lap"> LAPTOPS</span></span></span>
+</span>
+<span style="padding: 0 16px 16px; display: flex; flex-direction: column; justify-content: flex-end; flex: 1 1 auto">
+<span style="font-size: 14px; line-height: 18.2px; font-weight: 600">{{u.name}}</span>
+<span style="margin-top: 4px; font-size: 11px; line-height: 14px; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C">{{u.crit}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 16px 16px 96px">
+<h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.015em">By brand</h2>
+<div class="m-hscroll m-chips" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="5">
+<button onClick="{{b.pick}}" style="height: 26px; padding: 0 8px; border: 1px solid #111111; background: {{b.bg}}; color: {{b.fg}}; font: inherit; cursor: pointer">{{b.name}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<div class="pc hc">
+<div class="pc-img">
+<div class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{p.img}}" alt="{{p.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></div>
+<div class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{p.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain"></div>
+<div class="pc-top" style="position: absolute; left: 16px; right: 12px; top: 12px; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: center">
+<span style="background: #FFFFFF; font-size: 11px; padding: 3px 5px; visibility: {{p.newVis}}">NEW</span>
+<button onClick="{{p.like}}" aria-label="Like" aria-pressed="{{p.liked}}" class="pc-act" data-on="{{p.liked}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{p.heart}}" stroke="#111111" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button>
+</div>
+</div>
+<div class="pc-info">
+<span style="font-size: 14px; line-height: 18.2px; font-weight: 600">{{p.name}}</span>
+<span style="margin-top: 4px; font-size: 11px; line-height: 14px; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C"><span class="t-desk">{{p.brand}} · {{p.year}} · {{p.use}}</span><span class="t-phone">{{p.msub}}</span></span>
+<span class="pc-specs rs"><span class="one"><span style="color: #5C5C5C">CPU</span> {{p.cpu}}</span><span class="one"><span style="color: #5C5C5C">SCREEN</span> {{p.inch}}</span><span class="one"><span style="color: #5C5C5C">BATTERY</span> {{p.wh}}</span><span class="one"><span style="color: #5C5C5C">WEIGHT</span> {{p.kgLabel}}</span></span>
+</div>
+<a href="{{p.href}}" class="pc-link" aria-label="Open {{p.name}}"></a>
+</div>
+</sc-for>
+</div>
+<a href="{{brandAllHref}}" class="m-only m-brandall" data-show="{{brandAllShow}}">VIEW ALL {{brandAllN}} {{brandAllName}} LAPTOPS</a>
+</section>
+
+<section class="ins-sec" style="position: relative; height: 851px; overflow: hidden">
+<svg ref="{{setStack}}" data-live="all" class="ins-svg" viewBox="0 0 1440 851" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="Bottom covers of the laptops, stacked from most screws at the top to fewest at the bottom. The top cover unscrews and slides away every 3 seconds."></svg>
+<div class="ins-panel">
+<h2 style="margin: 0; font-size: clamp(48px, 6.11vw, 120px); line-height: 1; font-weight: 500; letter-spacing: -0.0168em">Inside<br>story</h2>
+<p style="margin: 0; max-width: 340px; font-size: 14px; line-height: 18.2px">Before you reach for a screwdriver: every bottom cover at true relative size, and every screw drawn as the head it really has, so you know what you'll need.</p>
+<a href="{{insideHref}}" style="display: flex; align-items: center; justify-content: space-between; height: 45px; background: #111111; color: #FFFFFF; padding: 0 14px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">SEE EVERY PART<span aria-hidden="true">→</span></a>
+</div>
+</section>
+
+<section style="padding: 96px 16px 96px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.015em">Watch them come apart</h2><p style="margin: 0; width: 330px; font-size: 14px; line-height: 18.2px">No guesswork: where a teardown is published, the drawing is checked against it. These helped most, and every page lists all its sources.</p></div>
+<div style="margin-top: 66px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<sc-for list="{{tears}}" as="tr" hint-placeholder-count="4">
+<a href="{{tr.href}}" title="{{tr.full}}" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0"><span class="tear" data-tear data-live="all" style="aspect-ratio: 16 / 10; background: #0D0D0D; display: block; position: relative; overflow: hidden"><img class="t-open" src="{{tr.open}}" alt="" loading="lazy"><img class="t-exp" src="{{tr.draw}}" alt="{{tr.alt}}" loading="lazy"></span><span class="tt">{{tr.title}}</span><span style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{tr.pub}} · {{tr.lap}}</span></a>
+</sc-for>
+</div>
+</section>
+
+<section class="how" style="height: 851px; background: #1C1C1C; color: #FFFFFF; position: relative; overflow: hidden">
+<div class="how-left">
+<h2 style="margin: 0; font-size: clamp(48px, 6.11vw, 120px); line-height: 1; font-weight: 500; letter-spacing: -0.0168em">How it works</h2>
+<p style="margin: 0; max-width: 360px; font-size: 14px; line-height: 18.2px; color: #D4D4D4">Every laptop shares the same six layers. <span class="t-mouse">Point at</span><span class="t-touch">Tap</span> one to see where it sits and what you'd touch inside.</p>
+<div onMouseLeave="{{howLeave}}">
+<sc-for list="{{howRows}}" as="h" hint-placeholder-count="6">
+<button type="button" class="how-li" style="color: {{h.fg}}" aria-pressed="{{h.on}}" onMouseEnter="{{h.enter}}" onFocus="{{h.enter}}" onClick="{{h.pick}}"><span style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: {{h.nc}}">{{h.n}}</span><span><span style="display: block">{{h.name}}</span><span class="how-d" style="display: {{h.dd}}">{{h.d}}</span></span></button>
+</sc-for>
+<div style="border-top: 1px solid #333333"></div>
+</div>
+<a href="about.html#how" class="how-btn">READ THE GUIDE<span aria-hidden="true">→</span></a>
+</div>
+<div class="how-fig" onMouseLeave="{{howLeave}}">
+<div class="how-img" role="img" aria-label="{{howAlt}}" style="background-position: {{howPos}} 0"></div>
+<svg viewBox="0 0 666 760" aria-hidden="true">
+<sc-for list="{{howMarks}}" as="m">
+<g onMouseEnter="{{m.enter}}" onClick="{{m.pick}}">
+<line x1="{{m.x}}" y1="{{m.y}}" x2="{{m.tx}}" y2="{{m.y}}" stroke="{{m.c}}" stroke-width="1" stroke-dasharray="{{m.dash}}"></line>
+<circle cx="{{m.x}}" cy="{{m.y}}" r="3" fill="{{m.c}}"></circle>
+<circle cx="{{m.tx}}" cy="{{m.y}}" r="13" fill="{{m.fill}}" stroke="{{m.c}}"></circle>
+<text x="{{m.tx}}" y="{{m.ty}}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="10" fill="#FFFFFF">{{m.n}}</text>
+<circle cx="{{m.tx}}" cy="{{m.y}}" r="20" fill="transparent"></circle>
+</g>
+</sc-for>
+</svg>
+</div>
+</section>
+
+<section style="padding: 16px 16px 96px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 80px">
+<h2 style="margin: 0; font-size: clamp(48px, 6.11vw, 120px); line-height: 1; font-weight: 500; letter-spacing: -0.0168em">Highlights</h2>
+<p style="margin: 0; width: 330px; font-size: 14px; line-height: 18.2px">The standouts: the lightest, the biggest battery, the fastest screen, all from the makers' own spec sheets, so you compare like with like.</p>
+</div>
+<div style="margin-top: 80px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start">
+<a href="{{hl0.href}}" class="hl" style="flex: 1 1 49%; min-width: min(100%, 420px); text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div style="position: relative; aspect-ratio: 835 / 596; background: #EBEBEB; overflow: hidden"><img src="{{hl0.img}}" alt="" loading="lazy" style="position: absolute; inset: 0; margin: auto; width: 78%; height: 88%; object-fit: contain; mix-blend-mode: multiply"></div><span style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{hl0.tag}}</span><span style="font-size: 18px; line-height: 21.6px; font-weight: 500">{{hl0.title}}</span></a>
+<div style="flex: 1 1 49%; min-width: min(100%, 420px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{hlRest}}" as="hl" hint-placeholder-count="2"><a href="{{hl.href}}" class="hl" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px"><div style="position: relative; aspect-ratio: 410 / 287; background: #EBEBEB; overflow: hidden"><img src="{{hl.img}}" alt="" loading="lazy" style="position: absolute; inset: 0; margin: auto; width: 80%; height: 88%; object-fit: contain; mix-blend-mode: multiply"></div><span style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{hl.tag}}</span><span style="font-size: 18px; line-height: 21.6px; font-weight: 500">{{hl.title}}</span></a></sc-for>
+</div>
+</div>
+</section>
+
+<footer style="position: relative; height: 866px; overflow: hidden">
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair"></canvas>
+<div style="position: relative; margin: 16px; background: #FFFFFF; min-height: 174px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<form style="width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; background: #EBEBEB"><label for="em" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label><input id="em" type="email" placeholder="ENTER EMAIL" style="flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 12px"><button type="button" aria-label="Subscribe" style="width: 36px; height: 32px; border: 0; background: transparent; cursor: pointer">→</button></div>
+<p style="margin: 0; font-size: 14px; line-height: 18.2px; width: 342px; max-width: 100%">A monthly digest from Sciteka: new teardowns, part explainers and industry highlights.</p>
+<label style="display: flex; gap: 10px; font-size: 14px; align-items: center"><input type="checkbox"> I consent to being contacted by Sciteka</label>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 50%; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">EXPLORE</span><a href="laptops.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LAPTOPS</a><a href="brands.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">BRANDS</a><a href="liked.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LIKED</a><a href="index.html#explore" style="padding: 3px 0; text-decoration: none">EXPLORE</a></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">LEARN</span><a href="about.html#how" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">GUIDES</a><a href="about.html#sources" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">SOURCES</a><a href="about.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">ABOUT</a><a href="about.html#report" style="padding: 3px 0; text-decoration: none">CONTACT</a></div>
+</div>
+</div>
+<p style="position: absolute; right: 16px; bottom: 34px; margin: 0; font-size: clamp(64px, 7.6vw, 150px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.8; padding: 4px 10px 8px; pointer-events: none">sciteka</p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30px; padding: 0 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span>© 2026, SCITEKA. ALL RIGHTS RESERVED.</span>
+<span style="display: flex; gap: 20px"><a href="about.html#what" style="text-decoration: none">PRIVACY POLICY</a><a href="about.html#sources" style="text-decoration: none">SOURCES</a></span>
+</div>
+</footer>
+
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keySize":{"editor":"range","min":8,"max":24,"step":1,"default":12,"unit":"px","section":"Footer"},"$preview":{"width":1440,"height":7900}}'>
+const COVERS = [{"id":"samsung-galaxy-book6-pro-14","nm":"SAMSUNG GALAXY BOOK6 PRO 14","w":314.2,"d":220.6,"n":4,"drv":"PHILLIPS","a":1,"h":[[-117.1,200.6],[116.9,200.6],[-117.1,22.6],[116.9,22.6]]},{"id":"hp-15-fd0000","nm":"HP 15","w":359.8,"d":236.0,"n":4,"drv":"PHILLIPS","a":0,"h":[[-149.9,222.0],[149.9,222.0],[-149.9,14.0],[149.9,14.0]]},{"id":"apple-macbook-air-13-m5","nm":"APPLE MACBOOK AIR 13 (M5)","w":304.1,"d":215.0,"n":4,"drv":"PENTALOBE","a":0,"h":[[-140.1,203.0],[139.9,203.0],[-140.1,15.0],[139.9,15.0]]},{"id":"hp-omnibook-5-14-mh0000","nm":"HP OMNIBOOK 5 14","w":312.5,"d":219.0,"n":4,"drv":"PHILLIPS","a":0,"h":[[-144.2,12.0],[144.2,12.0],[-146.2,123.0],[146.2,123.0]]},{"id":"hp-omnibook-5-flip-14-fp0000","nm":"HP OMNIBOOK 5 FLIP 14","w":313.0,"d":219.9,"n":4,"drv":"PHILLIPS","a":0,"h":[[-144.5,12.0],[144.5,12.0],[-146.5,123.9],[146.5,123.9]]},{"id":"hp-omnibook-ultra-flip-14-fh0000","nm":"HP OMNIBOOK ULTRA FLIP 14","w":313.7,"d":216.2,"n":4,"drv":"TORX T5","a":0,"h":[[-142.8,202.2],[143.2,202.2],[-142.8,16.2],[143.2,16.2]]},{"id":"microsoft-surface-laptop-13-8-8th-edition","nm":"MICROSOFT SURFACE LAPTOP 13.8 (8TH ED.)","w":301.0,"d":220.0,"n":4,"drv":"TORX PLUS","a":0,"h":[[-122.5,192.0],[122.5,192.0],[-122.5,30.0],[122.5,30.0]]},{"id":"lenovo-thinkpad-x1-carbon-gen-13","nm":"LENOVO THINKPAD X1 CARBON GEN 13","w":312.8,"d":214.75,"n":4,"drv":"PHILLIPS","a":0,"h":[[-134.4,192.8],[134.6,192.8],[-134.4,32.8],[134.6,32.8]]},{"id":"dell-xps-13-dx13260","nm":"DELL XPS 13 (2026)","w":296.9,"d":200.7,"n":4,"drv":"TORX T5","a":0,"h":[[-137.4,189.7],[137.4,189.7],[-137.4,11.0],[137.4,11.0]]},{"id":"dell-xps-14-da14260-2026","nm":"DELL XPS 14 (2026)","w":309.52,"d":209.71,"n":4,"drv":"TORX T5","a":0,"h":[[-142.8,195.7],[142.2,195.7],[-142.8,13.7],[142.2,13.7]]},{"id":"framework-laptop-13-amd-ai300","nm":"FRAMEWORK LAPTOP 13","w":296.63,"d":228.98,"n":5,"drv":"TORX T5","a":0,"h":[[0,18.8],[-131.6,211.6],[131.6,211.6],[-129.6,8.5],[129.6,8.5]]},{"id":"lenovo-ideapad-slim-5-14iph11","nm":"LENOVO IDEAPAD SLIM 5I GEN 11","w":313.4,"d":222.0,"n":5,"drv":"PHILLIPS","a":0,"h":[[-131.7,192.0],[0.3,192.0],[131.3,192.0],[-131.7,27.0],[131.3,27.0]]},{"id":"dell-14s-ds14270","nm":"DELL 14S","w":313.0,"d":217.0,"n":6,"drv":"NOT PUBLISHED","a":0,"h":[[-142.5,205.0],[142.5,205.0],[-142.5,12.0],[142.5,12.0],[-46.5,12.0],[46.5,12.0]]},{"id":"hp-victus-15-fa2000","nm":"HP VICTUS 15","w":357.9,"d":255.0,"n":7,"drv":"PHILLIPS","a":0,"h":[[-160.9,239.0],[-0.0,239.0],[160.9,239.0],[-160.9,16.0],[160.9,16.0],[-68.9,16.0],[69.1,16.0]]},{"id":"asus-zenbook-14-oled-um3406ga","nm":"ASUS ZENBOOK 14 OLED","w":312.4,"d":220.1,"n":7,"drv":"TORX T5","a":0,"h":[[-141.2,208.1],[140.8,208.1],[-0.2,208.1],[-141.2,110.1],[140.8,110.1],[-116.2,15.1],[115.8,15.1]]},{"id":"dell-inspiron-15-3530","nm":"DELL INSPIRON 15 3530","w":358.5,"d":235.6,"n":8,"drv":"PHILLIPS","a":0,"h":[[-163.2,220.6],[-59.2,220.6],[58.8,220.6],[163.2,220.6],[-163.2,14.6],[163.2,14.6],[-59.2,14.6],[58.8,14.6]]},{"id":"apple-macbook-neo-13-a18-pro","nm":"APPLE MACBOOK NEO","w":297.5,"d":206.4,"n":8,"drv":"PENTALOBE","a":0,"h":[[-136.8,194.4],[-43.8,194.4],[43.2,194.4],[136.8,194.4],[-136.8,12.4],[-43.8,12.4],[43.2,12.4],[136.8,12.4]]},{"id":"apple-macbook-pro-14-m5","nm":"APPLE MACBOOK PRO 14 (M5)","w":312.6,"d":221.2,"n":8,"drv":"PENTALOBE","a":0,"h":[[-142.3,207.2],[-46.3,207.2],[46.7,207.2],[142.7,207.2],[-142.3,14.2],[-46.3,14.2],[46.7,14.2],[142.7,14.2]]},{"id":"lenovo-loq-15ahp11","nm":"LENOVO LOQ 15 (15AHP11)","w":344.9,"d":254.8,"n":10,"drv":"PHILLIPS","a":0,"h":[[-157.4,239.8],[-0.0,239.8],[157.4,239.8],[-157.4,15.0],[-0.0,15.0],[157.4,15.0],[-157.4,164.9],[157.4,164.9],[-157.4,89.9],[157.4,89.9]]},{"id":"lenovo-legion-pro-5-16iax10","nm":"LENOVO LEGION PRO 5I GEN 10","w":364.38,"d":268.06,"n":10,"drv":"PHILLIPS","a":0,"h":[[-157.2,238.1],[-0.2,238.1],[157.8,238.1],[-157.2,148.1],[157.8,148.1],[-157.2,68.1],[-62.2,33.1],[-0.2,68.1],[62.8,33.1],[157.8,68.1]]},{"id":"asus-zenbook-a14-ux3407qa","nm":"ASUS ZENBOOK A14","w":310.7,"d":213.9,"n":10,"drv":"TORX","a":0,"h":[[-143.3,201.9],[-0.0,201.9],[143.3,201.9],[-143.3,12.0],[-0.0,12.0],[143.3,12.0],[-143.3,106.9],[143.3,106.9]]},{"id":"asus-zenbook-s14-ux5406sa","nm":"ASUS ZENBOOK S14","w":310.3,"d":214.7,"n":10,"drv":"TORX","a":0,"h":[[-143.2,202.7],[0.0,202.7],[143.2,202.7],[-143.2,12.0],[0.0,12.0],[143.2,12.0],[-143.2,107.4],[143.2,107.4]]},{"id":"acer-nitro-v-15-anv15-52","nm":"ACER NITRO V 15","w":362.3,"d":239.9,"n":11,"drv":"PHILLIPS","a":0,"h":[[-166.2,224.9],[165.8,224.9],[-0.2,224.9],[-166.2,144.9],[165.8,144.9],[-166.2,64.9],[165.8,64.9],[-121.2,14.9],[120.8,14.9],[-0.2,14.9],[-0.2,119.9]]},{"id":"asus-tuf-gaming-a15-fa506ncg","nm":"ASUS TUF GAMING A15","w":359.0,"d":256.0,"n":11,"drv":"PHILLIPS","a":1,"h":[[-163.5,240.0],[0.0,240.0],[163.5,240.0],[-163.5,156.0],[163.5,156.0],[-163.5,76.0],[163.5,76.0],[-119.5,16.0],[119.5,16.0],[0.0,16.0],[0.0,131.0]]},{"id":"asus-rog-zephyrus-g14-2026-gu405","nm":"ASUS ROG ZEPHYRUS G14 (2026)","w":311.0,"d":220.0,"n":12,"drv":"TORX T5","a":1,"h":[[-141.5,208.0],[141.5,208.0],[-141.5,145.0],[141.5,145.0],[-141.5,80.0],[141.5,80.0],[-115.5,14.0],[115.5,14.0],[-55.5,14.0],[55.5,14.0],[-0.5,208.0],[-0.5,14.0]]}];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { footPixels: true, hovered: null, layout: 'ring', row: null, brand: 0, howPin: 0, howHover: null, pixels: false, laps: [], liked: SC.liked() };
+    this.raw = [];
+    this.fields = {};
+    this.heroEl = null;
+    this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement, true); };
+    this.setHeroCanvas = (el) => { if (el && (!this.fields.hero || this.fields.hero.el !== el)) this.fields.hero = this.makeField(el, el.parentElement, false); };
+    this.setHero = (el) => { if (el && el !== this.heroEl) { this.heroEl = el;
+      /* phones: swipe sideways to change layout (ring, sphere, cylinder); a tap opens the laptop */
+      el.addEventListener('pointerdown', (e) => { if (!(window.SC_TOUCH && SC_TOUCH())) return; this.rot.tx = 0; this.rot.ty = 0; this.hdrag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, moved: false }; });
+      const hup = () => { const d = this.hdrag; if (!d) return; this.heroMoved = d.moved; this.hdrag = null;
+        if (d.moved && Math.abs(d.dx) > 50 && Math.abs(d.dx) > Math.abs(d.dy)) { const L3 = ['ring', 'sphere', 'cylinder'], k = L3.indexOf(this.state.layout); this.setState({ layout: L3[(k + (d.dx < 0 ? 1 : 2)) % 3] }); }   /* phones: swipe left = next layout, right = previous */
+        setTimeout(() => { this.heroMoved = false; }, 60); };
+      window.addEventListener('pointerup', hup); window.addEventListener('pointercancel', hup);
+      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect();
+        if ((window.SC_TOUCH && SC_TOUCH())) { const d = this.hdrag; if (!d) return; const dx = e.clientX - d.x; d.dx = dx; d.dy = e.clientY - d.y; if (Math.abs(dx) > 10) d.moved = true; return; }
+        this.rot.tx = ((e.clientX - r.left) / r.width) * 2 - 1; this.rot.ty = -(((e.clientY - r.top) / r.height) * 2 - 1); }); } };
+    this.rotor = null; this.rot = { angle: 0, mx: 0, my: 0, tx: 0, ty: 0, last: 0 };
+    this.setRotor = (el) => { this.rotor = el; };
+    this.stack = { el: null, vis: false, acc: 0, last: 0 };
+    this.setStack = (el) => { if (el && this.stack.el !== el) { this.stack.el = el; new IntersectionObserver(([e]) => { this.stack.vis = e.isIntersecting; }, { threshold: 0.1 }).observe(el); } };
+    this.tearSeen = new WeakSet(); this.tearN = 0;
+  }
+  componentDidMount() {
+    SC.data().then((L) => { this.raw = L; const laps = L.map(SC.card); const br = [...new Set(laps.map((l) => l.brand))].sort(); this.setState({ laps, brandList: br, brand: Math.max(0, br.indexOf('Lenovo')) });
+      if (window.SC_TOUCH && SC_TOUCH()) {   /* phones: drop gaming-row pictures whose files are missing (headers only) */
+        this.badImg = new Set(); const srcs = [...new Set(laps.filter((l) => l.uses.includes('Gaming')).flatMap((l) => [l.img2, l.img, SC.tile(l.id, 2), l.open, l.draw].filter(Boolean)))];
+        Promise.all(srcs.map((u) => fetch(u, { method: 'HEAD' }).then((r) => { if (!r.ok) this.badImg.add(u); }).catch(() => this.badImg.add(u)))).then(() => this.setState({ imgsChecked: true }));
+      } });
+    window.addEventListener('sc-liked', () => this.setState({ liked: SC.liked() }));
+    this.onResize = () => { Object.values(this.fields).forEach((f) => this.buildField(f)); };
+    window.addEventListener('resize', this.onResize);
+    const loop = (ts) => { Object.values(this.fields).forEach((f) => this.drawField(f, ts)); this.spinRotor(ts); this.drawStack(ts); if (!this.tearScan || ts - this.tearScan > 400) { this.tearScan = ts; this.watchTears(); } this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+  makeField(el, host, keys) {
+    const f = { el, host, keys, tx: null, ty: null, mx: 0, my: 0, last: 0, cells: [], builtFor: 0 };
+    const fpt = (e) => { const r = el.getBoundingClientRect(); f.tx = e.clientX - r.left; f.ty = e.clientY - r.top; f.last = performance.now(); };
+    host.addEventListener('pointerdown', (e) => { f.down = true; fpt(e); });
+    const fup = () => { f.down = false; }; window.addEventListener('pointerup', fup); window.addEventListener('pointercancel', fup);
+    host.addEventListener('pointermove', (e) => { if ((window.SC_TOUCH && SC_TOUCH()) && !f.down) return; fpt(e); });   /* phones: the trail follows a pressed finger, not hover */
+    host.addEventListener('pointerleave', () => { f.tx = null; });
+    this.buildField(f);
+    return f;
+  }
+  buildField(f) {
+    const U = f.keys ? (this.props.keySize ?? 12) : 12;   /* pixel field on the key grid (12 px) */
+    const r = f.el.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    f.W = r.width; f.H = r.height || 800; f.el.width = f.W * d; f.el.height = f.H * d;
+    f.ctx = f.el.getContext('2d'); f.ctx.setTransform(d, 0, 0, d, 0, 0);
+    const L = 'QWERTYUIOPASDFGHJKLZXCVBNM1234567890'.split('').concat(['F1','F2','F3','F4','F5','F6','F7','F8','F9','Fn','⌘','⌥','↑','↓','←','→','/',';','[',']','-','=']);
+    const gap = Math.max(1, Math.round(U * 0.14)), k = U - gap; f.cells = []; let i = 0;
+    for (let y = 1; y < f.H; y += U) for (let x = 1; x < f.W; x += U) { const h = Math.imul(i + 7, 2654435761) >>> 0; f.cells.push({ x, y, s: k, l: L[h % L.length], h: 0 }); i++; }
+    f.U = U; f.builtFor = U;
+  }
+  drawField(f, ts) {
+    if (f.keys && (this.props.keySize ?? 12) !== f.builtFor) this.buildField(f);
+    const c = f.ctx; if (!c) return; if (f.down) f.last = ts;
+    if (!f.keys && !this.state.pixels) { if (!f.cleared) { c.clearRect(0, 0, f.W, f.H); f.cleared = true; } return; }
+    f.cleared = false;
+    const t = ts / 1000, W = f.W, H = f.H, U = f.U;
+    const active = f.tx !== null && ts - f.last < 120 && (f.keys === false || this.state.footPixels !== false);   // footer heat obeys the footer switch
+    if (f.tx !== null) { if (f.mx === 0 && f.my === 0) { f.mx = f.tx; f.my = f.ty; } f.mx += (f.tx - f.mx) * 0.35; f.my += (f.ty - f.my) * 0.35; }
+    const ST = f.keys ? [[235,235,235],[196,196,196],[122,143,191],[45,107,255]] : [[235,235,235],[196,196,196],[17,17,17],[17,17,17],[45,107,255]];   /* footer: E graphite; pixel field: black plateau */
+    const ramp = (v) => { const nS = ST.length - 1, tt = Math.min(1, Math.max(0, (v - 0.15) / 0.85)) * nS, j = Math.min(nS - 1, Math.floor(tt)), q = tt - j, a = ST[j], b = ST[j + 1]; const col = a.map((z, n) => Math.round(z + (b[n] - z) * q)); ramp.lum = 0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2]; return 'rgb(' + col.join(',') + ')'; };
+    c.clearRect(0, 0, W, H); c.font = Math.max(6, Math.round(U * 0.55)) + 'px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 0.6;
+    const rad = 55, showL = f.keys && U >= 10;
+    for (const k of f.cells) {
+      const cx = k.x + k.s / 2, cy = k.y + k.s / 2, dd = Math.hypot(f.mx - cx, f.my - cy);
+      if (active && dd < rad) k.h = Math.min(1, k.h + (1 - dd / rad) * 0.35); k.h *= 0.9;
+      if (k.h > 0.15) { c.fillStyle = ramp(k.h); c.fillRect(k.x, k.y, k.s, k.s); if (showL && k.l.length <= 2) { c.fillStyle = ramp.lum < 150 ? '#FFFFFF' : '#2D6BFF'; c.fillText(k.l, cx, cy + 0.5); } }
+      else if (f.keys) { c.strokeStyle = '#D4D4D4'; c.strokeRect(k.x + 0.5, k.y + 0.5, k.s - 1, k.s - 1); if (showL && k.l.length <= 2) { c.fillStyle = '#A3A3A3'; c.fillText(k.l, cx, cy + 0.5); } }
+      else { c.strokeStyle = '#D4D4D4'; c.strokeRect(k.x + 0.5, k.y + 0.5, k.s - 1, k.s - 1); }   /* same outline as the footer keys */
+    }
+  }
+  hoverCard(i) {   // hover is handled without a re-render, so the spinning formation never resets mid-turn
+    this.hov = i; const c = this.cap; if (!c) return;
+    const LS = this.state.laps || [], PO = window.SC_POSTERS || []; const po = i == null || !PO.length ? null : PO[i % PO.length]; const l = i == null ? null : ((po && LS.find((x) => x.id === po.id)) || LS[i % Math.max(1, LS.length)]);
+    if (l) c.textContent = (l.name.toLowerCase().startsWith(l.brand.toLowerCase()) ? l.name : l.brand + ' ' + l.name).toUpperCase();
+    c.style.opacity = l ? '1' : '0';
+  }
+  spinRotor(ts) {
+    const el = this.rotor; if (!el) return; const r = this.rot;
+    const dt = r.last ? Math.min(0.05, (ts - r.last) / 1000) : 0; r.last = ts;
+    const target = this.hov != null ? 0.5 : 1; r.speed = (r.speed ?? 1) + (target - (r.speed ?? 1)) * 0.08;
+    if (!this.hdrag) { r.angle += 0.2 * r.speed * dt + (r.vel || 0) * dt; r.vel = (r.vel || 0) * Math.pow(0.03, dt); }
+    r.mx += (r.tx - r.mx) * 0.05; r.my += (r.ty - r.my) * 0.05;
+    const S = 134.2, Z = 8.12;
+    const camX = r.mx * 3.25, camY = r.my * 3.25, lookX = r.mx * 0.5, lookY = r.my * 0.5;
+    const dx = camX - lookX, dy = camY - lookY;
+    const yaw = Math.atan2(dx, Z) * 180 / Math.PI, pitch = Math.atan2(dy, Math.hypot(dx, Z)) * 180 / Math.PI;
+    el.style.transform = 'rotateX(' + (-pitch).toFixed(3) + 'deg) rotateY(' + (-yaw).toFixed(3) + 'deg) translate3d(' + (-lookX * S).toFixed(2) + 'px,' + (lookY * S).toFixed(2) + 'px,0px) rotateY(' + (r.angle * 180 / Math.PI).toFixed(3) + 'deg)';
+
+    this.heroFit();
+  }
+  heroBox(T, mx, my, ang, pad) {   /* projected bounds of the whole composition, in px from the hero centre */
+    const S = 134.2, Z = 8.12, D = 1090, R = Math.PI / 180, camX = mx * 3.25, camY = my * 3.25, lX = mx * 0.5, lY = my * 0.5, dx = camX - lX, dy = camY - lY;
+    const yaw = Math.atan2(dx, Z), pitch = Math.atan2(dy, Math.hypot(dx, Z)), cy_ = Math.cos(-yaw), sy_ = Math.sin(-yaw), cp = Math.cos(-pitch), sp = Math.sin(-pitch), ca = Math.cos(ang), sa = Math.sin(ang);
+    const HX = 108 + (pad ? 108 * 0.15 + 24 : 0), HY = 140 + (pad ? 140 * 0.15 + 32 : 0); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const [tx, ty, tz, yawN, elev, f] of T) { const ce = Math.cos(elev * R), se = Math.sin(elev * R), cn = Math.cos(yawN * R), sn = Math.sin(yawN * R);
+      for (const [qx, qy] of [[-HX, -HY], [HX, -HY], [-HX, HY], [HX, HY]]) {
+        let x = qx * f, y = qy * f * ce, z = qy * f * se;                       // rotateX(elev)
+        let X = x * cn + z * sn + tx, Y = y + ty, Zz = -x * sn + z * cn + tz;     // rotateY(yawN), translate
+        let x2 = X * ca + Zz * sa, z2 = -X * sa + Zz * ca; X = x2 - lX * S; Y = Y + lY * S; Zz = z2;   // rotateY(turn), look offset
+        x2 = X * cy_ + Zz * sy_; z2 = -X * sy_ + Zz * cy_; X = x2; Zz = z2;     // rotateY(-yaw)
+        const y3 = Y * cp - Zz * sp, z3 = Y * sp + Zz * cp; Y = y3; Zz = z3;    // rotateX(-pitch)
+        if (Zz >= D - 50) continue; const q = D / (D - Zz); X *= q; Y *= q;
+        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } }
+    return [x0, y0, x1, y1];
+  }
+  heroFit() {   /* keep the composition as large as possible yet always inside the hero: centre it every frame, and size it for its worst turn */
+    const st = this.rotor && this.rotor.parentElement, hero = this.heroEl; if (!st || !hero) return;
+    const W = hero.clientWidth, H = hero.clientHeight, key = this.state.layout + '|' + W + '|' + H;
+    if (this.fitKey !== key) { this.fitKey = key; this.fitT = this.layoutCards(this.state.layout).map((t) => t.replace('translate3d', '').match(/-?\d+(\.\d+)?/g).map(Number));
+      let need = 0; const BOT = W < 600 ? 100 : 58, aw = W - 32, ah = H - 24 - BOT;   // 16 px sides, 24 px top, clear of the bottom bar
+      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (let k = 0; k < 24; k++) { const b = this.heroBox(this.fitT, i / 2, j / 2, k / 24 * Math.PI * 2, true); need = Math.max(need, (b[2] - b[0]) / aw, (b[3] - b[1]) / ah); }
+      this.fitK = need > 0 ? Math.min(1, 1 / need) : 1; }
+    const r = this.rot, b = this.heroBox(this.fitT, r.mx, r.my, r.angle, true), k = (this.heroK = this.heroK == null ? this.fitK : this.heroK + (this.fitK - this.heroK) * 0.06);
+    const bias = (24 - (W < 600 ? 100 : 58)) / 2, tx = -k * (b[0] + b[2]) / 2, ty = bias - k * (b[1] + b[3]) / 2;
+    this.heroT = this.heroT ? [this.heroT[0] + (tx - this.heroT[0]) * 0.2, this.heroT[1] + (ty - this.heroT[1]) * 0.2] : [tx, ty];
+    st.style.transform = 'translate(' + this.heroT[0].toFixed(1) + 'px,' + this.heroT[1].toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+
+  drawStack(ts) {   /* Inside story: bottom covers stacked by screw count; the top one unscrews and slides away every 3 s */
+    const S = this.stack, el = S.el; if (!el) return;
+    const dt = S.last ? Math.min(100, ts - S.last) : 0; S.last = ts;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!S.vis && S.drawn) return;
+    if (S.vis && !still) S.acc += dt;
+    const C = COVERS, N = C.length, CYC = 3000, steps = N + 1;
+    const step = Math.floor(S.acc / CYC) % steps, u = still ? 1700 : S.acc % CYC;
+    const cl = (v) => Math.max(0, Math.min(1, v)), ez = (v) => { v = cl(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+    const SC_ = 1.25 * 0.9, ox = 1000, oy = 560, iso = (x, y) => [ox + (x - y) * 0.866, oy + (x + y) * 0.5];
+    const f1 = (v) => v.toFixed(1);
+    let out = '', top, slide = 0, rise = 0, lift = 0, sop = 1, refill = 1;
+    if (step === N) { top = N - 1; refill = ez(u / 900); }
+    else { top = N - 1 - step; rise = ez(u / 700) * 30; sop = cl(u / 300); lift = ez((u - 500) / 900) * 70; slide = ez((u - 2300) / 700); }
+    const off = Math.max(0, top - slide - 9) * 13;
+    const glyph = (cx, cy, kind, col, op) => {
+      const r = 5.5, k = r * 0.62; let g = '<g transform="translate(' + f1(cx) + ' ' + f1(cy) + ')" opacity="' + op.toFixed(2) + '"><circle r="' + r + '" fill="#FFFFFF" stroke="' + col + '" stroke-width="1"/>';
+      if (kind.indexOf('TORX') === 0) { const p = []; for (let j = 0; j < 12; j++) { const a = Math.PI / 6 * j, rr = j % 2 ? k * 0.5 : k; p.push((rr * Math.sin(a)).toFixed(2) + ',' + (-rr * Math.cos(a)).toFixed(2)); } g += '<polygon points="' + p.join(' ') + '" fill="' + col + '"/>'; }
+      else if (kind === 'PHILLIPS') g += '<path d="M' + (-k) + ' 0H' + k + 'M0 ' + (-k) + 'V' + k + '" stroke="' + col + '" stroke-width="1.4"/>';
+      else if (kind === 'PENTALOBE') { for (let j = 0; j < 5; j++) { const a = 2 * Math.PI / 5 * j; g += '<circle cx="' + (k * 0.55 * Math.sin(a)).toFixed(2) + '" cy="' + (-k * 0.55 * Math.cos(a)).toFixed(2) + '" r="' + (k * 0.42).toFixed(2) + '" fill="' + col + '"/>'; } }
+      else g += '<circle r="1.2" fill="' + col + '"/>';
+      return g + '</g>';
+    };
+    const lo = Math.max(0, top - (slide > 0 ? 10 : 9));
+    for (let idx = lo; idx <= top; idx++) {
+      const c = C[idx], isTop = idx === top, w = c.w * SC_ / 2, d = c.d * SC_ / 2;
+      let z = idx * 13 - off, dx = 0, dy = 0, op = 1;
+      if (isTop) { z += lift; dx = -slide * 200; dy = -slide * 116; op = 1 - slide; }
+      if (idx === top - 10) op = slide;
+      if (step === N) { dy -= (1 - refill) * 30; op *= refill; }
+      if (op <= 0.01) continue;
+      const P = [iso(-w, -d), iso(w, -d), iso(w, d), iso(-w, d)].map(([a, b]) => [a + dx, b - z + dy]);
+      const col = isTop ? '#2D6BFF' : '#111111', fill = isTop ? '#EAF0FF' : '#FFFFFF';
+      const pt = (p, e) => f1(p[0]) + ',' + f1(p[1] + (e || 0));
+      out += '<g opacity="' + op.toFixed(2) + '">';
+      out += '<polygon points="' + pt(P[3]) + ' ' + pt(P[2]) + ' ' + pt(P[2], 6) + ' ' + pt(P[3], 6) + '" fill="#E4E4E4" stroke="' + col + '" stroke-width="0.8"/>';
+      out += '<polygon points="' + pt(P[2]) + ' ' + pt(P[1]) + ' ' + pt(P[1], 6) + ' ' + pt(P[2], 6) + '" fill="#D6D6D6" stroke="' + col + '" stroke-width="0.8"/>';
+      out += '<polygon points="' + P.map((p) => pt(p)).join(' ') + '" fill="' + fill + '" stroke="' + col + '" stroke-width="1"/>';
+      if (isTop || idx === top - 1) for (const [hx, hy] of c.h) { const [a, b] = iso(hx * SC_, (c.d / 2 - hy) * SC_); out += '<ellipse cx="' + f1(a + dx) + '" cy="' + f1(b - z + dy) + '" rx="5" ry="3" fill="#FFFFFF" stroke="' + col + '"/>'; }
+      out += '</g>';
+      if (isTop && step !== N) for (const [hx, hy] of c.h) { const [a, b] = iso(hx * SC_, (c.d / 2 - hy) * SC_); out += glyph(a + dx * 1.15, b - z - rise + dy * 1.15, c.drv, '#2D6BFF', 0.6 * sop * (1 - slide)); }
+    }
+    const c = C[top];
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    out += '<g font-family="IBM Plex Mono, monospace" font-weight="500" font-size="12" letter-spacing="0.48">'
+      + '<text x="1120" y="162" font-family="Inter Tight, sans-serif" font-size="48" letter-spacing="-0.96" fill="#2D6BFF">' + (c.a ? '~' : '') + c.n + '</text>'
+      + '<text x="1120" y="186" fill="#111111">' + esc(c.nm) + '</text>'
+      + '<text x="1120" y="204" fill="#5C5C5C">' + esc(c.drv === 'NOT PUBLISHED' ? 'HEAD TYPE NOT PUBLISHED' : c.drv) + (c.a ? ' · COUNT ASSUMED' : '') + '</text>' + '</g>';
+    el.innerHTML = out; S.drawn = true;
+  }
+  watchTears() {   /* Watch them come apart: each drawing goes open -> exploded when it scrolls in; hover replays */
+    if (!this.tearIO) this.tearIO = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { this.tearIO.unobserve(e.target); this.playTear(e.target, (e.target.__k || 0) * 140); } }); }, { threshold: 0.45 });
+    document.querySelectorAll('[data-tear]').forEach((el) => {
+      if (this.tearSeen.has(el)) return; this.tearSeen.add(el); el.__k = this.tearN++ % 4;
+      this.tearIO.observe(el);
+      el.parentElement.addEventListener('mouseenter', () => this.playTear(el, 0));
+    });
+  }
+  playTear(el, delay) {
+    const o = el.querySelector('.t-open'), x = el.querySelector('.t-exp'); if (!o || !x) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { o.style.opacity = '0'; x.style.opacity = '1'; x.style.transform = 'scale(1)'; return; }
+    [o, x].forEach((im) => { im.style.transition = 'none'; });
+    o.style.opacity = '1'; o.style.transform = 'scale(0.94)'; x.style.opacity = '0'; x.style.transform = 'scale(0.94)';
+    void el.offsetWidth;
+    o.style.transition = 'opacity 500ms ease ' + (delay + 350) + 'ms, transform 900ms cubic-bezier(.2,.7,.2,1) ' + delay + 'ms';
+    x.style.transition = 'opacity 600ms ease ' + (delay + 350) + 'ms, transform 1000ms cubic-bezier(.2,.7,.2,1) ' + (delay + 250) + 'ms';
+    o.style.opacity = '0'; o.style.transform = 'scale(1.02)'; x.style.opacity = '1'; x.style.transform = 'scale(1)';
+  }
+  layoutPhone(layout) {   /* phones: 18 larger laptops, sized for a 390 px hero */
+    const N = 18, S = 134.2, out = [], deg = (v) => (v * 180 / Math.PI).toFixed(2);
+    for (let i = 0; i < N; i++) {
+      let x, y, z, yawN, elev = 0, f;
+      if (layout === 'ring') {
+        const a = (i / N) * Math.PI * 2, rnd = ((Math.imul(i + 11, 2654435761) >>> 0) % 1000) / 1000 * 2 - 1;
+        x = Math.cos(a) * 1.15; z = Math.sin(a) * 1.5; y = -Math.sin(a) * 1.05 + rnd * 0.22; yawN = Math.atan2(-x, -z); f = 0.5;   /* tilted: back half higher, so the ring fills the height */
+      } else if (layout === 'sphere') {
+        const phi = Math.acos(1 - 2 * (i + 0.5) / N), th = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5), R = 1.5;
+        x = R * Math.cos(th) * Math.sin(phi); y = R * Math.sin(th) * Math.sin(phi); z = R * Math.cos(phi);
+        yawN = Math.atan2(x, z); elev = Math.asin(y / R); f = 0.46;
+      } else {
+        const rings = 3, per = 6, ring = Math.floor(i / per), idx = i % per, a = (idx / per) * Math.PI * 2 + (ring % 2) * Math.PI / per, R = 1.15, Hh = 3.4;
+        x = Math.cos(a) * R; y = (ring / (rings - 1) - 0.5) * Hh; z = Math.sin(a) * R; yawN = Math.atan2(-x, -z); f = 0.44;
+      }
+      out.push('translate3d(' + (x * S).toFixed(1) + 'px,' + (-y * S).toFixed(1) + 'px,' + (z * S).toFixed(1) + 'px) rotateY(' + deg(yawN) + 'deg) rotateX(' + deg(elev) + 'deg) scale(' + f + ')');
+    }
+    return out;
+  }
+  layoutCards(layout) {
+    if (window.SC_TOUCH && SC_TOUCH()) return this.layoutPhone(layout);
+    const N = 36, S = 134.2, out = [], deg = (v) => (v * 180 / Math.PI).toFixed(2);
+    for (let i = 0; i < N; i++) {
+      let x, y, z, yawN, elev = 0, sc = 1;
+      if (layout === 'ring') {
+        const a = (i / N) * Math.PI * 2, rnd = ((Math.imul(i + 11, 2654435761) >>> 0) % 1000) / 1000 * 2 - 1;
+        x = Math.cos(a) * 3.9; y = rnd * 1.04; z = Math.sin(a) * 4.68; yawN = Math.atan2(-x, -z);
+      } else if (layout === 'sphere') {
+        const phi = Math.acos(1 - 2 * (i + 0.5) / N), th = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5), R = 2.6;
+        x = R * Math.cos(th) * Math.sin(phi); y = R * Math.sin(th) * Math.sin(phi); z = R * Math.cos(phi);
+        yawN = Math.atan2(x, z); elev = Math.asin(y / R);
+      } else {
+        const rings = 6, per = 6, ring = Math.floor(i / per), idx = i % per, a = (idx / per) * Math.PI * 2, R = 2.08, Hh = 7.8;
+        x = Math.cos(a) * R; y = (ring / (rings - 1) - 0.5) * Hh; z = Math.sin(a) * R; yawN = Math.atan2(-x, -z); sc = 0.8;
+      }
+      out.push('translate3d(' + (x * S).toFixed(1) + 'px,' + (-y * S).toFixed(1) + 'px,' + (z * S).toFixed(1) + 'px) rotateY(' + deg(yawN) + 'deg) rotateX(' + deg(elev) + 'deg) scale(' + (sc * 0.25) + ')');
+    }
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const laps = s.laps, N = laps.length || 1, V = ['a', 'c', 'd'];
+    const ts = this.layoutCards(s.layout);
+    const PO = window.SC_POSTERS || [], byId = Object.fromEntries(laps.map((x) => [x.id, x]));
+    const cards = ts.map((t, i) => { const po = PO.length ? PO[i % PO.length] : null; const l = (po && byId[po.id]) || laps[i % N] || {}; return { n: String(i + 1).padStart(2, '0'), t, name: l.name || '', img: po ? po.src : (l.id ? SC.tile(l.id, Math.floor(i / N) % 3) : ''), gray: s.hovered === i ? 0 : 1, sc: s.hovered === i ? 1.15 : 1, fd: (4 + (i % 5) * 0.7).toFixed(1), fdl: (-(i * 0.37) % 4).toFixed(2), enter: () => { if ((window.SC_TOUCH && SC_TOUCH())) return; this.hoverCard(i); }, go: () => { if (this.heroMoved) return; if (l.href) location.href = l.href; } }; });
+    const hov = s.hovered === null ? null : laps[s.hovered % N];
+    const gamers = laps.filter((l) => l.uses.includes('Gaming'));
+    const raw = (id) => this.raw.find((x) => x.id === id) || {};
+    const pics = (l) => [...new Set([l.img2, l.img, SC.tile(l.id, 2), l.open, l.draw].filter(Boolean))].filter((src) => !(this.badImg && this.badImg.has(src))).map((src) => ({ src }));
+    const rows = gamers.map((l, i) => ({ n: String(i + 1).padStart(2, '0'), name: l.name, model: raw(l.id).model || l.model || '', uses: (l.uses || []).join(' · '), imgs: pics(l), full: raw(l.id).model + (l.swatches[0] ? ', ' + l.swatches[0].name : ''), sw: l.swatches, img: l.img2, href: l.href, cpu: l.cpu, gpu: SC.short(SC.spec(raw(l.id), 'graphics').replace(/NVIDIA GeForce /, ''), 16), disp: SC.short(SC.spec(raw(l.id), 'display').split('·').slice(0, 1).join(''), 10) + ' · ' + (SC.spec(raw(l.id), 'display').match(/(\d+)\s*Hz/) || ['', ''])[1] + ' Hz', kg: l.kgLabel, bg: s.row === i ? '#F5F5F5' : 'transparent', enter: () => { if ((window.SC_TOUCH && SC_TOUCH())) return; this.setState({ row: i }); } }));
+    const rowL = s.row === null ? gamers[0] : gamers[s.row];
+    const brandNames = s.brandList || [];
+    const brands = brandNames.map((name, i) => ({ name: name.toUpperCase(), bg: s.brand === i ? '#111111' : '#FFFFFF', fg: s.brand === i ? '#FFFFFF' : '#111111', pick: () => this.setState({ brand: i }) }));
+    const liked = s.liked;
+    const bAll = laps.filter((l) => l.brand === brandNames[s.brand]), bName = brandNames[s.brand] || '';
+    const brandAll = { brandAllN: bAll.length, brandAllName: bName.toUpperCase(), brandAllShow: bAll.length > 4 ? 'yes' : 'no', brandAllHref: 'brands.html#' + encodeURIComponent(bName.toLowerCase().replace(/[^a-z0-9]+/g, '-')) };
+    const products = laps.filter((l) => l.brand === brandNames[s.brand]).slice(0, 4).map((l) => ({ ...l, msub: l.year + ((l.uses || [])[0] ? ' · ' + l.uses[0] : ''), newVis: l.isNew ? 'visible' : 'hidden', liked: liked.includes(l.id) ? 'true' : 'false', heart: liked.includes(l.id) ? '#2D6BFF' : 'none', like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(l.id); } }));
+    const USES = [['Student', 'Light · all-day battery'], ['Creator', 'Colour-accurate screen · GPU'], ['Gaming', 'High refresh · strong cooling'], ['Business', 'Thin · secure · long warranty']];
+    const uses = USES.map(([name, crit], i) => { const m = laps.filter((l) => l.uses.includes(name)); const pick = m.slice().sort((a, b) => b.year - a.year)[0] || {}; return { n: String(i + 1).padStart(2, '0'), name, crit, count: m.length, href: 'laptops.html#use-' + name, img: pick.img || '', draw: pick.draw || '' }; });
+    const statOf = (id, label) => { const r = (raw(id).stats || []).find((x) => x[1] === label); return r ? r[0] : '—'; };
+    const ins = laps.slice().sort((a, b) => (parseFloat(statOf(b.id, 'PARTS DRAWN')) || 0) - (parseFloat(statOf(a.id, 'PARTS DRAWN')) || 0));
+    const inside = [ins.find((l) => l.cad) || ins[0], ins.find((l) => !l.cad)].filter(Boolean).map((l) => ({ name: l.name, href: 'laptop.html#parts-' + l.id, img: l.img, draw: l.draw, parts: statOf(l.id, 'PARTS DRAWN'), screws: statOf(l.id, 'BOTTOM SCREWS'), tag: l.cad ? 'FROM CAD' : 'SERVICE MANUAL' }));
+    const TP = {"framework-laptop-13-amd-ai300": ["Framework Laptop 13 repair guides", "Repair guides"], "asus-rog-zephyrus-g14-2026-gu405": ["How to open ASUS ROG Zephyrus G14 - disassembly and upgrade options", "Disassembly and upgrade options"], "apple-macbook-pro-14-m5": ["iFixit teardown", "Reporting on iFixit's teardown"], "microsoft-surface-laptop-13-8-8th-edition": ["Microsoft Surface Laptop 7 Lower Case Replacement", "Lower case replacement (Laptop 7)"]};
+    const tears = Object.keys(TP).map((id) => { const l = this.raw.find((x) => x.id === id); if (!l) return null; const x = (l.sources || []).find((z) => z.t === TP[id][0]); if (!x) return null; return { title: TP[id][1], full: x.t + ' (' + (x.pub || '') + ')', pub: (x.pub || '').toUpperCase(), lap: l.name.toUpperCase(), href: SC.link(l.id) + '/sources', open: SC.draw(l.id, 'open'), draw: SC.draw(l.id, 'explode'), alt: l.name + ', exploded drawing' }; }).filter(Boolean);
+    const by = (f, dir) => laps.filter((l) => f(l) > 0).sort((a, b) => dir * (f(a) - f(b)))[0];
+    const hz = (l) => Math.max(0, ...((SC.spec(raw(l.id), 'display').match(/\d+(?=\s*Hz)/g) || []).map(Number)));
+    const lite = by((l) => l.kg, 1), big = by((l) => l.whN, -1), fast = by(hz, -1);
+    const HL = [lite && { tag: 'WEIGHT', title: 'Lightest in the catalogue: ' + lite.name + ' at ' + lite.kgLabel, img: (lite.id === 'lenovo-yoga-slim-7i-ultra-14iph11' ? 'img/gallery/lenovo-yoga-slim-7i-ultra-14iph11_01.webp' : lite.img), href: lite.href },
+      big && { tag: 'BATTERY', title: 'Biggest battery: ' + big.name + ', ' + big.wh, img: big.img2, href: big.href },
+      fast && { tag: 'DISPLAY', title: 'Fastest screen: ' + hz(fast) + ' Hz on the ' + fast.name, img: fast.img2, href: fast.href }].filter(Boolean);
+    const insideHref = inside[0] ? inside[0].href : 'laptops.html';
+    const LAY = [['Display','Panel, backlight or OLED layer, and cover glass, held in the lid.'],['Keyboard deck','Keys, backlight sheet and touchpad, fixed to the top case.'],['Mainboard','Processor, memory, storage slots and the ports, on one board.'],['Cooling','Heat pipes or a vapour chamber carrying heat to fans and fins.'],['Battery','Lithium cells, sized in watt-hours, screwed or glued to the case.'],['Bottom cover','The lid of the base, held by screws and clips.']];
+    const ZP = { display: [913, 429, 'R'], deck: [255, 671, 'L'], board: [745, 1006, 'R'], cool: [869, 813, 'R'], batt: [291, 1085, 'L'], bottom: [186, 1195, 'L'] }, ZK = ['display', 'deck', 'board', 'cool', 'batt', 'bottom'];
+    const hA = s.howHover != null ? s.howHover : s.howPin;
+    const howRows = LAY.map((l, i) => ({ n: String(i + 1).padStart(2, '0'), name: l[0], d: l[1], on: i === hA ? 'true' : 'false', dd: i === hA ? 'block' : 'none', fg: i === hA ? '#2D6BFF' : '#808080', nc: i === hA ? '#2D6BFF' : '#5C5C5C', enter: () => { if ((window.SC_TOUCH && SC_TOUCH())) return; this.setState({ howHover: i }); }, pick: () => this.setState({ howPin: i, howHover: i }) }));
+    const howMarks = ZK.map((k, i) => { const [px, py, sd] = ZP[k], on = i === hA, y = py * 0.5; return { n: String(i + 1).padStart(2, '0'), x: px * 0.5 + 53, y, tx: sd === 'L' ? 13 : 653, ty: y + 3.5, c: on ? '#2D6BFF' : '#6E6E6E', dash: on ? 'none' : '3 3', fill: on ? '#2D6BFF' : '#1C1C1C', enter: () => { if ((window.SC_TOUCH && SC_TOUCH())) return; this.setState({ howHover: i }); }, pick: () => this.setState({ howPin: i, howHover: i }) }; });
+    const dark = '#111111', light = '#EBEBEB';
+    const on = (k) => s.layout === k;
+    return {
+      footAria: this.state.footPixels !== false ? 'true' : 'false', footLabel: this.state.footPixels !== false ? 'ON' : 'OFF',
+      footSwitchBg: this.state.footPixels !== false ? '#111111' : '#D4D4D4', footKnob: this.state.footPixels !== false ? 16 : 2,
+      toggleFootPixels: () => this.setState({ footPixels: this.state.footPixels === false }),
+      cards, rows, brands, laps, inside, insideHref, tears, hl0: HL[0] || {}, hlRest: HL.slice(1),
+      findLap: (e) => { e.preventDefault(); const q = (document.getElementById('q').value || '').trim().toLowerCase(); if (!q) { location.href = 'laptops.html'; return; } const m = laps.find((l) => l.name.toLowerCase() === q) || laps.find((l) => (l.brand + ' ' + l.name).toLowerCase().includes(q)); location.href = m ? m.href : 'laptops.html#q-' + q.replace(/[^a-z0-9]+/gi, '-'); },
+      seriesDraw: rowL ? rowL.draw : '', seriesClosed: rowL ? SC.draw(rowL.id, 'open') : '', drawOp: s.row === null ? 0 : 1, closedOp: s.row === null ? 1 : 0, drawSc: s.row === null ? 0.92 : 1,
+            caption: hov ? (hov.name + ' / ' + hov.brand + ' / ' + hov.year).toUpperCase() : '',
+      captionOpacity: s.hovered === null ? 0 : 1,
+      leave: () => this.hoverCard(null), setCap: (el) => { this.cap = el; },
+      setRing: () => this.setState({ layout: 'ring' }), setSphere: () => this.setState({ layout: 'sphere' }), setCylinder: () => this.setState({ layout: 'cylinder' }),
+      ringBg: on('ring') ? dark : light, ringText: on('ring') ? '#FFFFFF' : dark,
+      sphereBg: on('sphere') ? dark : light, sphereText: on('sphere') ? '#FFFFFF' : dark,
+      cylBg: on('cylinder') ? dark : light, cylText: on('cylinder') ? '#FFFFFF' : dark,
+      pixelsOn: s.pixels ? 'true' : 'false', pixelsLabel: s.pixels ? 'ON' : 'OFF',
+      switchBg: s.pixels ? '#111111' : '#D4D4D4', knobLeft: s.pixels ? 16 : 2,
+      pixelOpacity: s.pixels ? 1 : 0,
+      togglePixels: () => this.setState({ pixels: !s.pixels }),
+      rowLabel: rowL ? rowL.name.toUpperCase() : '',
+      products, ...brandAll,
+      uses,
+      howRows, howMarks, howPos: ((hA + 1) / 6 * 100).toFixed(4) + '%', howAlt: 'Layer drawing of the ROG Zephyrus G14 with the ' + LAY[hA][0].toLowerCase() + ' highlighted',
+      howLeave: () => this.setState({ howHover: null }),
+      setCanvas: this.setCanvas, setHeroCanvas: this.setHeroCanvas, setHero: this.setHero, setRotor: this.setRotor
+    };
+  }
+}
+</script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

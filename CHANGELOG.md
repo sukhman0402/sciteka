@@ -1,0 +1,23 @@
+# Changelog
+
+Newest first. Each round points to the project note that holds the detail.
+
+## Unreleased · Launch prep · docs/14-launch-plan.md
+- perf(images): 66 drawings PNG → lossless WebP, pixel-identical (26.7 → 9.4 MB).
+- perf(phone-cards): card picture strips load the first two images, the rest one step ahead of the swipe.
+- fix(tools/checks): BASE variable typo in hover-test and section-gaps.
+
+## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
+- Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).
+- Loading screen: centred quote (Mister Jalopy), the key field leaving a stroke under a virtual cursor, grey and blue loading bar at the bottom centre; once per session, at least 2.5 s.
+- Desktop: Built for gaming sub-text; Made by credits trimmed.
+- Fixes: brand links, missing-image handling, unit wrapping, card sub-titles per list, teardown card title.
+
+## Round 2 · Desktop flag list (6 Dec 2026) · docs/12-design-review-round.md
+- Inside story background, header states, Laptops chips, Brands maker page, closed drawing, generic logo outlines, photo crops, empty source tabs, copy rewrite, hero sizing, all drawings re-rendered.
+
+## Round 1 · Design review (4–6 Dec 2026) · docs/12-design-review-round.md
+- Header, Brands page, hero cut-outs, Built for gaming, Browse by use, Inside story, Watch them come apart, How it works, Highlights, Laptops page.
+
+## Before the repository (Oct–Nov 2026) · docs/01–11
+- Reference analysis, direction, site structure, laptop data and drawings, prototype and renders.

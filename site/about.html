@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sciteka about</title>
+<script src="js/site.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/posters.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/* TILE-RULES: tiles keep their picture on hover (no drawing swap); the white panel rises only as far as its text needs */
+.hc .hc-alt{display:none!important}.hc:hover .hc-main,.hc .hc-main{opacity:1!important;visibility:visible!important}
+@media (min-width:992px){.pc:hover .pc-info{top:calc(100% - 138px)!important}}
+:root{color-scheme:light}button{color:#111111}</style>
+<style>nav[aria-label="On this page"] a:last-child{box-shadow:none!important}</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+<script src="js/loader.js"></script>
+<x-dc><template data-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{color-scheme:light}
+section[id],#report{scroll-margin-top:78px}
+#report input,#report textarea{color:#111111;-webkit-text-fill-color:#111111;caret-color:#111111}
+#report input::placeholder,#report textarea::placeholder{color:#8C8C8C;-webkit-text-fill-color:#8C8C8C;opacity:1}
+
+body{margin:0}
+a{color:#111111}a:hover{color:#1F55E0}
+.lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2D6BFF;outline-offset:2px}
+/* Sciteka states (design system): solid -> select blue, outline -> ink, chips -> ink border */
+button[style*="background: #0D0D0D"],a[style*="background: #0D0D0D"],button[style*="background: #111111"],a[style*="background: #111111"]{transition:background-color .15s,border-color .15s}
+button[style*="background: #0D0D0D"]:hover,a[style*="background: #0D0D0D"]:hover,button[style*="background: #111111"]:hover,a[style*="background: #111111"]:hover{background:#2D6BFF!important;border-color:#2D6BFF!important;color:#FFFFFF!important}
+button[style*="border: 1px solid #111111"][style*="background: #FFFFFF"]:hover,a[style*="border: 1px solid #111111"]:hover{background:#0D0D0D!important;border-color:#0D0D0D!important;color:#FFFFFF!important}
+button[style*="border: 1px solid #808080"]:hover{border-color:#111111!important}
+@media (min-width:769px){.hc{transition:background-color .5s}.hc:hover{background:#F5F5F5!important}}
+.mono{font-family:'IBM Plex Mono',monospace}
+.hc .hc-main{transition:opacity .5s,visibility .5s}
+.hc .hc-alt{position:absolute;inset:0;background:#F5F5F5;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+@media (min-width:769px){.hc:hover .hc-alt{opacity:1;visibility:inherit;transition:opacity .5s,visibility .5s}.hc:hover .hc-main{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}}
+.row:hover{background:#F5F5F5}
+.acc:hover{background:#0D0D0D}
+input[type=range]{accent-color:#111111}
+</style>
+</helmet>
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; line-height: 1.3; color: #111111; background: #FFFFFF">
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; height: 44px; border-bottom: 1px solid #D4D4D4">
+<div style="height: 44px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 24px; flex: 1 1 0">
+<a href="index.html" style="font-size: 22px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; text-decoration: none">sciteka</a>
+</div>
+<nav aria-label="Main" class="hnav"><a href="laptops.html" class="hl">LAPTOPS</a><a href="brands.html" class="hl">BRANDS</a><a href="about.html" class="hl cur" aria-current="page">ABOUT</a></nav>
+<div class="hright" data-live="all"><form class="hs" role="search" data-hs-form hidden><input data-hs-input type="search" placeholder="SEARCH LAPTOPS" aria-label="Search laptops" autocomplete="off" spellcheck="false"><span class="hs-k" aria-hidden="true">ESC</span></form><button type="button" class="hi" data-hs-btn aria-label="Search" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l4 4"></path></svg></button><a href="liked.html" class="hi" data-hliked aria-label="Liked laptops"><svg width="15" height="14" viewBox="0 0 16 15" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg><span class="hb" data-hbadge hidden></span></a></div>
+</div>
+</header>
+
+<section style="padding: 12px 16px 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500"><a href="index.html" style="text-decoration: none">HOME</a> <span style="color: #5C5C5C">›</span> ABOUT</p>
+<h1 style="margin: 20px 0 0; font-size: clamp(64px, 8vw, 136.8px); line-height: 0.9; font-weight: 500; letter-spacing: -0.03em">About</h1>
+</section>
+
+<nav aria-label="On this page" style="position: sticky; top: 44px; z-index: 15; margin: 0 16px; height: 33px; background: #111111; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 0; padding: 0 5px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+<a href="{{tb.href}}" onClick="{{tb.pick}}" style="height: 23px; padding: 0 8px; display: flex; justify-content: center; box-shadow: inset -1px 0 0 #333333; align-items: center; background: {{tb.bg}}; color: #FFFFFF; text-decoration: none">{{tb.label}}</a>
+</sc-for>
+</nav>
+
+<!-- 01 WHAT IT IS -->
+<section id="what" style="padding: 56px 16px 96px; display: grid; grid-template-columns: 58% 1fr; gap: 24px; border-bottom: 1px solid #D4D4D4">
+<div>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">01 — WHAT SCITEKA IS</span>
+<p style="margin: 16px 0 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -0.025em">A reference for what is inside a laptop, from the chip to the last screw.</p>
+</div>
+<div style="padding-top: 30px">
+<p style="margin: 0; font-size: 14px; line-height: 18.2px">Name a laptop and Sciteka shows it taken apart: each part drawn in the order it is assembled, with what it is made of and what holds it in place. It is a design and learning project, not a shop or a review site.</p>
+<div style="margin-top: 32px; border-top: 1px solid #111111">
+<sc-for list="{{policy}}" as="po" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 156px 1fr; min-height: 32px; align-items: center; border-bottom: 1px solid #D4D4D4"><span style="font-weight: 500">{{po.l}}</span><span>{{po.v}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 02 HOW WE WORK -->
+<section id="how" style="padding: 16px 16px 96px; border-bottom: 1px solid #D4D4D4">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">02 — HOW A LAPTOP PAGE IS MADE</span>
+<h2 style="margin: 16px 0 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -0.025em">Four steps, every time</h2>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto minmax(120px, 1fr) auto auto; column-gap: 12px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<div style="grid-row: span 4; display: grid; grid-template-rows: subgrid; background: #EBEBEB; padding: 16px; box-sizing: border-box">
+<span class="mono" style="grid-row: 1; font-size: 12px">{{st.n}}</span>
+<span style="grid-row: 3; font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.32px">{{st.t}}</span>
+<span style="grid-row: 4; margin-top: 8px; font-size: 14px; line-height: 18.2px">{{st.d}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 03 SOURCES (Halcyon "Resources" list) -->
+<section id="sources" style="padding: 16px 16px 96px; border-bottom: 1px solid #D4D4D4">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">03 — SOURCES AND LICENCES</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="margin: 16px 0 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -0.025em">Where the data comes from</h2>
+<p style="margin: 0; width: 380px; font-size: 14px; line-height: 18.2px"><span class="t-desk">No blind trust needed: these are the sources we use and their terms, and every laptop page lists its own.</span><span class="t-phone">No blind trust needed: these are the sources we use, and every laptop page lists its own.</span></p>
+</div>
+<div style="margin-top: 40px">
+<div style="display: grid; grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px; gap: 16px; padding: 8px 0; border-bottom: 1px solid #111111; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C"><span>#</span><span>SOURCE</span><span>WHAT WE USE IT FOR</span><span>TERMS</span><span></span></div>
+<sc-for list="{{sources}}" as="sr" hint-placeholder-count="6">
+<a href="#" style="display: grid; grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid #D4D4D4; text-decoration: none">
+<span class="mono" style="font-size: 12px">{{sr.n}}</span><span style="font-weight: 500">{{sr.s}}</span><span>{{sr.u}}</span><span class="mono" style="font-size: 12px; line-height: 16px">{{sr.l}}</span><span style="text-align: right">↗</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- 04 CREDITS + REPORT AN ERROR -->
+<section id="credits" style="padding: 16px 16px 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+<div>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">04 — CREDITS</span>
+<h2 style="margin: 16px 0 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -0.025em">Made by</h2>
+<div style="margin-top: 32px; border-top: 1px solid #111111">
+<sc-for list="{{credits}}" as="cr" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 156px 1fr; min-height: 32px; align-items: center; border-bottom: 1px solid #D4D4D4"><span>{{cr.l}}</span><span>{{cr.v}}</span></div>
+</sc-for>
+</div>
+</div>
+<div id="report">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">05 — REPORT AN ERROR</span>
+<h2 style="margin: 16px 0 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -0.025em">Spotted a mistake?</h2>
+<form onSubmit="{{submit}}" style="margin-top: 32px; display: {{formDisplay}}; flex-direction: column; gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">LAPTOP<input placeholder="Model name" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">WHAT IS WRONG<textarea rows="4" placeholder="e.g. the battery is 72 Wh, not 70 Wh" style="padding: 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">SOURCE LINK (OPTIONAL)<input placeholder="https://" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
+<button type="submit" style="align-self: flex-start; height: 45px; padding: 0 24px; border: 0; background: #0D0D0D; color: #FFFFFF; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer">SEND REPORT</button>
+</form>
+<div style="margin-top: 32px; display: {{thanksDisplay}}; height: 200px; background: #F5F5F5; flex-direction: column; justify-content: center; padding: 16px; gap: 8px; box-sizing: border-box"><span style="font-size: 18px; font-weight: 500">Thanks, report received.</span><span>We check it against the sources and update the page's "last checked" date.</span><button onClick="{{again}}" style="align-self: flex-start; margin-top: 8px; height: 26px; padding: 0 10px; border: 1px solid #111111; background: transparent; font: inherit; font-size: 12px; cursor: pointer">SEND ANOTHER</button></div>
+</div>
+</section>
+
+<footer style="position: relative; height: 866px; overflow: hidden">
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair"></canvas>
+<div style="position: relative; margin: 16px; background: #FFFFFF; min-height: 174px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<form style="width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; background: #EBEBEB"><label for="em" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label><input id="em" type="email" placeholder="ENTER EMAIL" style="flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 12px"><button type="button" aria-label="Subscribe" style="width: 36px; height: 32px; border: 0; background: transparent; cursor: pointer">→</button></div>
+<p style="margin: 0; font-size: 14px; line-height: 18.2px; width: 342px; max-width: 100%">A monthly digest from Sciteka: new teardowns, part explainers and industry highlights.</p>
+<label style="display: flex; gap: 10px; font-size: 14px; align-items: center"><input type="checkbox"> I consent to being contacted by Sciteka</label>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 50%; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">EXPLORE</span><a href="laptops.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LAPTOPS</a><a href="brands.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">BRANDS</a><a href="liked.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LIKED</a><a href="index.html#explore" style="padding: 3px 0; text-decoration: none">EXPLORE</a></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">LEARN</span><a href="about.html#how" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">GUIDES</a><a href="about.html#sources" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">SOURCES</a><a href="about.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">ABOUT</a><a href="about.html#report" style="padding: 3px 0; text-decoration: none">CONTACT</a></div>
+</div>
+</div>
+<p style="position: absolute; right: 16px; bottom: 34px; margin: 0; font-size: clamp(64px, 7.6vw, 150px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.8; padding: 4px 10px 8px; pointer-events: none">sciteka</p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30px; padding: 0 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<span>© 2026, SCITEKA. ALL RIGHTS RESERVED.</span>
+<span style="display: flex; gap: 20px"><a href="about.html#what" style="text-decoration: none">PRIVACY POLICY</a><a href="about.html#sources" style="text-decoration: none">SOURCES</a></span>
+</div>
+</footer>
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keySize":{"editor":"range","min":8,"max":24,"step":1,"default":12,"unit":"px","section":"Footer"},"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { footPixels: true, tab: 0, sent: false };
+    this.fields = {};
+    this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement); };
+  }
+  componentDidMount() {
+    this.onResize = () => { Object.values(this.fields).forEach((f) => this.buildField(f)); };
+    window.addEventListener('resize', this.onResize);
+    const loop = (ts) => { Object.values(this.fields).forEach((f) => this.drawField(f, ts)); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.toastT); window.removeEventListener('resize', this.onResize); }
+  makeField(el, host) {
+    const f = { el, host, tx: null, ty: null, mx: 0, my: 0, last: 0, cells: [], builtFor: 0 };
+    const fpt = (e) => { const r = el.getBoundingClientRect(); f.tx = e.clientX - r.left; f.ty = e.clientY - r.top; f.last = performance.now(); };
+    host.addEventListener('pointerdown', (e) => { f.down = true; fpt(e); });
+    const fup = () => { f.down = false; }; window.addEventListener('pointerup', fup); window.addEventListener('pointercancel', fup);
+    host.addEventListener('pointermove', (e) => { if ((window.SC_TOUCH && SC_TOUCH()) && !f.down) return; fpt(e); });   /* phones: the trail follows a pressed finger, not hover */
+    host.addEventListener('pointerleave', () => { f.tx = null; });
+    this.buildField(f); return f;
+  }
+  buildField(f) {
+    const U = this.props.keySize ?? 12; const r = f.el.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    f.W = r.width; f.H = r.height || 800; f.el.width = f.W * d; f.el.height = f.H * d;
+    f.ctx = f.el.getContext('2d'); f.ctx.setTransform(d, 0, 0, d, 0, 0);
+    const L = 'QWERTYUIOPASDFGHJKLZXCVBNM1234567890'.split('').concat(['F1','F2','F3','F4','F5','F6','F7','F8','F9','Fn','⌘','⌥','↑','↓','←','→','/',';','[',']','-','=']);
+    const gap = Math.max(1, Math.round(U * 0.14)), k = U - gap; f.cells = []; let i = 0;
+    for (let y = 1; y < f.H; y += U) for (let x = 1; x < f.W; x += U) { const hh = Math.imul(i + 7, 2654435761) >>> 0; f.cells.push({ x, y, s: k, l: L[hh % L.length], h: 0 }); i++; }
+    f.U = U; f.builtFor = U;
+  }
+  drawField(f, ts) {
+    if ((this.props.keySize ?? 12) !== f.builtFor) this.buildField(f);
+    const c = f.ctx; if (!c) return; if (f.down) f.last = ts; const U = f.U;
+    const active = f.tx !== null && ts - f.last < 120 && (f.keys === false || this.state.footPixels !== false);   // footer heat obeys the footer switch
+    if (f.tx !== null) { if (f.mx === 0 && f.my === 0) { f.mx = f.tx; f.my = f.ty; } f.mx += (f.tx - f.mx) * 0.35; f.my += (f.ty - f.my) * 0.35; }
+    const ST = [[235,235,235],[196,196,196],[122,143,191],[45,107,255]];
+    const ramp = (v) => { const tt = Math.min(1, Math.max(0, (v - 0.15) / 0.85)) * 3, j = Math.min(2, Math.floor(tt)), q = tt - j, a = ST[j], b = ST[j + 1]; const col = a.map((z, n) => Math.round(z + (b[n] - z) * q)); ramp.lum = 0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2]; return 'rgb(' + col.join(',') + ')'; };
+    c.clearRect(0, 0, f.W, f.H); c.font = Math.max(6, Math.round(U * 0.55)) + 'px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 0.6;
+    const rad = 55, showL = U >= 10;
+    for (const k of f.cells) {
+      const cx = k.x + k.s / 2, cy = k.y + k.s / 2, dd = Math.hypot(f.mx - cx, f.my - cy);
+      if (active && dd < rad) k.h = Math.min(1, k.h + (1 - dd / rad) * 0.35); k.h *= 0.9;
+      if (k.h > 0.15) { c.fillStyle = ramp(k.h); c.fillRect(k.x, k.y, k.s, k.s); if (showL && k.l.length <= 2) { c.fillStyle = ramp.lum < 150 ? '#FFFFFF' : '#2D6BFF'; c.fillText(k.l, cx, cy + 0.5); } }
+      else { c.strokeStyle = '#D4D4D4'; c.strokeRect(k.x + 0.5, k.y + 0.5, k.s - 1, k.s - 1); if (showL && k.l.length <= 2) { c.fillStyle = '#A3A3A3'; c.fillText(k.l, cx, cy + 0.5); } }
+    }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const TABS = [['WHAT IT IS', '#what'], ['HOW WE WORK', '#how'], ['SOURCES', '#sources'], ['CREDITS', '#credits'], ['REPORT AN ERROR', '#report']];
+    return {
+      footAria: this.state.footPixels !== false ? 'true' : 'false', footLabel: this.state.footPixels !== false ? 'ON' : 'OFF',
+      footSwitchBg: this.state.footPixels !== false ? '#111111' : '#D4D4D4', footKnob: this.state.footPixels !== false ? 16 : 2,
+      toggleFootPixels: () => this.setState({ footPixels: this.state.footPixels === false }),
+      likedCount: 0, heartFill: 'none',
+      tabs: TABS.map(([label, href], i) => ({ label, href, bg: s.tab === i ? '#5C5C5C' : 'transparent', pick: () => this.setState({ tab: i }) })),
+      policy: [['No prices', 'and no buying, ever'], ['No reviews', 'no ratings, no rankings'], ['One link out', 'to the official product page'], ['Blanks stay blank', 'until a source confirms the value']].map(([l, v]) => ({ l, v })),
+      steps: [['01', 'Collect', 'Spec sheet, service manual and a teardown for the same model.'], ['02', 'Check', 'Two sources must agree before a value goes in. Gaps are marked [—].'], ['03', 'Draw', 'An isometric line drawing, parts placed in assembly order.'], ['04', 'Review', 'Each page shows when it was last checked. Error reports reopen it.']].map(([n, t, d]) => ({ n, t, d })),
+      sources: [
+        ['Manufacturer spec sheets and product pages', 'Specifications; the one outbound link on each page', 'Facts cited with a link; text not copied'],
+        ['Manufacturer press kits', 'HD product images in the photo gallery', '© the manufacturer; used only where press terms allow, with credit'],
+        ['Service and repair manuals', 'Part order, screw counts and part names', '© the manufacturer; cited, not reproduced'],
+        ['iFixit guides and teardowns', 'Part order, part names, how things come apart', 'CC BY-NC-SA 3.0: credit, non-commercial, share-alike'],
+        ['Framework Laptop CAD (GitHub)', 'Reference proportions for modular parts', 'CC BY 4.0: credit required'],
+        ['Teardown articles and reviews', 'Cross-checks for part order, screw counts and thermals', '© the publishers; cited by title on each laptop page'],
+        ['Manufacturer product photos', 'Photo gallery on each laptop page', '© the manufacturer; credited, used for study only']
+      ].map(([s2, u, l], i) => ({ n: String(i + 1).padStart(3, '0'), s: s2, u, l })),
+      credits: [['Design + build', 'Sukhmanpreet Singh Saini'], ['Drawings', 'Sciteka: line drawings generated from each laptop\'s parts data (three.js)'], ['Renders', 'Sciteka: studio renders made in Blender from published dimensions'], ['Type', 'Inter Tight, IBM Plex Mono'], ['Teardown material', 'iFixit, CC BY-NC-SA 3.0 (shared on the same terms, non-commercial)'], ['Contact', 'Use the error report form below']].map(([l, v]) => ({ l, v })),
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); }, again: () => this.setState({ sent: false }),
+      formDisplay: s.sent ? 'none' : 'flex', thanksDisplay: s.sent ? 'flex' : 'none',
+      setCanvas: this.setCanvas
+    };
+  }
+}
+</script>
+<script src="js/dc-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# secrets: never commit keys, tokens or passwords
+.env
+.env.*
+*.pem
+*.key
+
+# hosting tool caches
+.vercel/
+.netlify/
+.wrangler/
+
+# local checks output
+tools/checks/out/
+*.log
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
