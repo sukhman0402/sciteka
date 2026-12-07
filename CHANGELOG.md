@@ -8,6 +8,7 @@ Newest first. Each round points to the project note that holds the detail.
 - fix(tools/checks): BASE variable typo in hover-test and section-gaps.
 - feat(subscribe): footer sign-ups go to Kit (double opt-in, sender sciteka.hello@gmail.com); field shows SENDING… while it works and gives the email back if Kit fails; after confirming, a 6 s "You're subscribed" strip appears once the loader has gone.
 - style(phone-hero): laptops in the phone hero are shown in full colour (were forced to greyscale).
+- feat(favicon): C6d mark (three plates stacked on a blue tile): favicon.svg, favicon.ico with a hand-drawn 16 px frame, apple-touch-icon.png; linked on all six pages.
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).
