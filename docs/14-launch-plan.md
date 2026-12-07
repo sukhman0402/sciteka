@@ -1,6 +1,6 @@
 # 14 — Launch plan: GitHub → hosting → live forms
 
-Status: proposed, 7 Dec 2026. Nothing has been created on GitHub or any host yet.
+Status (7 Dec 2026, evening): repo live at github.com/sukhman0402/sciteka (public); site live at https://sukhman0402.github.io/sciteka/ via GitHub Pages (source: GitHub Actions); all 220 photos added; Kit account created. Next: Kit form, then wiring the two forms.
 Facts about services were checked on official pages on 7 Dec 2026 (sources at the end). Prices and limits change; re-check before signing up.
 
 ## The route (5 stages)
@@ -97,10 +97,10 @@ Rule for both: the email address goes only to the chosen service; nothing is sto
 
 ## Decisions (7 Dec 2026)
 
-1. Repo: **public**. Name still to confirm.
+1. Repo: **public**, name `sciteka`; description written (no M.Des. mention anywhere in the repo).
 2. Newsletter: **Kit**.
 3. Legacy build scripts: **retired**; `site/` is the source of truth.
-4. Host: user asked whether **GitHub Pages** works. Answer: yes for this site — static files, 38 MB (limit 1 GB), non-commercial, 100 GB/month soft bandwidth, and both forms run through outside services so no host features are needed. One wrinkle: branch publishing only serves the repo root or `/docs`, and our `site/` folder isn't either, so publishing uses a small GitHub Actions workflow that uploads `site/` (to verify when writing it). Cloudflare Pages stays the fallback if traffic or server-side features ever need it; moving takes minutes because the repo is the source. Awaiting confirmation.
+4. Host: **GitHub Pages** (confirmed). Original note: user asked whether GitHub Pages works. Answer: yes for this site — static files, 38 MB (limit 1 GB), non-commercial, 100 GB/month soft bandwidth, and both forms run through outside services so no host features are needed. One wrinkle: branch publishing only serves the repo root or `/docs`, and our `site/` folder isn't either, so publishing uses a small GitHub Actions workflow that uploads `site/` (to verify when writing it). Cloudflare Pages stays the fallback if traffic or server-side features ever need it; moving takes minutes because the repo is the source. Awaiting confirmation.
 
 ## Sources (checked 7 Dec 2026)
 - Vercel plans and fair use: vercel.com/pricing, vercel.com/docs/plans/hobby
