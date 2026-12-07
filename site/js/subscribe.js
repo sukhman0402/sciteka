@@ -7,7 +7,7 @@
  *
  * Uses event delegation on `document`, so it keeps working after the page's
  * templating re-renders the footer. Feedback uses the browser's own validation
- * bubble (errors) and the field's placeholder (success), which re-renders don't
+ * bubble (errors) and the field's placeholder (SENDING… / success), which re-renders don't
  * break mid-message; a hidden live region reads the result to screen readers.
  */
 (() => {
@@ -38,8 +38,14 @@
     if (consent && !consent.checked) { consent.setCustomValidity('Tick the box to agree to be contacted.'); consent.reportValidity(); live.textContent = 'Tick the box to agree to be contacted.'; consent.addEventListener('change', () => consent.setCustomValidity(''), { once: true }); return; }
     if (form.dataset.sending) return;
 
+    /* sending state: the field itself says SENDING… (the button alone looked unchanged) */
+    const idle = email.placeholder;
     form.dataset.sending = '1';
     button.disabled = true;
+    button.style.opacity = '0.3';
+    email.value = '';
+    email.placeholder = 'SENDING…';
+    email.readOnly = true;
     try {
       const body = new FormData();
       body.append('email_address', value);
@@ -51,10 +57,15 @@
       if (consent) consent.checked = false;
       live.textContent = 'Almost done: check your inbox and confirm your subscription.';
     } catch (err) {
+      email.readOnly = false;
+      email.value = value;                    /* give the address back so they can retry */
+      email.placeholder = idle;
       say(email, 'Could not subscribe right now. Please try again in a moment.');
     } finally {
       delete form.dataset.sending;
+      email.readOnly = false;
       button.disabled = false;
+      button.style.opacity = '';
     }
   }
 
@@ -68,8 +79,31 @@
     if (form) { e.preventDefault(); send(form); }
   }, true);
 
-  /* coming back from Kit's confirm link (redirect set to ?subscribed=1) */
+  /* coming back from Kit's confirm link (redirect set to ?subscribed=1):
+     after the opening loader, a black strip under the sticky header for 6 s, then the flag is removed
+     from the address bar so a reload or a shared link doesn't show it again. */
   if (/[?&]subscribed=1/.test(location.search)) {
-    document.addEventListener('DOMContentLoaded', () => { live.textContent = 'Subscription confirmed. Thank you.'; });
+    const showStrip = () => {
+      const msg = "You're subscribed. The first digest arrives next month.";
+      live.textContent = msg;
+      const head = document.querySelector('header');
+      const top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+      const strip = document.createElement('div');
+      strip.setAttribute('role', 'status');
+      strip.textContent = '✓ ' + msg;
+      strip.style.cssText = 'position:fixed;left:0;right:0;top:' + top + 'px;z-index:11;background:#111;color:#fff;'
+        + "font:400 12px/1.45 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase;"
+        + 'padding:10px 16px;text-align:center;transition:opacity .4s ease,transform .4s ease;cursor:pointer';
+      const hide = () => { strip.style.opacity = '0'; strip.style.transform = 'translateY(-6px)'; setTimeout(() => strip.remove(), 450); };
+      strip.addEventListener('click', hide);              /* tap to dismiss early */
+      document.body.appendChild(strip);
+      setTimeout(hide, 6000);
+      history.replaceState(null, '', location.pathname + location.search.replace(/([?&])subscribed=1&?/, '$1').replace(/[?&]$/, '') + location.hash);
+    };
+    /* the opening loader (js/loader.js) covers the page first; wait until it slides away */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (document.getElementById('sc-loader')) window.addEventListener('sciteka-loaded', showStrip, { once: true });
+      else showStrip();
+    });
   }
 })();
