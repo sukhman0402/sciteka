@@ -6,6 +6,8 @@ Newest first. Each round points to the project note that holds the detail.
 - perf(images): 66 drawings PNG → lossless WebP, pixel-identical (26.7 → 9.4 MB).
 - perf(phone-cards): card picture strips load the first two images, the rest one step ahead of the swipe.
 - fix(tools/checks): BASE variable typo in hover-test and section-gaps.
+- feat(subscribe): footer sign-ups go to Kit (double opt-in, sender sciteka.hello@gmail.com); field shows SENDING… while it works and gives the email back if Kit fails; after confirming, a 6 s "You're subscribed" strip appears once the loader has gone.
+- style(phone-hero): laptops in the phone hero are shown in full colour (were forced to greyscale).
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).

@@ -165,9 +165,9 @@
   /* hero: fills the screen under the header; search lives in the header, so the name box is gone; the layout picker is three dots */
   section#explore { height: min(720px, calc(100vh - 53px)) !important; min-height: 520px; }
   section#explore form[style*="position: absolute"] { display: none !important; }
-  /* no press state on phones: laptops stay grey and the same size; a tap just opens one */
+  /* no press state on phones: laptops are shown in full colour and stay the same size; a tap just opens one */
   section#explore p[style*="bottom: 16px"][style*="white-space: nowrap"] { display: none !important; }
-  section#explore .hcard .hcard-in, section#explore .hcard:hover .hcard-in, section#explore .hcard:focus-visible .hcard-in, section#explore .hcard:active .hcard-in { filter: grayscale(1) !important; transform: none !important; }
+  section#explore .hcard .hcard-in, section#explore .hcard:hover .hcard-in, section#explore .hcard:focus-visible .hcard-in, section#explore .hcard:active .hcard-in { filter: none !important; transform: none !important; }
   section#explore form + div[style*="position: absolute"] { right: auto !important; left: 50% !important; bottom: 14px !important; transform: translateX(-50%); gap: 0 !important; background: transparent !important; }
   section#explore form + div[style*="position: absolute"] > button { position: relative; width: 14px !important; min-width: 0 !important; height: 44px !important; padding: 0 !important; font-size: 0 !important; color: transparent !important; background: transparent !important; }
   section#explore form + div[style*="position: absolute"] > button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 3px; background: #C4C4C4; transition: width 200ms ease, margin 200ms ease, background-color 200ms ease; }
