@@ -1,6 +1,6 @@
 # 15 · After launch: report inbox and one address per laptop (9 Dec 2026)
 
-The user picked two of the four "next round" items from note 14: (1) move error reports to sciteka.hello@gmail.com, (4) give every laptop its own web address. Done in that order; the per-laptop pages shipped first because the inbox switch waited on an activation click.
+The user picked two "next round" items: move error reports to sciteka.hello@gmail.com, and give every laptop its own web address (numbered 1 and 4 in the closing summary of 9 Dec, 2 and 4 in note 14's list; this note uses 1 and 4). Done in that order; the per-laptop pages shipped first because the inbox switch waited on an activation click.
 
 ## 1 · Error reports to sciteka.hello@gmail.com
 - FormSubmit gives each inbox its own private alias. New alias for sciteka.hello: `0b65db61…` (full value in `site/about.html`, `REPORT_ENDPOINT`).
