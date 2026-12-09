@@ -4,6 +4,7 @@ Newest first. Each round points to the project note that holds the detail.
 
 ## v1.1.0 · One address per laptop (9 Dec 2026) · docs/15-after-launch.md
 - feat(report-form): error reports now go to sciteka.hello@gmail.com (new FormSubmit alias, activated 9 Dec 2026).
+- feat(report-form): after 10 s of SENDING… a note says the form service is slow and to keep the page open (FormSubmit took ~90 s on 9 Dec).
 - feat(laptop-pages): every laptop has its own page at laptop/<id>/ with its own title, description, canonical link and share tags, built from site/laptop.html by tools/build-laptop-pages.py during publish (built pages are not committed).
 - feat(sitemap): lists all 33 laptop pages (37 addresses); built by the same script.
 - fix(links): every link to a laptop uses the new address; Home's "every part" and teardown cards use #parts and #sources; old laptop.html#<id> links forward.

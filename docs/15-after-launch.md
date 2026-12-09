@@ -49,3 +49,5 @@ Found, not fixed (also true before today): on a laptop page, the "More laptops" 
 - FormSubmit had held the 8:55 test post and delivered it to sciteka.hello at 9:01, right after activation. The new alias works.
 - `site/about.html` now posts to the sciteka.hello alias. The old alias (personal inbox) is no longer in the code; it still works if ever needed.
 - FormSubmit was unreliable tonight: replies took 30–90 s, and one post got "500 Server Error" after ~70 s. If reports start failing for visitors, the fallback is the contact address on About, or a different form service.
+- Live test through the real button, from the Framework Laptop 13 page's Report link (laptop name pre-filled): "Thanks, report received" after ~90 s; email in sciteka.hello at 9:07 PM.
+- Because of that wait, the form now shows a line after 10 s of SENDING…: "Still sending. The form service is slow right now and can take up to two minutes. Please keep this page open." The line clears when FormSubmit answers, whether it succeeds or fails. Tested locally with a fake 14 s reply, both outcomes, desktop and phone.
