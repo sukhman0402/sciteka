@@ -72,9 +72,9 @@
 </main>
 <footer class="mono"><span>© 2026, Sciteka</span><a href="/sciteka/about.html#report">Report a broken link</a></footer>
 <script>
-  /* laptop.html sends unknown laptop ids here as ?laptop=<id> */
+  /* an unknown laptop address (laptop/<id>/, served this page by GitHub Pages) or an old ?laptop=<id> link */
   (function () {
-    var m = /[?&]laptop=([^&]*)/.exec(location.search);
+    var m = /\/laptop\/([^\/?#]+)/.exec(location.pathname) || /[?&]laptop=([^&]*)/.exec(location.search);
     if (!m) return;
     var id = decodeURIComponent(m[1]).replace(/[<>]/g, '');
     document.getElementById('code').textContent = 'Error 404 · laptop not found';

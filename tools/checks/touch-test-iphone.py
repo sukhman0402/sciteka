@@ -49,9 +49,9 @@ async def m():
     ok('card pictures: swipe did not navigate', pg.url.endswith('index.html'))
     ir=await pg.evaluate("(()=>{const e=document.querySelector('section .pc .pc-info');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()"); await pg.wait_for_timeout(300)
     await pg.touchscreen.tap(ir[0], ir[1]); await pg.wait_for_timeout(1200)
-    ok('tap a card opens the laptop', 'laptop.html#' in pg.url, pg.url.split('/')[-1])
+    ok('tap a card opens the laptop', '/laptop/' in pg.url, pg.url.split('/sciteka/')[-1])
     # overflow on every page
-    for u in ['index.html','laptops.html','laptop.html#lenovo-legion-pro-5i-gen-10-16iax10','brands.html','brands.html#asus','liked.html','about.html']:
+    for u in ['index.html','laptops.html','laptop/lenovo-legion-pro-5-16iax10/','brands.html','brands.html#asus','liked.html','about.html']:
       await pg.goto(BASE+''+u); await pg.wait_for_timeout(2500)
       sw=await pg.evaluate("document.documentElement.scrollWidth")
       ok(f'no sideways scroll: {u.split("#")[0]}', sw<=vw+1, f'width {sw}')

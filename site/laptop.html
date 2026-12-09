@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Laptop taken apart · Sciteka</title><meta name="description" content="Exploded drawing of a laptop, its parts in assembly order, with specifications and sources."><link rel="canonical" href="https://sukhman0402.github.io/sciteka/laptop.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Sciteka"><meta property="og:title" content="Laptop taken apart · Sciteka"><meta property="og:description" content="Exploded drawing of a laptop, its parts in assembly order, with specifications and sources."><meta property="og:url" content="https://sukhman0402.github.io/sciteka/laptop.html"><meta property="og:image" content="https://sukhman0402.github.io/sciteka/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sciteka: an exploded line drawing of the Framework Laptop 13, with the line See inside every laptop before you choose."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Laptop taken apart · Sciteka</title><meta name="description" content="Exploded drawing of a laptop, its parts in assembly order, with specifications and sources."><link rel="canonical" href="https://sukhman0402.github.io/sciteka/laptop/framework-laptop-13-amd-ai300/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sciteka"><meta property="og:title" content="Laptop taken apart · Sciteka"><meta property="og:description" content="Exploded drawing of a laptop, its parts in assembly order, with specifications and sources."><meta property="og:url" content="https://sukhman0402.github.io/sciteka/laptop/framework-laptop-13-amd-ai300/"><meta property="og:image" content="https://sukhman0402.github.io/sciteka/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sciteka: an exploded line drawing of the Framework Laptop 13, with the line See inside every laptop before you choose."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>/* Old addresses (laptop.html#<id>, #parts-<id>, #<id>/sources) and the bare laptop.html forward to laptop/<id>/.
+   Built pages carry <meta name="sc-laptop">, so this only runs on laptop.html itself. */
+if (!document.querySelector('meta[name="sc-laptop"]')) { var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  var p = h.split('/'), id = p[0].replace(/^parts-/, '') || 'framework-laptop-13-amd-ai300';
+  location.replace('laptop/' + encodeURIComponent(id) + '/' + (/^parts-/.test(p[0]) ? '#parts' : p[1] === 'sources' ? '#sources' : '')); }</script>
 <script src="js/site.js"></script><script src="js/subscribe.js" defer></script><script src="js/meta.js" defer></script>
 <script src="js/photos.js"></script><script src="js/photobox.js"></script>
 <script src="js/posters.js"></script>
@@ -368,7 +373,7 @@ function logoGeom(T, list, side, yTop, yBez) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lap: SC.hash().replace(/^parts-/, '') || props.laptop || 'framework-laptop-13-amd-ai300', loading: true, dd: null, ro: {}, likes: Object.fromEntries(SC.liked().map((x) => [x, true])), footPixels: true, sel: null, hover: null, tp: 1, tk: 0, tick: 0, liked: false, cfg: 0, fin: 0, view: 'drawing', src: 0, rot: 0, rotating: false, photo: 0, scrollable: false, lens: null };
+    this.state = { lap: SC.lap() || props.laptop || 'framework-laptop-13-amd-ai300', loading: true, dd: null, ro: {}, likes: Object.fromEntries(SC.liked().map((x) => [x, true])), footPixels: true, sel: null, hover: null, tp: 1, tk: 0, tick: 0, liked: false, cfg: 0, fin: 0, view: 'drawing', src: 0, rot: 0, rotating: false, photo: 0, scrollable: false, lens: null };
     this.anim = { p: 1, k: 0 };
     this.fields = {};
     this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement); };
@@ -426,8 +431,8 @@ class Component extends DCLogic {
     this.onDown = (e) => { if (this.state.dd !== null && !(e.target.closest && e.target.closest('[data-dd]'))) this.setState({ dd: null }); };
     document.addEventListener('pointerdown', this.onDown);
     setTimeout(() => this.checkScroll(), 50);
-    SC.data().then((all) => { this.lapAll = all; if (SC.hash().startsWith('parts-')) this.setState({ tk: 1 });
-      window.addEventListener('hashchange', () => { const id = SC.hash().replace(/^parts-/, ''); if (id && this.lapAll.some((x) => x.id === id) && id !== this.state.lap) { this.switchLap(id); window.scrollTo(0, 0); } }); this.loadLaptop(this.state.lap); });
+    SC.data().then((all) => { this.lapAll = all; if (location.hash === '#parts') this.setState({ tk: 1 });   /* Home's "every part" cards link to #parts */
+      this.loadLaptop(this.state.lap); });
     window.addEventListener('sc-liked', () => this.setState({ likes: Object.fromEntries(SC.liked().map((x) => [x, true])) }));
     this.glWait = setInterval(() => { if (window.THREE) { clearInterval(this.glWait); this.glInit(); } }, 100);
     const loop = (ts) => {
@@ -442,7 +447,7 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
   }
   componentDidUpdate(pp) { if (pp.laptop !== this.props.laptop && this.props.laptop) this.switchLap(this.props.laptop); }
-  switchLap(id) { if (!id || id === this.state.lap) return; try { history.replaceState(null, '', '#' + id); } catch (e) {} this.setState({ photo: 0, lap: id, sel: null, hover: null, rot: 0, tk: 0, cfg: 0, fin: 0, dd: null, ro: {} }); this.loadLaptop(id); }
+  switchLap(id) { if (!id || id === this.state.lap) return; try { history.replaceState(null, '', SC.link(id)); } catch (e) {} window.dispatchEvent(new CustomEvent('sc-lap', { detail: id })); this.setState({ photo: 0, lap: id, sel: null, hover: null, rot: 0, tk: 0, cfg: 0, fin: 0, dd: null, ro: {} }); this.loadLaptop(id); }
   loadLaptop(id) {
     const all = this.lapAll || []; const L = all.find((x) => x.id === id) || all[0]; if (!L) return;
     const tok = (this.lapTok = (this.lapTok || 0) + 1); this.setState({ loading: true });
@@ -457,7 +462,7 @@ class Component extends DCLogic {
       GLKNOLL.rows = Math.ceil(PARTS.length / 5); GLKNOLL.z0 = -GLKNOLL.rows * GLKNOLL.d / 2; const bw = (d.body && d.body.w) || 300, bd = (d.body && d.body.d) || 220; GLKNOLL.s = Math.min(0.36, 0.84 * GLKNOLL.w / bw, 0.84 * GLKNOLL.d / bd);   // every part keeps a margin inside its cell
       this.lap = L; this.v3.data = d; this.v3.glDirty = true;
       this.glInit(); this.setState({ loading: false, sel: null, hover: null, tick: (this.state.tick + 1) % 1e6 });
-      if (SC.hashTail && SC.hashTail() === 'sources') setTimeout(() => { const el = document.getElementById('sources'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 64);   /* clear the sticky header */ }, 300);   /* homepage teardown cards link here */
+      if (location.hash === '#sources') setTimeout(() => { const el = document.getElementById('sources'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 64);   /* clear the sticky header */ }, 300);   /* homepage teardown cards link here */
     });
   }
   glTeardown() {

@@ -19,3 +19,6 @@ Thumbs.db
 .vscode/
 .idea/
 __pycache__/
+
+# built by tools/build-laptop-pages.py (the publish workflow runs it before upload)
+site/laptop/

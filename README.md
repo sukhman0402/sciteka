@@ -15,8 +15,9 @@ A design and technical exploration (not manufacturing documentation). Drawings a
 https://sukhman0402.github.io/sciteka/ — every push to `main` publishes `site/` through GitHub Actions (`.github/workflows/deploy-pages.yml`).
 
 ## Run it locally
-The site is static (HTML, CSS, JavaScript, JSON); there is nothing to install or build.
+The site is static (HTML, CSS, JavaScript, JSON); nothing to install. One build step makes the per-laptop pages (the publish workflow runs it too):
 ```
+python3 tools/build-laptop-pages.py
 cd site
 python3 -m http.server 8000
 ```
@@ -27,7 +28,7 @@ Then open http://localhost:8000. Add `?loader=1` to any address to replay the lo
 |---|---|
 | `site/index.html` | Home: hero, Built for gaming, Browse by use, By brand, Inside story, Watch them come apart, How it works, Highlights |
 | `site/laptops.html` | All laptops: search, sort, filter, grid and list |
-| `site/laptop.html` | One laptop (`laptop.html#<id>`): exploded drawing, photos, specifications, sources |
+| `site/laptop.html` | Template for one laptop: exploded drawing, photos, specifications, sources. `tools/build-laptop-pages.py` turns it into one page per laptop at `laptop/<id>/` (built on publish, not committed); old `laptop.html#<id>` links forward there |
 | `site/brands.html` | Brands, and one maker's laptops (`brands.html#<brand>`) |
 | `site/liked.html` | Liked laptops (kept in the browser only) |
 | `site/about.html` | What it is, how we work, sources, credits, report an error, privacy |

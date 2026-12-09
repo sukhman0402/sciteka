@@ -19,7 +19,9 @@ window.SC_TOUCH = () => window.matchMedia('(max-width: 600px)').matches;
     photos(id) { const p = window.SC_PHOTOS && window.SC_PHOTOS[id]; return p ? (p.gallery || p.imgs) : []; },
     tile(id, k) { const p = window.SC_PHOTOS && window.SC_PHOTOS[id]; if (!k && p && p.front) return p.front; if (p && p.tile) { const h = (p.hero || [])[k || 0]; if (h !== undefined && p.imgs[h]) return p.imgs[h].src; } return SC.render(id, ['a', 'c', 'd'][k || 0]); },
     official(id) { const p = window.SC_PHOTOS && window.SC_PHOTOS[id]; return !!(p && p.tile); },
-    link(id) { return 'laptop.html#' + id; },
+    link(id) { return 'laptop/' + encodeURIComponent(id) + '/'; },   /* each laptop has its own page, built by tools/build-laptop-pages.py */
+    lap() { const m = document.querySelector('meta[name="sc-laptop"]'); return m ? m.getAttribute('content') : ''; },
+    linkId(href) { const m = /(?:^|\/)laptop\/([^\/?#]+)/.exec(href || '') || /laptop\.html#(?:parts-)?([^\/?]+)/.exec(href || ''); return m ? decodeURIComponent(m[1]) : ''; },   /* laptop id from a link, new or old form */   /* the laptop a built page is for ('' elsewhere) */
     hash() { try { return decodeURIComponent((location.hash || '').slice(1)).split('/')[0]; } catch (e) { return ''; } },   /* '#id/sources' → 'id' */
     hashTail() { try { return decodeURIComponent((location.hash || '').slice(1)).split('/')[1] || ''; } catch (e) { return ''; } },
     hp(k) { const h = SC.hash(); return h.startsWith(k + '-') ? h.slice(k.length + 1).replace(/-/g, ' ') : null; },
@@ -100,7 +102,7 @@ window.SC_TOUCH = () => window.matchMedia('(max-width: 600px)').matches;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const svg = (d) => '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111111" stroke-width="1.5" aria-hidden="true"><path d="' + d + '"/></svg>';
   const I = { menu: svg('M2 5.5h16M2 10h16M2 14.5h16'), close: svg('M4.5 4.5l11 11M15.5 4.5l-11 11'), back: svg('M12.5 4l-6 6 6 6'), go: svg('M8 5l5 5-5 5') };
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = (window.SC && SC.lap()) ? 'laptop.html' : (location.pathname.split('/').pop() || 'index.html');   /* laptop pages live at laptop/<id>/ */
   const cur = (f) => (page === f ? ' aria-current="page"' : '');
   const slug = (b) => encodeURIComponent(b.toLowerCase().replace(/[^a-z0-9]+/g, '-'));   /* same format as the brand page's own links (#asus)*/
   const full = (l) => (l.name.toLowerCase().startsWith(l.brand.toLowerCase()) ? l.name : l.brand + ' ' + l.name);
@@ -218,7 +220,7 @@ window.SC_TOUCH = () => window.matchMedia('(max-width: 600px)').matches;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function decorate(pc) {
     const box = pc.querySelector('.pc-img'), a = pc.querySelector('a.pc-link'); if (!box || !a || box.querySelector('.pc-pics')) return;
-    const href = a.getAttribute('href') || '', id = href.split('#')[1]; if (!id) return;
+    const href = a.getAttribute('href') || '', id = SC.linkId(href); if (!id) return;
     const first = pc.querySelector('.hc-main img'), S = window.SC;
     const srcs = [...new Set([first && first.getAttribute('src'), S.tile(id, 1), S.tile(id, 2), S.draw(id, 'open'), S.draw(id, 'explode')].filter(Boolean))];
     const el = document.createElement('div'); el.className = 'pc-pics m-pager';

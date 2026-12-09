@@ -2,6 +2,13 @@
 
 Newest first. Each round points to the project note that holds the detail.
 
+## v1.1.0 · One address per laptop (9 Dec 2026) · docs/15-after-launch.md
+- feat(laptop-pages): every laptop has its own page at laptop/<id>/ with its own title, description, canonical link and share tags, built from site/laptop.html by tools/build-laptop-pages.py during publish (built pages are not committed).
+- feat(sitemap): lists all 33 laptop pages (37 addresses); built by the same script.
+- fix(links): every link to a laptop uses the new address; Home's "every part" and teardown cards use #parts and #sources; old laptop.html#<id> links forward.
+- fix(404): an unknown laptop address names the laptop it could not find.
+- fix(phone-cards): picture strips read the laptop id from either address form (caught by the iPhone touch test).
+
 ## v1.0.1 · Report form fix (9 Dec 2026) · docs/14-launch-plan.md
 - fix(report-form): error reports were accepted by FormSubmit but never emailed, because the page field ended in #report; it now sends the page address without #hash or ?query. Verified by field-by-field tests (the #report variant is the only one that never arrived).
 

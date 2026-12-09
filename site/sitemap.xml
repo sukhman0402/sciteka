@@ -1,11 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Pages search engines should know about. Laptop and brand views are addressed with #id,
-     which search engines treat as the same page, so laptop.html and brands.html are listed once.
-     Liked (personal) and the 404 page are left out on purpose. -->
+<!-- Built by tools/build-laptop-pages.py: the public pages, then one address per laptop.
+     brands.html#<maker> views share one address, so brands.html is listed once. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sukhman0402.github.io/sciteka/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://sukhman0402.github.io/sciteka/laptops.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://sukhman0402.github.io/sciteka/laptop.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://sukhman0402.github.io/sciteka/brands.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://sukhman0402.github.io/sciteka/about.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptops.html</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/brands.html</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/about.html</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/framework-laptop-13-amd-ai300/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-rog-zephyrus-g14-2026-gu405/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-zenbook-14-oled-um3406ga/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/acer-nitro-v-15-anv15-52/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/apple-macbook-air-13-m5/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/apple-macbook-pro-14-m5/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/dell-xps-14-da14260-2026/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/hp-omnibook-ultra-flip-14-fh0000/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/lenovo-ideapad-slim-5-14iph11/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/lenovo-legion-pro-5-16iax10/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/lenovo-thinkpad-x1-carbon-gen-13/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/microsoft-surface-laptop-13-8-8th-edition/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/samsung-galaxy-book6-pro-14/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/apple-macbook-neo-13-a18-pro/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/apple-macbook-air-15-m5/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/apple-macbook-pro-16-m5-pro/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/hp-15-fd0000/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/hp-victus-15-fa2000/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/lenovo-loq-15ahp11/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/dell-inspiron-15-3530/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-vivobook-16-x1652xa/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-tuf-gaming-a15-fa506ncg/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/acer-aspire-3-a325-42/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/hp-omnibook-5-14-mh0000/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/hp-omnibook-5-flip-14-fp0000/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/lenovo-yoga-slim-7i-ultra-14iph11/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/lenovo-yoga-7a-2-in-1-14agp11/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-vivobook-s14-s3407va/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-zenbook-s14-ux5406sa/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/asus-zenbook-a14-ux3407qa/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/dell-14s-ds14270/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/dell-xps-13-dx13260/</loc></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop/acer-swift-neo-sfn14-56/</loc></url>
 </urlset>

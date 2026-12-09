@@ -20,6 +20,7 @@ The hosting platform publishes `site/` only, so nothing in `docs/` or `tools/` e
 - **Docs are numbered like the notes**: `01-reference-analysis.md`, `13-mobile-round.md`. A new subject takes the next number.
 - **Assets: subject id, then variant**, joined by an underscore: `dell-xps-14-da14260-2026_open.png`, `asus-rog-zephyrus-g14-2026-gu405_03.webp`. The id is the same one used in the data (`data/laptops.json`).
 - **Pages by what they show**: `laptops.html` (the list), `laptop.html` (one laptop), `brands.html`, `about.html`.
+- **Built pages are not committed**: anything a script in `tools/` generates from a source file (e.g. `laptop/<id>/` from `laptop.html`) is listed in `.gitignore` and rebuilt by the publish workflow, so there is one file to edit.
 
 ## 3 · Code
 - **One concern per file**, named after it (`js/loader.js` = the loading screen). When a file starts doing two jobs, split it.
