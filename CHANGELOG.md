@@ -2,6 +2,9 @@
 
 Newest first. Each round points to the project note that holds the detail.
 
+## v1.1.1 · Phone picture strips on laptop pages (9 Dec 2026) · docs/15-after-launch.md
+- fix(phone-cards): the four "More laptops" cards on each laptop page now swipe through their pictures on phones. The strip is part of the page template (the page redraws too often for the script-added strip to survive); pictures load only near the cards, two per card, then one ahead of each swipe; missing files are left out.
+
 ## v1.1.0 · One address per laptop (9 Dec 2026) · docs/15-after-launch.md
 - feat(report-form): error reports now go to sciteka.hello@gmail.com (new FormSubmit alias, activated 9 Dec 2026).
 - feat(report-form): after 10 s of SENDING… a note says the form service is slow and to keep the page open (FormSubmit took ~90 s on 9 Dec).

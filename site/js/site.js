@@ -219,6 +219,7 @@ window.SC_TOUCH = () => window.matchMedia('(max-width: 600px)').matches;
   const phone = () => window.SC_TOUCH && SC_TOUCH();
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function decorate(pc) {
+    if (pc.classList.contains('pc-own')) return;   /* the card's page draws its own strip in its template (laptop page) */
     const box = pc.querySelector('.pc-img'), a = pc.querySelector('a.pc-link'); if (!box || !a || box.querySelector('.pc-pics')) return;
     const href = a.getAttribute('href') || '', id = SC.linkId(href); if (!id) return;
     const first = pc.querySelector('.hc-main img'), S = window.SC;

@@ -294,11 +294,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 </div>
 <div style="margin-top: 66px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
 <sc-for list="{{related}}" as="rl" hint-placeholder-count="4">
-<div class="pc hc">
+<div class="pc hc pc-own">
 <span class="pc-img">
 <span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{rl.img}}" alt="{{rl.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></span>
 <span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{rl.hover}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain">
 </span>
+<sc-if value="{{rl.hasPics}}" hint-placeholder-val="{{ false }}"><span class="pc-pics m-pager"><sc-for list="{{rl.pics}}" as="pi" hint-placeholder-count="3"><a class="pc-pic" href="{{rl.href}}" tabindex="-1" aria-hidden="true"><img src="{{pi.src}}" alt="" draggable="false"></a></sc-for></span></sc-if>
 </span>
 <span class="pc-top mono" style="font-size: 12px; letter-spacing: 0.04em; font-weight: 500">
 <button onClick="{{rl.like}}" class="pc-act" data-on="{{rl.likedAria}}" aria-pressed="{{rl.likedAria}}" aria-label="{{rl.likeLabel}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{rl.heart}}" stroke="{{rl.heartStroke}}" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button></span>
@@ -370,11 +371,12 @@ function logoGeom(T, list, side, yTop, yBez) {
   });
   if (!a.length) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(a, 3)); return g;
 }
+const BLANK_PIC = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';   /* placeholder for a strip picture not loaded yet */
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lap: SC.lap() || props.laptop || 'framework-laptop-13-amd-ai300', loading: true, dd: null, ro: {}, likes: Object.fromEntries(SC.liked().map((x) => [x, true])), footPixels: true, sel: null, hover: null, tp: 1, tk: 0, tick: 0, liked: false, cfg: 0, fin: 0, view: 'drawing', src: 0, rot: 0, rotating: false, photo: 0, scrollable: false, lens: null };
-    this.anim = { p: 1, k: 0 };
+    this.anim = { p: 1, k: 0 }; this.badPic = new Set(); this.state.relNear = false; this.state.picN = {};
     this.fields = {};
     this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement); };
     this.setExplode = (el) => { this.explodeEl = el; };
@@ -428,6 +430,13 @@ class Component extends DCLogic {
     this.onScroll = () => this.readScroll();
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    /* phones: "More laptops" picture strips. Near the cards → check files and show strips; a swipe → load one picture ahead */
+    this.onRelNear = () => { if (this.state.relNear) return; const c = document.querySelector('.pc-own'); if (c && c.getBoundingClientRect().top < window.innerHeight + 600) { this.setState({ relNear: true }); if (this.lap) this.checkPics(this.lap); } };
+    this.onPicsScroll = (e) => { const el = e.target; if (!el.classList || !el.classList.contains('pc-pics') || !el.closest('.pc-own')) return;
+      const a = el.closest('.pc-own').querySelector('a.pc-link'), id = a && SC.linkId(a.getAttribute('href')); if (!id) return;
+      const need = Math.round(el.scrollLeft / (el.clientWidth || 1)) + 2, have = (this.state.picN[id] || 2);
+      if (need > have) this.setState({ picN: Object.assign({}, this.state.picN, { [id]: need }) }); };
+    window.addEventListener('scroll', this.onRelNear, { passive: true }); document.addEventListener('scroll', this.onPicsScroll, { capture: true, passive: true });
     this.onDown = (e) => { if (this.state.dd !== null && !(e.target.closest && e.target.closest('[data-dd]'))) this.setState({ dd: null }); };
     document.addEventListener('pointerdown', this.onDown);
     setTimeout(() => this.checkScroll(), 50);
@@ -447,6 +456,26 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
   }
   componentDidUpdate(pp) { if (pp.laptop !== this.props.laptop && this.props.laptop) this.switchLap(this.props.laptop); }
+  /* "More laptops": four others, same maker first */
+  relOf(L, all) { return all.filter((x) => x.id !== L.id).sort((a, b) => (b.brand === L.brand) - (a.brand === L.brand)).slice(0, 4); }
+  /* Phone picture strip for a "More laptops" card. It is part of the template (not added by script like on other pages)
+     because this page redraws many times a second and a redraw removes anything added from outside. Empty on desktop,
+     and empty until the missing-file check below has run, so a card never shows a strip with broken pictures. */
+  picsSrcs(x) { return [...new Set([SC.tile(x.id, 0), SC.tile(x.id, 1), SC.tile(x.id, 2), SC.draw(x.id, 'open'), SC.draw(x.id, 'explode')].filter(Boolean))]; }
+  /* Loading follows the other pages' rule: nothing until the cards are near the screen, then two pictures per card,
+     then one ahead of each swipe. The rest hold a blank 1-pixel image, so the strip keeps its length and swipes normally. */
+  picsOf(x) {
+    if (!(window.SC_TOUCH && SC_TOUCH()) || !this.lap || this.state.picsFor !== this.lap.id) return [];   /* before load both are empty: never treat that as checked */
+    const shown = (this.state.picN || {})[x.id] || 2;
+    return this.picsSrcs(x).filter((u) => !this.badPic.has(u)).map((u, i) => ({ src: i < shown ? u : BLANK_PIC }));
+  }
+  checkPics(L) {
+    if (!(window.SC_TOUCH && SC_TOUCH()) || !this.state.relNear || this.state.picsFor === L.id) return;
+    this.badPic = this.badPic || new Set();
+    const srcs = [...new Set(this.relOf(L, this.lapAll || []).flatMap((x) => this.picsSrcs(x)))];
+    Promise.all(srcs.map((u) => fetch(u, { method: 'HEAD' }).then((r) => { if (!r.ok) this.badPic.add(u); }).catch(() => this.badPic.add(u))))
+      .then(() => { if (this.lap && this.lap.id === L.id) this.setState({ picsFor: L.id }); });
+  }
   switchLap(id) { if (!id || id === this.state.lap) return; try { history.replaceState(null, '', SC.link(id)); } catch (e) {} window.dispatchEvent(new CustomEvent('sc-lap', { detail: id })); this.setState({ photo: 0, lap: id, sel: null, hover: null, rot: 0, tk: 0, cfg: 0, fin: 0, dd: null, ro: {} }); this.loadLaptop(id); }
   loadLaptop(id) {
     const all = this.lapAll || []; const L = all.find((x) => x.id === id) || all[0]; if (!L) return;
@@ -461,7 +490,7 @@ class Component extends DCLogic {
       GLDATA = data; GLLVL = data.map((js) => d.parts[js[0]].lvl); GLHOLES = L.holes || []; GLCARDS = L.cards || [];
       GLKNOLL.rows = Math.ceil(PARTS.length / 5); GLKNOLL.z0 = -GLKNOLL.rows * GLKNOLL.d / 2; const bw = (d.body && d.body.w) || 300, bd = (d.body && d.body.d) || 220; GLKNOLL.s = Math.min(0.36, 0.84 * GLKNOLL.w / bw, 0.84 * GLKNOLL.d / bd);   // every part keeps a margin inside its cell
       this.lap = L; this.v3.data = d; this.v3.glDirty = true;
-      this.glInit(); this.setState({ loading: false, sel: null, hover: null, tick: (this.state.tick + 1) % 1e6 });
+      this.glInit(); this.setState({ loading: false, sel: null, hover: null, tick: (this.state.tick + 1) % 1e6 }); this.checkPics(L); setTimeout(() => this.onRelNear && this.onRelNear(), 0);
       if (location.hash === '#sources') setTimeout(() => { const el = document.getElementById('sources'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 64);   /* clear the sticky header */ }, 300);   /* homepage teardown cards link here */
     });
   }
@@ -471,7 +500,7 @@ class Component extends DCLogic {
     V.scene.clear(); if (V.thumbScene) V.thumbScene.clear(); if (V.glScene) V.glScene.clear();
     V.ready = false; V.thumbFor = null; V.boardG = null;
   }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('pointerdown', this.onDown); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('scroll', this.onRelNear); document.removeEventListener('scroll', this.onPicsScroll, { capture: true }); document.removeEventListener('pointerdown', this.onDown); }
   /* scroll drives the explode only when the page itself scrolls (play / live site); on the static board it rests exploded */
   checkScroll() {
     const scrollable = document.documentElement.scrollHeight > window.innerHeight + 40 && window.innerHeight < 2000;
@@ -837,10 +866,11 @@ class Component extends DCLogic {
       srcTabs: tabNames.map((name, i) => ({ name, bg: s.src === i ? dark : '#FFFFFF', fg: s.src === i ? '#FFFFFF' : dark, bd: s.src === i ? dark : '#808080', pick: () => this.setState({ src: i }) })),
       sources: srcs,
       srcEmptyDisplay: srcs.length ? 'none' : 'flex', srcEmptyText: ['NO SOURCES FOUND FOR THIS LAPTOP', 'NO MANUFACTURER SOURCES FOUND FOR THIS LAPTOP', 'NO TEARDOWNS FOUND FOR THIS LAPTOP', 'NO SPEC SHEETS FOUND FOR THIS LAPTOP'][s.src],
-      related: all.filter((x) => x.id !== L.id).sort((a, b) => (b.brand === L.brand) - (a.brand === L.brand)).slice(0, 4).map((x, i) => { const on = !!s.likes[x.id], ks = (n) => (x.key.find((r) => r.k === n) || {}); const kv = (n) => { const r = ks(n); return r.o ? r.o[0] : (r.v || '—'); };
+      related: this.relOf(L, all).map((x, i) => { const on = !!s.likes[x.id], ks = (n) => (x.key.find((r) => r.k === n) || {}); const kv = (n) => { const r = ks(n); return r.o ? r.o[0] : (r.v || '—'); };
         return { n: String(i + 1).padStart(2, '0'), name: x.name, sub: x.year + ' · ' + ((x.use || [])[0] || x.brand), brand: x.brand, pick: () => this.switchLap(x.id),
           heart: on ? '#2D6BFF' : 'none', heartStroke: on ? '#2D6BFF' : '#111111', likedAria: on ? 'true' : 'false', likeLabel: on ? 'Remove ' + x.name + ' from liked' : 'Like ' + x.name,
           like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(x.id); }, img: SC.tile(x.id, 0), draw: SC.draw(x.id, 'explode'), hover: SC.hover(SC.draw(x.id, 'explode')), href: SC.link(x.id),
+          pics: this.picsOf(x), hasPics: this.picsOf(x).length > 0,
           specs: [['CPU', kv('Processor')], ['SCREEN', (kv('Display').split(' · ')[0])], ['BATTERY', kv('Battery')], ['WEIGHT', kv('Weight')]].map(([k, v]) => ({ k, v })) }; }),
       jump: (e) => { e.preventDefault(); const t = document.getElementById(e.currentTarget.getAttribute('data-to')); if (t) t.scrollIntoView({ behavior: 'smooth' }); },
       setCanvas: this.setCanvas
