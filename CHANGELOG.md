@@ -10,13 +10,13 @@ Newest first. Each round points to the project note that holds the detail.
 - style(phone-hero): laptops in the phone hero are shown in full colour (were forced to greyscale).
 - feat(favicon): C6d mark (three plates stacked on a blue tile): favicon.svg, favicon.ico with a hand-drawn 16 px frame, apple-touch-icon.png; linked on all six pages.
 - feat(meta): real tab titles and search descriptions on every page; laptop and brand pages write their own from the data (js/meta.js).
+- feat(share): 1200×630 share image and Open Graph / Twitter tags, plus canonical links, on all six pages.
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).
 - Loading screen: centred quote (Mister Jalopy), the key field leaving a stroke under a virtual cursor, grey and blue loading bar at the bottom centre; once per session, at least 2.5 s.
 - Desktop: Built for gaming sub-text; Made by credits trimmed.
 - Fixes: brand links, missing-image handling, unit wrapping, card sub-titles per list, teardown card title.
-- feat(share): 1200×630 share image and Open Graph / Twitter tags, plus canonical links, on all six pages.
 
 ## Round 2 · Desktop flag list (6 Dec 2026) · docs/12-design-review-round.md
 - Inside story background, header states, Laptops chips, Brands maker page, closed drawing, generic logo outlines, photo crops, empty source tabs, copy rewrite, hero sizing, all drawings re-rendered.
