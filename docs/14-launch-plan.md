@@ -1,6 +1,6 @@
 # 14 — Launch plan: GitHub → hosting → live forms
 
-Status (9 Dec 2026): **launched, v1.0.0.** Repo github.com/sukhman0402/sciteka (public); site https://sukhman0402.github.io/sciteka/ via GitHub Pages (source: GitHub Actions). Both forms live (Subscribe → Kit, Report an error → FormSubmit). All 21 launch items done or decided; see "Launch finish" at the end.
+Status (9 Dec 2026): **launched, v1.0.0; v1.0.1 fixes report emails.** Repo github.com/sukhman0402/sciteka (public); site https://sukhman0402.github.io/sciteka/ via GitHub Pages (source: GitHub Actions). Both forms live (Subscribe → Kit, Report an error → FormSubmit). All 21 launch items done or decided; see "Launch finish" at the end.
 Facts about services were checked on official pages on 7 Dec 2026 (sources at the end). Prices and limits change; re-check before signing up.
 
 ## The route (5 stages)
