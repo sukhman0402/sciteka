@@ -16,6 +16,7 @@ Newest first. Each round points to the project note that holds the detail.
 - Loading screen: centred quote (Mister Jalopy), the key field leaving a stroke under a virtual cursor, grey and blue loading bar at the bottom centre; once per session, at least 2.5 s.
 - Desktop: Built for gaming sub-text; Made by credits trimmed.
 - Fixes: brand links, missing-image handling, unit wrapping, card sub-titles per list, teardown card title.
+- feat(share): 1200×630 share image and Open Graph / Twitter tags, plus canonical links, on all six pages.
 
 ## Round 2 · Desktop flag list (6 Dec 2026) · docs/12-design-review-round.md
 - Inside story background, header states, Laptops chips, Brands maker page, closed drawing, generic logo outlines, photo crops, empty source tabs, copy rewrite, hero sizing, all drawings re-rendered.
