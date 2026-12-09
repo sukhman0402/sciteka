@@ -17,6 +17,7 @@ Newest first. Each round points to the project note that holds the detail.
 - docs(credits): About › Made by credits product photos to their makers and gives a takedown route; Contact names sciteka.hello@gmail.com.
 - perf(phone): hover-only drawings and the hidden list view no longer download on phones (SC.hover); phone Laptops page 9.3 → 3.5 MB on first load.
 - fix(quality): home page h1; sitemap.xml (5 pages) and noindex on Liked; footer link under EXPLORE renamed HOME; About source rows no longer fake links (iFixit and Framework CAD link out).
+- chore(decisions): MacBook Pro 14 (M5) page notes that Apple replaced it with the M6 model (status_note); desktop loader stroke kept ~77 px clear of the progress bar; LICENSE.md (all rights reserved; third-party material listed).
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).

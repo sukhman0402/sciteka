@@ -164,6 +164,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 <div style="flex: 1 1 0; min-width: 0; padding: 16px; display: flex; flex-direction: column">
 <h1 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.025em">{{lapName}}</h1>
 <p style="margin: 16px 0 0; font-size: 18px; line-height: 24px">{{lapSub}}</p>
+<p role="note" style="display: {{statusShow}}; margin: 16px 0 0; padding: 10px 12px; background: #F5F5F5; border-left: 3px solid #2D6BFF; font-size: 14px; line-height: 20px">{{statusNote}}</p>
 <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: baseline">
 <span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.015em">Key specs</span>
 <a href="#specs" onClick="{{jump}}" data-to="specs" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">ALL {{specGroupCount}} GROUPS ↓</a>
@@ -781,7 +782,7 @@ class Component extends DCLogic {
       toggleFootPixels: () => this.setState({ footPixels: this.state.footPixels === false }),
       likedCount: Object.values(s.likes).filter(Boolean).length, heartFill: s.likes[L.id] ? '#2D6BFF' : 'none', heartStroke: s.likes[L.id] ? '#2D6BFF' : '#111111', likeLabel: s.likes[L.id] ? 'LIKED' : 'LIKE', likedAria: s.likes[L.id] ? 'true' : 'false',
       toggleLike: () => SC.toggleLike(L.id),
-      lapId: s.lap, lapName: L.name, lapSub: L.brand + ' · ' + L.year + ' · ' + (CFG[cfg] || CFG[0] || ''), offUrl: L.url || '#', loadOp: s.loading ? 1 : 0,
+      lapId: s.lap, lapName: L.name, lapSub: L.brand + ' · ' + L.year + ' · ' + (CFG[cfg] || CFG[0] || ''), statusNote: L.status_note || '', statusShow: L.status_note ? 'block' : 'none', offUrl: L.url || '#', loadOp: s.loading ? 1 : 0,
       lapOpts: all.map((x) => ({ id: x.id, name: x.name })),
       glAria: 'Exploded ' + L.name + ', drawn as a mechanical drawing. Drag sideways to rotate; move the cursor up or down to tilt the view.',
       glanceAria: L.name + ' with the lid open, mechanical line drawing', drawBasis: (L.drawing_basis || '').toUpperCase(),

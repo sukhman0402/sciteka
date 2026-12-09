@@ -47,11 +47,12 @@
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ramp = (v) => { const nS = ST.length - 1, tt = clamp((v - 0.15) / 0.85) * nS, j = Math.min(nS - 1, Math.floor(tt)), q = tt - j, a = ST[j], b = ST[j + 1]; const col = a.map((z, k) => Math.round(z + (b[k] - z) * q)); return { css: 'rgb(' + col.join(',') + ')', lum: 0.2126 * col[0] + 0.7152 * col[1] + 0.0722 * col[2] }; };
 
-  /* path: designed at 1440 × 900 (desktop) and 390 × 797 (phone), scaled to this screen */
+  /* path: designed at 1440 × 900 (desktop) and 390 × 797 (phone), scaled to this screen.
+     Desktop low points raised 9 Dec 2026 so the heated keys keep ~80 px clear of the progress bar. */
   const BASE = phone ? [390, 797] : [1440, 900], sx = W / BASE[0], sy = H / BASE[1];
   const WP = (phone
     ? [[64, 650], [190, 700], [318, 628], [384, 500], [389, 375], [366, 262], [338, 150]]
-    : [[300, 712], [520, 778], [790, 752], [1030, 668], [1150, 520], [1172, 372], [1222, 222]]).map((p) => [p[0] * sx, p[1] * sy]);
+    : [[300, 690], [520, 732], [790, 708], [1030, 640], [1150, 512], [1172, 372], [1222, 222]]).map((p) => [p[0] * sx, p[1] * sy]);
   const DUR = 2400, PAUSE = 900;
   const crc = (P0, P1, P2, P3, t) => {   /* centripetal Catmull-Rom: smooth, no cusps */
     const tj = (a, b) => Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]), 0.5) || 1e-4;
