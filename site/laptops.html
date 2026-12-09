@@ -128,7 +128,7 @@ input[type=range]{accent-color:#111111}
 <div class="pc hc">
 <span class="pc-img">
 <span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{t.img}}" alt="{{t.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></span>
-<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{t.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain"></span>
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{t.hover}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain"></span>
 <span class="pc-top" style="position: absolute; left: 16px; right: 12px; top: 12px; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
 <span style="display: flex; gap: 4px; align-items: center"><span style="display: {{t.newDisplay}}; background: #FFFFFF; font-size: 11px; padding: 3px 5px; margin-left: 6px">NEW</span></span>
 <button onClick="{{t.like}}" class="pc-act" data-on="{{t.likedAria}}" aria-label="Like" aria-pressed="{{t.likedAria}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{t.heart}}" stroke="{{t.heartStroke}}" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button>
@@ -325,7 +325,8 @@ class Component extends DCLogic {
     const liked = s.liked;
     const rowPics = (l) => [...new Set([l.img, l.img2, SC.tile(l.id, 2), l.open, l.draw].filter(Boolean))];
     const phoneRow = (l) => { const r = RAW[l.id] || {}, dsp = SC.spec(r, 'display'), hz = (dsp.match(/(\d+)\s*Hz/) || ['', ''])[1];
-      return { imgs: rowPics(l).filter((src) => !BADIMG.has(src)).map((src) => ({ src })),
+      /* the phone list view is hidden unless chosen: give it no pictures until then, so it downloads nothing */
+      return { imgs: s.view === 'list' ? rowPics(l).filter((src) => !BADIMG.has(src)).map((src) => ({ src })) : [],
         gpu: SC.short(SC.spec(r, 'graphics').replace(/NVIDIA GeForce /, ''), 18) || '—', disp: (SC.short(dsp.split('·')[0], 10) || l.inch) + (hz ? ' · ' + hz + ' Hz' : '') }; };
     const tiles = list.map((l) => ({ ...l, ...phoneRow(l), newDisplay: l.isNew ? 'inline-block' : 'none', tierDisplay: l.cad ? 'inline-block' : 'none', heart: liked.includes(l.id) ? '#2D6BFF' : 'none', heartStroke: liked.includes(l.id) ? '#2D6BFF' : '#111111', likedAria: liked.includes(l.id) ? 'true' : 'false', like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(l.id); } }));
     const fmtVal = (k, v) => { const g = GROUPS.find((x) => x.key === k); return g && g.fmt ? g.fmt(v) : String(v); };

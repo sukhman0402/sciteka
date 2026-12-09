@@ -15,6 +15,7 @@ Newest first. Each round points to the project note that holds the detail.
 - feat(report): the About page error form now emails reports through FormSubmit (no account; alias hides the address), with an optional reply email, spam trap, sending and failure states; laptop pages pre-fill the laptop name.
 - feat(privacy): About › 06 Privacy explains what leaves the browser (fonts, Kit on subscribe, FormSubmit on report, GitHub logs) and what stays; every footer's Privacy policy link points there.
 - docs(credits): About › Made by credits product photos to their makers and gives a takedown route; Contact names sciteka.hello@gmail.com.
+- perf(phone): hover-only drawings and the hidden list view no longer download on phones (SC.hover); phone Laptops page 9.3 → 3.5 MB on first load.
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).

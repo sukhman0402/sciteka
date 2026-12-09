@@ -176,7 +176,7 @@ a.srow:hover{color:#111111}.srow .rs{color:#111111}
 <a href="{{u.href}}" class="hc uc" style="background: #EBEBEB; text-decoration: none; display: flex; flex-direction: column; aspect-ratio: 411 / 554; box-sizing: border-box">
 <span style="position: relative; display: block; aspect-ratio: 411 / 450; flex: 0 0 auto">
 <span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{u.img}}" alt="" loading="lazy" style="width: 88%; height: 88%; object-fit: contain"></span>
-<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{u.draw}}" alt="" loading="lazy" style="width: 66%; height: 80%; object-fit: contain"></span>
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{u.hover}}" alt="" loading="lazy" style="width: 66%; height: 80%; object-fit: contain"></span>
 <span style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500"><span style="margin-left: auto">{{u.count}}<span class="t-lap"> LAPTOPS</span></span></span>
 </span>
 <span style="padding: 0 16px 16px; display: flex; flex-direction: column; justify-content: flex-end; flex: 1 1 auto">
@@ -200,7 +200,7 @@ a.srow:hover{color:#111111}.srow .rs{color:#111111}
 <div class="pc hc">
 <div class="pc-img">
 <div class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{p.img}}" alt="{{p.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></div>
-<div class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{p.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain"></div>
+<div class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{p.hover}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain"></div>
 <div class="pc-top" style="position: absolute; left: 16px; right: 12px; top: 12px; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: center">
 <span style="background: #FFFFFF; font-size: 11px; padding: 3px 5px; visibility: {{p.newVis}}">NEW</span>
 <button onClick="{{p.like}}" aria-label="Like" aria-pressed="{{p.liked}}" class="pc-act" data-on="{{p.liked}}" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="14" viewBox="0 0 16 15" fill="{{p.heart}}" stroke="#111111" stroke-width="1.4" aria-hidden="true"><path d="M8 13.5S1.5 9.6 1.5 5.2A3.2 3.2 0 0 1 8 3.6a3.2 3.2 0 0 1 6.5 1.6C14.5 9.6 8 13.5 8 13.5z"></path></svg></button>
@@ -553,7 +553,7 @@ class Component extends DCLogic {
     const brandAll = { brandAllN: bAll.length, brandAllName: bName.toUpperCase(), brandAllShow: bAll.length > 4 ? 'yes' : 'no', brandAllHref: 'brands.html#' + encodeURIComponent(bName.toLowerCase().replace(/[^a-z0-9]+/g, '-')) };
     const products = laps.filter((l) => l.brand === brandNames[s.brand]).slice(0, 4).map((l) => ({ ...l, msub: l.year + ((l.uses || [])[0] ? ' · ' + l.uses[0] : ''), newVis: l.isNew ? 'visible' : 'hidden', liked: liked.includes(l.id) ? 'true' : 'false', heart: liked.includes(l.id) ? '#2D6BFF' : 'none', like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(l.id); } }));
     const USES = [['Student', 'Light · all-day battery'], ['Creator', 'Colour-accurate screen · GPU'], ['Gaming', 'High refresh · strong cooling'], ['Business', 'Thin · secure · long warranty']];
-    const uses = USES.map(([name, crit], i) => { const m = laps.filter((l) => l.uses.includes(name)); const pick = m.slice().sort((a, b) => b.year - a.year)[0] || {}; return { n: String(i + 1).padStart(2, '0'), name, crit, count: m.length, href: 'laptops.html#use-' + name, img: pick.img || '', draw: pick.draw || '' }; });
+    const uses = USES.map(([name, crit], i) => { const m = laps.filter((l) => l.uses.includes(name)); const pick = m.slice().sort((a, b) => b.year - a.year)[0] || {}; return { n: String(i + 1).padStart(2, '0'), name, crit, count: m.length, href: 'laptops.html#use-' + name, img: pick.img || '', draw: pick.draw || '', hover: SC.hover(pick.draw || '') }; });
     const statOf = (id, label) => { const r = (raw(id).stats || []).find((x) => x[1] === label); return r ? r[0] : '—'; };
     const ins = laps.slice().sort((a, b) => (parseFloat(statOf(b.id, 'PARTS DRAWN')) || 0) - (parseFloat(statOf(a.id, 'PARTS DRAWN')) || 0));
     const inside = [ins.find((l) => l.cad) || ins[0], ins.find((l) => !l.cad)].filter(Boolean).map((l) => ({ name: l.name, href: 'laptop.html#parts-' + l.id, img: l.img, draw: l.draw, parts: statOf(l.id, 'PARTS DRAWN'), screws: statOf(l.id, 'BOTTOM SCREWS'), tag: l.cad ? 'FROM CAD' : 'SERVICE MANUAL' }));

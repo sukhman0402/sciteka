@@ -291,7 +291,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 <div class="pc hc">
 <span class="pc-img">
 <span class="hc-main" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="{{rl.img}}" alt="{{rl.name}}, studio render" loading="lazy" style="width: 92%; height: 92%; object-fit: contain"></span>
-<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{rl.draw}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain">
+<span class="hc-alt" style="display: flex; align-items: center; justify-content: center"><img src="{{rl.hover}}" alt="" loading="lazy" style="width: 70%; height: 86%; object-fit: contain">
 </span>
 </span>
 <span class="pc-top mono" style="font-size: 12px; letter-spacing: 0.04em; font-weight: 500">
@@ -834,7 +834,7 @@ class Component extends DCLogic {
       related: all.filter((x) => x.id !== L.id).sort((a, b) => (b.brand === L.brand) - (a.brand === L.brand)).slice(0, 4).map((x, i) => { const on = !!s.likes[x.id], ks = (n) => (x.key.find((r) => r.k === n) || {}); const kv = (n) => { const r = ks(n); return r.o ? r.o[0] : (r.v || '—'); };
         return { n: String(i + 1).padStart(2, '0'), name: x.name, sub: x.year + ' · ' + ((x.use || [])[0] || x.brand), brand: x.brand, pick: () => this.switchLap(x.id),
           heart: on ? '#2D6BFF' : 'none', heartStroke: on ? '#2D6BFF' : '#111111', likedAria: on ? 'true' : 'false', likeLabel: on ? 'Remove ' + x.name + ' from liked' : 'Like ' + x.name,
-          like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(x.id); }, img: SC.tile(x.id, 0), draw: SC.draw(x.id, 'explode'), href: SC.link(x.id),
+          like: (e) => { e.preventDefault(); e.stopPropagation(); SC.toggleLike(x.id); }, img: SC.tile(x.id, 0), draw: SC.draw(x.id, 'explode'), hover: SC.hover(SC.draw(x.id, 'explode')), href: SC.link(x.id),
           specs: [['CPU', kv('Processor')], ['SCREEN', (kv('Display').split(' · ')[0])], ['BATTERY', kv('Battery')], ['WEIGHT', kv('Weight')]].map(([k, v]) => ({ k, v })) }; }),
       jump: (e) => { e.preventDefault(); const t = document.getElementById(e.currentTarget.getAttribute('data-to')); if (t) t.scrollIntoView({ behavior: 'smooth' }); },
       setCanvas: this.setCanvas

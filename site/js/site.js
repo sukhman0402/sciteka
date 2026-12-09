@@ -12,6 +12,9 @@ window.SC_TOUCH = () => window.matchMedia('(max-width: 600px)').matches;
     toggleLike(id) { const L = SC.liked(); const n = L.includes(id) ? L.filter((x) => x !== id) : L.concat([id]); store.set('sciteka-liked', n); window.dispatchEvent(new Event('sc-liked')); return n.includes(id); },
     setLiked(arr) { store.set('sciteka-liked', arr); window.dispatchEvent(new Event('sc-liked')); },
     render(id, v) { return 'img/render/' + id + '_' + (v || 'a') + '.webp'; },
+    /* hover-only pictures (the drawing that fades in over a card on mouse-over): phones never show them,
+       so they get a 1-pixel blank instead and download nothing */
+    hover(src) { return (window.SC_TOUCH && SC_TOUCH()) ? 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' : src; },
     draw(id, v) { return 'img/draw/' + id + '_' + (v || 'explode') + '.webp'; },
     photos(id) { const p = window.SC_PHOTOS && window.SC_PHOTOS[id]; return p ? (p.gallery || p.imgs) : []; },
     tile(id, k) { const p = window.SC_PHOTOS && window.SC_PHOTOS[id]; if (!k && p && p.front) return p.front; if (p && p.tile) { const h = (p.hero || [])[k || 0]; if (h !== undefined && p.imgs[h]) return p.imgs[h].src; } return SC.render(id, ['a', 'c', 'd'][k || 0]); },
@@ -26,7 +29,7 @@ window.SC_TOUCH = () => window.matchMedia('(max-width: 600px)').matches;
       return { id: l.id, n: String(l.idx + 1).padStart(2, '0'), name: l.name, model: l.model, brand: l.brand, year: l.year, use: (l.use || []).join(' · '), uses: l.use || [],
         size: Math.floor(inch), inch: inch ? inch + '"' : '—', kg, kgLabel: kg ? kg + ' kg' : '—', wh: b ? b.replace(/\s*Wh/, '') + ' Wh' : '—', whN: wh,
         cpu: SC.short(SC.spec(l, 'processor'), 26) || '—', isNew: l.year >= 2026, cad: l.tier === 'A', repl: (l.replace || []).map((r) => typeof r === 'string' ? r : r.t),
-        href: SC.link(l.id), img: SC.tile(l.id, 0), img2: SC.tile(l.id, 1), official: SC.official(l.id), draw: SC.draw(l.id, 'explode'), open: SC.draw(l.id, 'open'),
+        href: SC.link(l.id), img: SC.tile(l.id, 0), img2: SC.tile(l.id, 1), official: SC.official(l.id), draw: SC.draw(l.id, 'explode'), hover: SC.hover(SC.draw(l.id, 'explode')), open: SC.draw(l.id, 'open'),
         swatches: (l.finishes || []).filter((f) => f.c && f.name !== 'Not published').map((f) => ({ c: f.c, name: f.name })) };
     },
     qs(k) { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } },
