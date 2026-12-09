@@ -2,6 +2,9 @@
 
 Newest first. Each round points to the project note that holds the detail.
 
+## v1.0.1 · Report form fix (9 Dec 2026) · docs/14-launch-plan.md
+- fix(report-form): error reports were accepted by FormSubmit but never emailed, because the page field ended in #report; it now sends the page address without #hash or ?query. Verified by field-by-field tests (the #report variant is the only one that never arrived).
+
 ## v1.0.0 · Launch (9 Dec 2026) · docs/14-launch-plan.md
 - Live at https://sukhman0402.github.io/sciteka/ (GitHub Pages via Actions); repository public.
 - perf(images): 66 drawings PNG → lossless WebP, pixel-identical (26.7 → 9.4 MB).

@@ -194,7 +194,7 @@ class Component extends DCLogic {
     fd.append('_subject', 'Sciteka error report: ' + String(fd.get('laptop') || '').slice(0, 80));
     fd.append('_template', 'table');
     fd.append('_captcha', 'false');
-    fd.append('page', location.href);
+    fd.append('page', location.origin + location.pathname);   /* no #hash or ?query: FormSubmit silently drops posts whose page value ends in #report */
     this.setState({ sending: true, err: '' });
     try {
       const r = await fetch(REPORT_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
