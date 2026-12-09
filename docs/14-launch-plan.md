@@ -147,6 +147,7 @@ The user approved everything up front and asked for each step to be done and rep
 - Lesson for any form service: a "success" reply only means the service accepted the post. The test that counts is the message arriving in the inbox.
 
 ## Next round (when work resumes)
+Items 2 and 4 were done on 9 Dec 2026; see 15-after-launch.md, which carries the current list.
 1. MacBook Pro 14: update the entry to the M6 model (chip, memory, wireless, battery life; body unchanged).
 2. Optional: move error reports to sciteka.hello@gmail.com (one new FormSubmit activation from that inbox, then swap the alias in `about.html`).
 3. Optional: custom domain (e.g. sciteka.in) and a sending domain in Kit, which removes the free-address deliverability warning.
