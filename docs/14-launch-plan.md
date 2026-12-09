@@ -143,6 +143,8 @@ The user approved everything up front and asked for each step to be done and rep
 
 **Housekeeping (items 18–21)**
 - Notes 01–13 copied into `docs/` (student-project tag removed). README updated. Legacy build scripts removed (still in git history). Release tagged `v1.0.0`.
+- Live form check found a silent failure, fixed as **v1.0.1** (commit 4ff1462). FormSubmit answered "success" to the button's report, but no email ever arrived. Field-by-field tests: each field alone arrived; the full set arrived when `page` was the bare address; the same set with `page` ending in `#report` never arrived. The form now sends `location.origin + location.pathname`. Retest through the real button on the live site: email received in Gmail.
+- Lesson for any form service: a "success" reply only means the service accepted the post. The test that counts is the message arriving in the inbox.
 
 ## Next round (when work resumes)
 1. MacBook Pro 14: update the entry to the M6 model (chip, memory, wireless, battery life; body unchanged).
