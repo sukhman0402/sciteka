@@ -2,7 +2,8 @@
 
 Newest first. Each round points to the project note that holds the detail.
 
-## Unreleased · Launch prep · docs/14-launch-plan.md
+## v1.0.0 · Launch (9 Dec 2026) · docs/14-launch-plan.md
+- Live at https://sukhman0402.github.io/sciteka/ (GitHub Pages via Actions); repository public.
 - perf(images): 66 drawings PNG → lossless WebP, pixel-identical (26.7 → 9.4 MB).
 - perf(phone-cards): card picture strips load the first two images, the rest one step ahead of the swipe.
 - fix(tools/checks): BASE variable typo in hover-test and section-gaps.
@@ -18,6 +19,7 @@ Newest first. Each round points to the project note that holds the detail.
 - perf(phone): hover-only drawings and the hidden list view no longer download on phones (SC.hover); phone Laptops page 9.3 → 3.5 MB on first load.
 - fix(quality): home page h1; sitemap.xml (5 pages) and noindex on Liked; footer link under EXPLORE renamed HOME; About source rows no longer fake links (iFixit and Framework CAD link out).
 - chore(decisions): MacBook Pro 14 (M5) page notes that Apple replaced it with the M6 model (status_note); desktop loader stroke kept ~77 px clear of the progress bar; LICENSE.md (all rights reserved; third-party material listed).
+- docs: notes 01–13 copied into docs/; README updated; legacy build scripts removed (kept in history); LICENSE.md added.
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).

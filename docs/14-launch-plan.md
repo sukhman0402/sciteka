@@ -1,6 +1,6 @@
 # 14 — Launch plan: GitHub → hosting → live forms
 
-Status (7 Dec 2026, evening): repo live at github.com/sukhman0402/sciteka (public); site live at https://sukhman0402.github.io/sciteka/ via GitHub Pages (source: GitHub Actions); all 220 photos added; Kit account created. Next: Kit form, then wiring the two forms.
+Status (9 Dec 2026): **launched, v1.0.0.** Repo github.com/sukhman0402/sciteka (public); site https://sukhman0402.github.io/sciteka/ via GitHub Pages (source: GitHub Actions). Both forms live (Subscribe → Kit, Report an error → FormSubmit). All 21 launch items done or decided; see "Launch finish" at the end.
 Facts about services were checked on official pages on 7 Dec 2026 (sources at the end). Prices and limits change; re-check before signing up.
 
 ## The route (5 stages)
@@ -11,7 +11,7 @@ Facts about services were checked on official pages on 7 Dec 2026 (sources at th
 4. **Live forms** — make "Subscribe" and "Report an error" actually send. *You create two free accounts; I wire the code.*
 5. **Launch checks** — real-phone test, link previews, analytics, optional custom domain.
 
-Current stage: **1 (Polish)**, with stage 2 ready to go.
+Current stage: **done** (all five stages). What changed from this plan is recorded in "Launch finish" below.
 
 ---
 
@@ -97,7 +97,7 @@ Rule for both: the email address goes only to the chosen service; nothing is sto
 
 ## Decisions (7 Dec 2026)
 
-1. Repo: **public**, name `sciteka`; description written (no M.Des. mention anywhere in the repo).
+1. Repo: **public**, name `sciteka`; detailed description written; no student-project tag anywhere in the repo.
 2. Newsletter: **Kit**.
 3. Legacy build scripts: **retired**; `site/` is the source of truth.
 4. Host: **GitHub Pages** (confirmed). Original note: user asked whether GitHub Pages works. Answer: yes for this site — static files, 38 MB (limit 1 GB), non-commercial, 100 GB/month soft bandwidth, and both forms run through outside services so no host features are needed. One wrinkle: branch publishing only serves the repo root or `/docs`, and our `site/` folder isn't either, so publishing uses a small GitHub Actions workflow that uploads `site/` (to verify when writing it). Cloudflare Pages stays the fallback if traffic or server-side features ever need it; moving takes minutes because the repo is the source. Awaiting confirmation.
@@ -109,3 +109,45 @@ Rule for both: the email address goes only to the chosen service; nothing is sto
 - GitHub Pages limits: docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - Web3Forms: web3forms.com/pricing; Formspree: help.formspree.io (account limits)
 - Buttondown: buttondown.com/pricing, buttondown.com/llms.txt; Kit: help.kit.com (Kit Free / Newsletter plan)
+
+## Launch finish (8–9 Dec 2026)
+The user approved everything up front and asked for each step to be done and reported without waiting. Every change was tested locally (desktop 1440 px and phone 390 px, headless Chrome) and pushed; each push deployed through GitHub Actions.
+
+**Forms and email**
+- Subscribe: footer form posts to Kit form 10296648 (double opt-in, redirect to `?subscribed=1`). Field shows SENDING… while it works; on failure the email is given back. Back from the confirm link, a "You're subscribed" strip appears after the loader, hides after 6 s, and the flag is removed from the address. Tested end to end on the user's phone: worked.
+- Kit settings: sender **Sciteka <sciteka.hello@gmail.com>** (new address, default for broadcasts and set on the form's confirmation email); time zone India (GMT+5:30); mailing address Reliance Cross Rd., Gandhinagar, Gujarat 382007, India. Kit's subscriber-facing favicon is paid, so no Kit picture was set; the Sciteka picture went on the Google account of sciteka.hello@gmail.com instead.
+- Report an error: posts to **FormSubmit** (no account) through its private alias, so the inbox address is not in the code. Reports go to sukhmanpreet0402@gmail.com (the inbox reachable from this workspace). Web3Forms was dropped: it now needs an account sign-in on a site the browser extension could not act on. Optional reply email, honeypot, sending and failure states; laptop pages pre-fill the laptop name (`about.html?laptop=…#report`).
+
+**Polish (items 1–4)**
+- Favicon: mark C6d (three plates stacked on a blue tile, top plate in front). favicon.svg, favicon.ico with a hand-drawn 16 px frame, apple-touch-icon.png (180 px).
+- Titles and descriptions on all six pages; `js/meta.js` gives each laptop and brand view its own title and description from the data.
+- Share preview: og-image.png (1200 × 630: mark, headline, Framework Laptop 13 exploded drawing) plus Open Graph, Twitter card and canonical tags on every page.
+- 404.html in the site's style (absolute `/sciteka/` paths, noindex); unknown laptop ids open it with the id named.
+
+**Legal (items 5–7)**
+- About › 06 Privacy: what leaves the browser (Google Fonts, Kit only on subscribe, FormSubmit only on a report, GitHub logs) and what stays (liked laptops, recent searches, loader flag). Footer "Privacy policy" links there.
+- About › Made by: product photos credited to their makers with a takedown route; Contact names sciteka.hello@gmail.com.
+- LICENSE.md: all rights reserved; third-party material listed (makers' photos, iFixit CC BY-NC-SA 3.0, Framework CAD CC BY 4.0, fonts, three.js).
+
+**Quality (items 8–13)**
+- Phone weight: hover-only drawings and the hidden list view no longer download on phones (`SC.hover`). Phone Laptops page 9.3 → 3.5 MB on first load (browser transfer sizes; the earlier 13–14.6 MB figures counted cached repeats).
+- Home h1 (visually hidden); sitemap.xml (5 public pages); Liked is noindex. No robots.txt: crawlers only read it at the domain root, not under /sciteka/.
+- Footer: the link under EXPLORE that was also called EXPLORE is now HOME. About › Sources rows are plain rows; only iFixit and Framework CAD link out.
+- All 33 maker links checked: 31 unique pages work (Dell Store pages checked in Chrome behind a bot check). IdeaPad Slim 5i links to Lenovo's IdeaPad family page (no model page on Lenovo India).
+
+**Decisions (items 14–17)**
+- MacBook Pro 14 (M5): Apple replaced it with the 14-inch MacBook Pro with M6 on 27 Oct 2026 (same body; on sale in India from 6 Nov). The page says so (new `status_note` field); the data stays M5 until the next data round.
+- Loader: desktop low path points raised; the stroke keeps about 77 px above the progress bar.
+- Licence: all rights reserved (above).
+- Visitor stats: not added (would break the privacy note's "no analytics"). Custom domain: not bought (costs money; user's call).
+
+**Housekeeping (items 18–21)**
+- Notes 01–13 copied into `docs/` (student-project tag removed). README updated. Legacy build scripts removed (still in git history). Release tagged `v1.0.0`.
+
+## Next round (when work resumes)
+1. MacBook Pro 14: update the entry to the M6 model (chip, memory, wireless, battery life; body unchanged).
+2. Optional: move error reports to sciteka.hello@gmail.com (one new FormSubmit activation from that inbox, then swap the alias in `about.html`).
+3. Optional: custom domain (e.g. sciteka.in) and a sending domain in Kit, which removes the free-address deliverability warning.
+4. Laptop pages are addressed with `#id`, so search engines see one laptop page. Real per-laptop URLs would let each laptop appear in search.
+5. Backlog from notes 11–13: key layouts for the earlier 23 laptops, second fan on dual-fan models, Galaxy Book6 Pro removal order and front image, batch 3 (blocked by nothing now that the site is on GitHub; the 512-file cap applied only to the artifact).
+
