@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Sciteka</title>
+<meta name="description" content="There is nothing at this address on Sciteka.">
+<meta name="robots" content="noindex">
+<!-- GitHub Pages serves this file for any missing address under /sciteka/, at any depth,
+     so every link and file here uses an absolute /sciteka/ path. -->
+<link rel="icon" href="/sciteka/favicon.ico" sizes="any"><link rel="icon" href="/sciteka/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/sciteka/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #FFFFFF; color: #111111; font-family: 'Inter Tight', system-ui, sans-serif; }
+  a { color: inherit; }
+  .mono { font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+  header { height: 52px; border-bottom: 1px solid #D4D4D4; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 22px; letter-spacing: -0.04em; }
+  .logo img { width: 24px; height: 24px; }
+  nav { display: flex; gap: 4px; font-size: 12px; }
+  nav a { text-decoration: none; padding: 0 10px; height: 44px; display: flex; align-items: center; color: #5C5C5C; }
+  nav a:hover { color: #111111; }
+  main { min-height: calc(100vh - 53px - 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 64px 16px; max-width: 1200px; margin: 0 auto; }
+  .code { font-size: 12px; color: #5C5C5C; }
+  h1 { font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.035em; margin: 16px 0 20px; }
+  p { font-size: 18px; line-height: 1.5; color: #333333; margin: 0; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; height: 48px; padding: 0 14px; text-decoration: none; font-size: 12px; min-width: 200px; }
+  .btn.primary { background: #111111; color: #FFFFFF; }
+  .btn.ghost { border: 1px solid #111111; }
+  .art { display: flex; justify-content: center; }
+  .art svg { width: min(100%, 420px); height: auto; }
+  footer { height: 56px; border-top: 1px solid #D4D4D4; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 11px; color: #737373; }
+  @media (max-width: 600px) {
+    nav { display: none; }
+    main { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 16px 48px; }
+    .art { order: -1; }
+    .art svg { width: 220px; }
+    h1 { font-size: 44px; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/sciteka/"><img src="/sciteka/favicon.svg" alt="">sciteka</a>
+  <nav class="mono"><a href="/sciteka/laptops.html">Laptops</a><a href="/sciteka/brands.html">Brands</a><a href="/sciteka/about.html">About</a></nav>
+</header>
+<main>
+  <div>
+    <span class="code mono" id="code">Error 404 · page not found</span>
+    <h1 id="title">This page came apart.</h1>
+    <p id="msg">There is nothing at this address. The link may have a typo, or the page may have moved.</p>
+    <div class="actions">
+      <a class="btn primary mono" href="/sciteka/laptops.html">See all laptops <span aria-hidden="true">→</span></a>
+      <a class="btn ghost mono" href="/sciteka/">Back to home <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <!-- the Sciteka mark, its three plates pulled far apart along the assembly axis -->
+    <svg viewBox="0 0 240 300" fill="none">
+      <line x1="120" y1="10" x2="120" y2="290" stroke="#C4C4C4" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <polygon points="120,214 210,246 120,278 30,246" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="120,118 210,150 120,182 30,150" fill="#A0BCFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="120,22 210,54 120,86 30,54" fill="#2D6BFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+      <text x="216" y="58" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5C5C5C">01</text>
+      <text x="216" y="154" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5C5C5C">02</text>
+      <text x="216" y="250" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5C5C5C">03</text>
+    </svg>
+  </div>
+</main>
+<footer class="mono"><span>© 2026, Sciteka</span><a href="/sciteka/about.html#report">Report a broken link</a></footer>
+<script>
+  /* laptop.html sends unknown laptop ids here as ?laptop=<id> */
+  (function () {
+    var m = /[?&]laptop=([^&]*)/.exec(location.search);
+    if (!m) return;
+    var id = decodeURIComponent(m[1]).replace(/[<>]/g, '');
+    document.getElementById('code').textContent = 'Error 404 · laptop not found';
+    document.getElementById('title').textContent = 'No laptop by that name.';
+    document.getElementById('msg').textContent = 'Sciteka has no laptop called “' + id + '”. It may not be drawn yet, or the link has a typo.';
+    document.title = 'Laptop not found · Sciteka';
+  })();
+</script>
+</body>
+</html>

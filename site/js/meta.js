@@ -14,8 +14,10 @@
   const update = (all, first) => {
     if (page === 'laptop.html') {
       const id = SC.hash().replace(/^parts-/, '');
-      /* unknown id: on first load the page shows the default laptop; on a later # change it keeps the
-         laptop already on screen, so the title is left as it is */
+      /* an id we don't have, on first load: go to the not-found page (replace, so Back skips the bad address).
+         With no id at all the page shows the default laptop; on a later # change to a bad id the page keeps
+         the laptop already on screen, so the title is left as it is. */
+      if (first && id && !all.some((x) => x.id === id)) { location.replace('404.html?laptop=' + encodeURIComponent(id)); return; }
       const l = all.find((x) => x.id === id) || (first ? all.find((x) => x.id === DEFAULT_LAPTOP) : null);
       if (l) set(full(l) + ' taken apart · Sciteka',
         'Exploded drawing of the ' + full(l) + ': ' + l.parts.length + ' parts in assembly order, with specifications and sources.');
