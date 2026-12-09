@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages search engines should know about. Laptop and brand views are addressed with #id,
+     which search engines treat as the same page, so laptop.html and brands.html are listed once.
+     Liked (personal) and the 404 page are left out on purpose. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sukhman0402.github.io/sciteka/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptops.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/laptop.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/brands.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://sukhman0402.github.io/sciteka/about.html</loc><lastmod>2026-12-09</lastmod></url>
+</urlset>

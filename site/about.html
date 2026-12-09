@@ -105,11 +105,11 @@ input[type=range]{accent-color:#111111}
 <p style="margin: 0; width: 380px; font-size: 14px; line-height: 18.2px"><span class="t-desk">No blind trust needed: these are the sources we use and their terms, and every laptop page lists its own.</span><span class="t-phone">No blind trust needed: these are the sources we use, and every laptop page lists its own.</span></p>
 </div>
 <div style="margin-top: 40px">
-<div style="display: grid; grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px; gap: 16px; padding: 8px 0; border-bottom: 1px solid #111111; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C"><span>#</span><span>SOURCE</span><span>WHAT WE USE IT FOR</span><span>TERMS</span><span></span></div>
+<div class="src-head" style="display: grid; grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px; gap: 16px; padding: 8px 0; border-bottom: 1px solid #111111; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C"><span>#</span><span>SOURCE</span><span>WHAT WE USE IT FOR</span><span>TERMS</span><span></span></div>
 <sc-for list="{{sources}}" as="sr" hint-placeholder-count="6">
-<a href="#" style="display: grid; grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid #D4D4D4; text-decoration: none">
-<span class="mono" style="font-size: 12px">{{sr.n}}</span><span style="font-weight: 500">{{sr.s}}</span><span>{{sr.u}}</span><span class="mono" style="font-size: 12px; line-height: 16px">{{sr.l}}</span><span style="text-align: right">↗</span>
-</a>
+<div class="src-row" style="display: grid; grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid #D4D4D4">
+<span class="mono" style="font-size: 12px">{{sr.n}}</span><span style="font-weight: 500">{{sr.s}}</span><span>{{sr.u}}</span><span class="mono" style="font-size: 12px; line-height: 16px">{{sr.l}}</span><a href="{{sr.href}}" target="_blank" rel="noopener" aria-label="Open {{sr.s}}" style="display: {{sr.linkShow}}; text-align: right; text-decoration: none">↗</a>
+</div>
 </sc-for>
 </div>
 </section>
@@ -159,7 +159,7 @@ input[type=range]{accent-color:#111111}
 <label style="display: flex; gap: 10px; font-size: 14px; align-items: center"><input type="checkbox"> I consent to being contacted by Sciteka</label>
 </form>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; flex: 0 1 50%; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
-<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">EXPLORE</span><a href="laptops.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LAPTOPS</a><a href="brands.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">BRANDS</a><a href="liked.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LIKED</a><a href="index.html#explore" style="padding: 3px 0; text-decoration: none">EXPLORE</a></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">EXPLORE</span><a href="laptops.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LAPTOPS</a><a href="brands.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">BRANDS</a><a href="liked.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">LIKED</a><a href="index.html" style="padding: 3px 0; text-decoration: none">HOME</a></div>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column"><span style="padding-bottom: 20px">LEARN</span><a href="about.html#how" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">GUIDES</a><a href="about.html#sources" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">SOURCES</a><a href="about.html" style="border-bottom: 1px solid #D4D4D4; padding: 3px 0; text-decoration: none">ABOUT</a><a href="about.html#report" style="padding: 3px 0; text-decoration: none">CONTACT</a></div>
 </div>
 </div>
@@ -172,6 +172,8 @@ input[type=range]{accent-color:#111111}
 </div>
 </template></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"keySize":{"editor":"range","min":8,"max":24,"step":1,"default":12,"unit":"px","section":"Footer"},"$preview":{"width":1440,"height":3300}}'>
+/* only sources with one public home get a link; the rest are kinds of source, cited on each laptop page */
+const SRC_LINKS = { 'iFixit guides and teardowns': 'https://www.ifixit.com/', 'Framework Laptop CAD (GitHub)': 'https://github.com/FrameworkComputer/Framework-Laptop-13' };
 const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/6869cc4c871360cb0586f38930919220';   /* FormSubmit alias: delivers to the owner's inbox without exposing the address */
 class Component extends DCLogic {
   constructor(props) {
@@ -265,7 +267,7 @@ class Component extends DCLogic {
         ['Framework Laptop CAD (GitHub)', 'Reference proportions for modular parts', 'CC BY 4.0: credit required'],
         ['Teardown articles and reviews', 'Cross-checks for part order, screw counts and thermals', '© the publishers; cited by title on each laptop page'],
         ['Manufacturer product photos', 'Photo gallery on each laptop page', '© the manufacturer; credited, used for study only']
-      ].map(([s2, u, l], i) => ({ n: String(i + 1).padStart(3, '0'), s: s2, u, l })),
+      ].map(([s2, u, l], i) => ({ n: String(i + 1).padStart(3, '0'), s: s2, u, l, href: SRC_LINKS[s2] || '#', linkShow: SRC_LINKS[s2] ? 'block' : 'none' })),
       credits: [['Design + build', 'Sukhmanpreet Singh Saini'], ['Drawings', 'Sciteka: line drawings generated from each laptop\'s parts data (three.js)'], ['Renders', 'Sciteka: studio renders made in Blender from published dimensions'], ['Type', 'Inter Tight, IBM Plex Mono'], ['Teardown material', 'iFixit, CC BY-NC-SA 3.0 (shared on the same terms, non-commercial)'], ['Product photos', 'Official images, © each laptop\'s maker, shown only to identify it. A maker can ask for any image to be taken down at sciteka.hello@gmail.com, and it will be removed.'], ['Contact', 'sciteka.hello@gmail.com, or the error report form below']].map(([l, v]) => ({ l, v })),
       submit: (e) => { e.preventDefault(); this.sendReport(e.target); }, again: () => this.setState({ sent: false, err: '' }),
       formDisplay: s.sent ? 'none' : 'flex', thanksDisplay: s.sent ? 'flex' : 'none',

@@ -328,12 +328,12 @@
   section#sources [style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] > :nth-child(3),
   section#sources [style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] > :nth-child(4) { grid-column: 2; }
   section#sources [style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] > :nth-child(5) { grid-column: 3; grid-row: 1; }
-  section#sources div[style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] { display: none !important; }
-  /* sources rows: no arrow, no terms line; the rows are not links (they never went anywhere) */
-  section#sources a[style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] { grid-template-columns: 36px minmax(0, 1fr) !important; pointer-events: none; cursor: default; padding: 14px 0 !important; }
-  section#sources a[style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] > :nth-child(4),
-  section#sources a[style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] > :nth-child(5) { display: none !important; }
-  section#sources a[style*="grid-template-columns: 64px 1.3fr 1.5fr 1.2fr 32px"] > :nth-child(3) { color: #5C5C5C; }
+  section#sources .src-head { display: none !important; }
+  /* sources rows: no terms line and no arrow on phones */
+  section#sources .src-row { grid-template-columns: 36px minmax(0, 1fr) !important; padding: 14px 0 !important; }
+  section#sources .src-row > :nth-child(4),
+  section#sources .src-row > :nth-child(5) { display: none !important; }
+  section#sources .src-row > :nth-child(3) { color: #5C5C5C; }
   /* Made by: same 12 px above and below every row's text, so one-line and two-line rows read alike; labels grey */
   section#credits div[style*="grid-template-columns: 156px 1fr"] { grid-template-columns: 112px minmax(0, 1fr) !important; align-items: start !important; gap: 12px; padding: 12px 0; min-height: 0 !important; line-height: 20px; }
   section#credits div[style*="grid-template-columns: 156px 1fr"] > span:first-child { color: #5C5C5C; }
