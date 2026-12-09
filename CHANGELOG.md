@@ -12,6 +12,7 @@ Newest first. Each round points to the project note that holds the detail.
 - feat(meta): real tab titles and search descriptions on every page; laptop and brand pages write their own from the data (js/meta.js).
 - feat(share): 1200×630 share image and Open Graph / Twitter tags, plus canonical links, on all six pages.
 - feat(404): styled not-found page (noindex); unknown laptop ids open it with the id named, instead of showing another laptop.
+- feat(report): the About page error form now emails reports through FormSubmit (no account; alias hides the address), with an optional reply email, spam trap, sending and failure states; laptop pages pre-fill the laptop name.
 
 ## Round 3 · Mobile, loading screen (7 Dec 2026) · docs/13-mobile-round.md
 - Phone layout designed independently of desktop, touch-first (13 approved steps: header, hero swipe, gaming rows, cards with swipeable pictures, Laptops bar that hides on scroll, footer, About, spacing system, no hover on phones).

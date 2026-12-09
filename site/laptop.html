@@ -275,7 +275,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 <span style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #5C5C5C">DATA CHECK</span>
 <span style="font-size: 18px; font-weight: 500; line-height: 21.6px">{{checkedLine}}</span>
 <span style="font-size: 14px; line-height: 18.2px">These drawings help you understand, not build: proportions and part order follow the sources, but they aren't engineering drawings.</span>
-<a href="about.html#report" class="b-out" style="margin-top: auto; height: 45px; display: flex; align-items: center; justify-content: center; border: 1px solid #111111; background: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">REPORT AN ERROR</a>
+<a href="{{reportHref}}" class="b-out" style="margin-top: auto; height: 45px; display: flex; align-items: center; justify-content: center; border: 1px solid #111111; background: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; text-decoration: none">REPORT AN ERROR</a>
 </div>
 </div>
 </section>
@@ -786,6 +786,7 @@ class Component extends DCLogic {
       glAria: 'Exploded ' + L.name + ', drawn as a mechanical drawing. Drag sideways to rotate; move the cursor up or down to tilt the view.',
       glanceAria: L.name + ' with the lid open, mechanical line drawing', drawBasis: (L.drawing_basis || '').toUpperCase(),
       srcNote: 'Everything here comes from ' + L.sources.length + ' sources (manufacturer pages, service manuals, teardowns) you can check yourself.',
+      reportHref: 'about.html?laptop=' + encodeURIComponent(L.name.toLowerCase().startsWith(L.brand.toLowerCase()) ? L.name : L.brand + ' ' + L.name) + '#report',
       checkedLine: 'Last checked ' + (L.sources.map((x) => x.acc).filter(Boolean).sort().pop() || '[date]') + ' against the manufacturer pages.',
       drawOp: s.view === 'drawing' ? 1 : 0, photoOp: s.view === 'photo' ? 1 : 0,
       drawBg: s.view === 'drawing' ? dark : '#FFFFFF', drawFg: s.view === 'drawing' ? '#FFFFFF' : dark, drawBd: s.view === 'drawing' ? dark : '#808080',

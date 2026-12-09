@@ -129,10 +129,14 @@ input[type=range]{accent-color:#111111}
 <span class="mono" style="font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">05 — REPORT AN ERROR</span>
 <h2 style="margin: 16px 0 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -0.025em">Spotted a mistake?</h2>
 <form onSubmit="{{submit}}" style="margin-top: 32px; display: {{formDisplay}}; flex-direction: column; gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">LAPTOP<input placeholder="Model name" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">WHAT IS WRONG<textarea rows="4" placeholder="e.g. the battery is 72 Wh, not 70 Wh" style="padding: 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0; resize: vertical"></textarea></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">SOURCE LINK (OPTIONAL)<input placeholder="https://" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
-<button type="submit" style="align-self: flex-start; height: 45px; padding: 0 24px; border: 0; background: #0D0D0D; color: #FFFFFF; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer">SEND REPORT</button>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">LAPTOP<input name="laptop" required maxlength="120" value="{{prefill}}" placeholder="Model name" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">WHAT IS WRONG<textarea name="message" required maxlength="4000" rows="4" placeholder="e.g. the battery is 72 Wh, not 70 Wh" style="padding: 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">SOURCE LINK (OPTIONAL)<input name="source" type="url" maxlength="500" placeholder="https://" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500">YOUR EMAIL (OPTIONAL, ONLY IF YOU WANT A REPLY)<input name="email" type="email" maxlength="200" placeholder="you@example.com" style="height: 32px; padding: 0 8px; border: 0; background: #EBEBEB; font: inherit; font-size: 14px; letter-spacing: 0"></label>
+<label aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+<span role="alert" style="display: {{errDisplay}}; font-size: 14px; color: #C4262E">{{errText}}</span>
+<button type="submit" style="align-self: flex-start; height: 45px; padding: 0 24px; border: 0; background: #0D0D0D; color: #FFFFFF; font: inherit; font-size: 12px; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-weight: 500; cursor: pointer; opacity: {{btnOpacity}}">{{btnText}}</button>
+<span style="font-size: 12px; color: #737373; line-height: 1.5">Sent by email through FormSubmit. See <a href="about.html#privacy" style="color: inherit">Privacy</a>.</span>
 </form>
 <div style="margin-top: 32px; display: {{thanksDisplay}}; height: 200px; background: #F5F5F5; flex-direction: column; justify-content: center; padding: 16px; gap: 8px; box-sizing: border-box"><span style="font-size: 18px; font-weight: 500">Thanks, report received.</span><span>We check it against the sources and update the page's "last checked" date.</span><button onClick="{{again}}" style="align-self: flex-start; margin-top: 8px; height: 26px; padding: 0 10px; border: 1px solid #111111; background: transparent; font: inherit; font-size: 12px; cursor: pointer">SEND ANOTHER</button></div>
 </div>
@@ -160,12 +164,37 @@ input[type=range]{accent-color:#111111}
 </div>
 </template></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"keySize":{"editor":"range","min":8,"max":24,"step":1,"default":12,"unit":"px","section":"Footer"},"$preview":{"width":1440,"height":3300}}'>
+const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/6869cc4c871360cb0586f38930919220';   /* FormSubmit alias: delivers to the owner's inbox without exposing the address */
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { footPixels: true, tab: 0, sent: false };
+    this.state = { footPixels: true, tab: 0, sent: false, sending: false, err: '' };
+    /* the laptop page's "Report an error" button sends ?laptop=<name>, so the form starts filled in */
+    const lm = /[?&]laptop=([^&]*)/.exec(location.search);
+    this.prefill = lm ? decodeURIComponent(lm[1]).slice(0, 120) : '';
     this.fields = {};
     this.setCanvas = (el) => { if (el && (!this.fields.foot || this.fields.foot.el !== el)) this.fields.foot = this.makeField(el, el.parentElement); };
+  }
+  /* Error reports go by email through FormSubmit (formsubmit.co): no account, no backend of our own.
+     The address is replaced by FormSubmit's private alias, so it never appears in this code. */
+  async sendReport(form) {
+    if (this.state.sending) return;
+    const fd = new FormData(form);
+    if (fd.get('_honey')) { this.setState({ sent: true }); return; }   /* a bot filled the hidden field: pretend, send nothing */
+    fd.append('_subject', 'Sciteka error report: ' + String(fd.get('laptop') || '').slice(0, 80));
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('page', location.href);
+    this.setState({ sending: true, err: '' });
+    try {
+      const r = await fetch(REPORT_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
+      form.reset();
+      this.setState({ sending: false, sent: true });
+    } catch (err) {
+      this.setState({ sending: false, err: 'Could not send right now. Please try again in a moment, or email sciteka.hello@gmail.com.' });
+    }
   }
   componentDidMount() {
     this.onResize = () => { Object.values(this.fields).forEach((f) => this.buildField(f)); };
@@ -230,8 +259,10 @@ class Component extends DCLogic {
         ['Manufacturer product photos', 'Photo gallery on each laptop page', '© the manufacturer; credited, used for study only']
       ].map(([s2, u, l], i) => ({ n: String(i + 1).padStart(3, '0'), s: s2, u, l })),
       credits: [['Design + build', 'Sukhmanpreet Singh Saini'], ['Drawings', 'Sciteka: line drawings generated from each laptop\'s parts data (three.js)'], ['Renders', 'Sciteka: studio renders made in Blender from published dimensions'], ['Type', 'Inter Tight, IBM Plex Mono'], ['Teardown material', 'iFixit, CC BY-NC-SA 3.0 (shared on the same terms, non-commercial)'], ['Contact', 'Use the error report form below']].map(([l, v]) => ({ l, v })),
-      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); }, again: () => this.setState({ sent: false }),
+      submit: (e) => { e.preventDefault(); this.sendReport(e.target); }, again: () => this.setState({ sent: false, err: '' }),
       formDisplay: s.sent ? 'none' : 'flex', thanksDisplay: s.sent ? 'flex' : 'none',
+      prefill: this.prefill, sending: !!s.sending, btnText: s.sending ? 'SENDING…' : 'SEND REPORT', btnOpacity: s.sending ? 0.4 : 1,
+      errDisplay: s.err ? 'block' : 'none', errText: s.err || '',
       setCanvas: this.setCanvas
     };
   }
