@@ -317,8 +317,8 @@
   nav[aria-label="On this page"] { height: 52px !important; padding: 0 4px !important; scroll-snap-type: x proximity; }
   nav[aria-label="On this page"] > a { height: 44px !important; min-width: 200px; box-sizing: border-box; scroll-snap-align: start; }
   /* two-column sections stack */
-  section#what, section#credits { grid-template-columns: minmax(0, 1fr) !important; padding-bottom: 64px !important; }
-  section#what h2, section#credits h2, section#how h2, section#sources h2 { font-size: 40px !important; line-height: 1.04 !important; }
+  section#what, section#credits, section#privacy { grid-template-columns: minmax(0, 1fr) !important; padding-bottom: 64px !important; }
+  section#what h2, section#credits h2, section#how h2, section#sources h2, section#privacy h2 { font-size: 40px !important; line-height: 1.04 !important; }
   /* four steps: two across */
   section#how [style*="grid-template-rows"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 12px !important; margin-top: 28px !important; }
   section#how [style*="grid-template-rows"] > div { grid-row: auto !important; display: flex !important; flex-direction: column; min-height: 210px; padding: 14px !important; }
@@ -350,6 +350,8 @@
   section[style*="padding: 16px 16px 96px"][style*="border-bottom: 1px solid #D4D4D4"] { padding-top: 28px !important; padding-bottom: 96px !important; }
   section#what { padding-bottom: 96px !important; }
   section#credits { padding-top: 28px !important; padding-bottom: 96px !important; }
+section#privacy { padding-top: 28px !important; padding-bottom: 96px !important; }
+section#privacy div[style*="grid-template-columns: 156px 1fr"] { grid-template-columns: 112px minmax(0, 1fr) !important; }
   section#explode + section > div:nth-child(2) { padding-bottom: 96px !important; }   /* laptop page: summary → Specifications */
   section#sources + section[style*="padding: 16px 16px 96px"] { padding-top: 28px !important; padding-bottom: 96px !important; }   /* laptop page: More laptops → footer */
 
